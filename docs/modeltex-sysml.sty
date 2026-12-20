@@ -163,6 +163,7 @@
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,inner sep=5mm,fit=\sys@fitl,name={#2}%
     \ifsys@ref,dashed\fi\unexpanded\expandafter{\sys@rest}]{};}%
   \begin{scope}[on background layer]\sys@do\end{scope}%
+  \ifsys@ref\draw[uml box,dashed,fill=none] (#2.south west) rectangle (#2.north east);\else\draw[uml box,fill=none] (#2.south west) rectangle (#2.north east);\fi%
   \node[font=\modeltexuml@font,anchor=north west,inner sep=3pt,align=left]
     at (#2.north west) {#3\ifx\sys@mult\@empty\else\ [\sys@mult]\fi};
   \endgroup}

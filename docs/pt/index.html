@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os vinte e sete exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os vinte e oito exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -646,6 +646,26 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-comp.png" alt="Compartimentos de partes e portas"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Molduras de partes aninhadas</h3><span class="example-macro">\SysPartFrame \SysAnnotate \SysAllocateCallout</span></div>
+          <p class="example-desc">Um veículo cuja linha de transmissão é uma parte dentro da parte, com uma chamada de alocação ligada a uma parte.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Vehicle]
+  \SysPart[at={(0,0)}]{e}{e : Engine}
+  \SysPart[at={(5,0)}]{t}{t : Transmission}
+  \SysPart[at={(10,0)}]{w}{w : Wheel [4]}
+  \SysPartFrame{drv}{drive : Driveline}{t,w}
+  \SysPartFrame{veh}{v : Vehicle}{e,drv}
+  \SysConnector{e.east}{t.west}{}
+  \SysConnector{t.east}{w.west}{}
+  \SysAllocateCallout[at={(5,-3.6)}]{al}{Engine}{Drive}
+  \SysAnnotate{al}{e.south}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-nest.png" alt="Molduras de partes aninhadas"></div>
         </article>
 
         <article class="example-card">

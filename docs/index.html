@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All twenty-seven examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All twenty-eight examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -646,6 +646,26 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-comp.png" alt="Compartments of parts and ports"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Nested part frames</h3><span class="example-macro">\SysPartFrame \SysAnnotate \SysAllocateCallout</span></div>
+          <p class="example-desc">A vehicle whose driveline is a part inside the part, with an allocation callout attached to a part.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Vehicle]
+  \SysPart[at={(0,0)}]{e}{e : Engine}
+  \SysPart[at={(5,0)}]{t}{t : Transmission}
+  \SysPart[at={(10,0)}]{w}{w : Wheel [4]}
+  \SysPartFrame{drv}{drive : Driveline}{t,w}
+  \SysPartFrame{veh}{v : Vehicle}{e,drv}
+  \SysConnector{e.east}{t.west}{}
+  \SysConnector{t.east}{w.west}{}
+  \SysAllocateCallout[at={(5,-3.6)}]{al}{Engine}{Drive}
+  \SysAnnotate{al}{e.south}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-nest.png" alt="Nested part frames"></div>
         </article>
 
         <article class="example-card">

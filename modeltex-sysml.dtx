@@ -291,6 +291,9 @@
 % \texttt{allocated to elements}.
 % \sysexample{comp}
 %
+% Part frames nest: the frame of a part may contain the frame of another, as in the Vehicle example of clause 8, and the border of the inner one is drawn over the fill of the outer.
+% \sysexample{nest}
+%
 % \section{Sequence diagrams: time notation}
 % Table 12.1 of the standard adds to the sequence diagram the coregion, the duration and
 % time constraints, the time observation, the general ordering and the gates. Inside
@@ -505,6 +508,7 @@
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,inner sep=5mm,fit=\sys@fitl,name={#2}%
     \ifsys@ref,dashed\fi\unexpanded\expandafter{\sys@rest}]{};}%
   \begin{scope}[on background layer]\sys@do\end{scope}%
+  \ifsys@ref\draw[uml box,dashed,fill=none] (#2.south west) rectangle (#2.north east);\else\draw[uml box,fill=none] (#2.south west) rectangle (#2.north east);\fi%
   \node[font=\modeltexuml@font,anchor=north west,inner sep=3pt,align=left]
     at (#2.north west) {#3\ifx\sys@mult\@empty\else\ [\sys@mult]\fi};
   \endgroup}
