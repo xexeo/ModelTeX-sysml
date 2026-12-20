@@ -100,10 +100,27 @@
       </div>
     </section>
 
+    <section class="alt" id="method">
+      <div class="wrap">
+        <h2 class="sec-title">SysML em um minuto</h2>
+        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
+        <table>
+          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
+          <tbody>
+            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
+            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
+            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
+            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os catorze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os quinze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -394,6 +411,24 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-cat2.png" alt="Perfil, estereótipo e extensão"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Nós de objeto estereotipados e fluxos discretos</h3><span class="example-macro">\SysOverwrite \SysOptional \SysDiscreteFlow</span></div>
+          <p class="example-desc">Nós de objeto overwrite e optional alimentados por fluxos discretos.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Misc]
+  \InitialNode[at={(0,0)}]{i}{}
+  \SysOverwrite[at={(4,0)}]{o}{Level}
+  \SysOptional[at={(8,0)}]{p}{Hint}
+  \ActionNode[at={(4,-2.6)}]{a}{Act}
+  \ControlFlow{i -&gt; a}
+  \SysDiscreteFlow{a}{o}{}
+  \SysDiscreteFlow[label pos=e]{a}{p}{}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-cat3.png" alt="Nós de objeto estereotipados e fluxos discretos"></div>
         </article>
 
         <article class="example-card">

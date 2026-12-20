@@ -100,10 +100,27 @@
       </div>
     </section>
 
+    <section class="alt" id="method">
+      <div class="wrap">
+        <h2 class="sec-title">SysML in a minute</h2>
+        <p class="sec-sub">SysML is the OMG language for <em>model-based systems engineering</em>: one model of the system, drawn as diagrams that are views of it. It is a profile of UML that adds the <strong>block</strong>, flows, requirements and equations. Four pillars, nine diagrams:</p>
+        <table>
+          <thead><tr><th>Pillar</th><th>Question</th><th>Diagrams</th></tr></thead>
+          <tbody>
+            <tr><td>Structure</td><td>What is it made of?</td><td>block definition (bdd), internal block (ibd), package (pkg)</td></tr>
+            <tr><td>Behaviour</td><td>What does it do?</td><td>activity (act), state machine (stm), sequence (sd), use case (uc)</td></tr>
+            <tr><td>Requirements</td><td>What must it do?</td><td>requirement (req)</td></tr>
+            <tr><td>Parametrics</td><td>Which equations hold?</td><td>parametric (par)</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-sub">A way of working: use cases &rarr; requirements &rarr; structure (bdd, ibd) &rarr; behaviour &rarr; equations &rarr; allocation, satisfy and verify. The examples below follow that order for one small system, a garden irrigation; the <a href="manual.pdf">manual</a> explains the method in ten minutes.</p>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All fourteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All fifteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -394,6 +411,24 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-cat2.png" alt="Profile, stereotype and extension"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Stereotyped object nodes and discrete flows</h3><span class="example-macro">\SysOverwrite \SysOptional \SysDiscreteFlow</span></div>
+          <p class="example-desc">Overwrite and optional object nodes fed by discrete flows.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Misc]
+  \InitialNode[at={(0,0)}]{i}{}
+  \SysOverwrite[at={(4,0)}]{o}{Level}
+  \SysOptional[at={(8,0)}]{p}{Hint}
+  \ActionNode[at={(4,-2.6)}]{a}{Act}
+  \ControlFlow{i -&gt; a}
+  \SysDiscreteFlow{a}{o}{}
+  \SysDiscreteFlow[label pos=e]{a}{p}{}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-cat3.png" alt="Stereotyped object nodes and discrete flows"></div>
         </article>
 
         <article class="example-card">
