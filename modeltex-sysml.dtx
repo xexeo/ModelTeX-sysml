@@ -211,6 +211,17 @@
 % \texttt{straight} draws the lines between the nearest anchors.
 % \sysexample{uc}
 %
+% \subsection{Elements of the UML tables, drawn one by one}
+% The nodes and paths that tables 11.1, 11.2, 12.1, 13.1 and 14.1 take from UML are drawn by
+% \textsf{modeltex-uml} and were checked in this frame: pins and parameter sets, local pre- and postconditions,
+% interruptible and expansion regions with exception handlers, the pseudostates of state machines,
+% the combined fragments and interaction uses of sequence diagrams, and \texttt{extend} with its condition and extension points.
+% \sysexample{uact1}
+% \sysexample{uact2}
+% \sysexample{ustm}
+% \sysexample{usd}
+% \sysexample{uuc}
+%
 % \section{Interfaces, ports and connectors}
 % \DescribeMacro{\SysPartFrame}
 % \cs{SysPartFrame}\oarg{keys}\marg{id}\marg{name : Type}\marg{members} draws the part that owns
@@ -721,7 +732,7 @@
      \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \ifsys@seq
-     \edef\sys@do{\noexpand\umlsequence[frame={\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
+     \edef\sys@do{\noexpand\umlsequence[frame={[\sys@delem]\space\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \sys@do}
   {\ifsys@seq\endumlsequence\else\ifsys@beh\sys@drawframe\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}

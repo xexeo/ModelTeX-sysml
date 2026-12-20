@@ -396,7 +396,7 @@
      \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \ifsys@seq
-     \edef\sys@do{\noexpand\umlsequence[frame={\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
+     \edef\sys@do{\noexpand\umlsequence[frame={[\sys@delem]\space\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \sys@do}
   {\ifsys@seq\endumlsequence\else\ifsys@beh\sys@drawframe\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}

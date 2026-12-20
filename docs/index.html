@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All twenty examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All twenty-five examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -468,6 +468,150 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-pst.png" alt="Compartments and property-specific type"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Pins and parameter sets</h3><span class="example-macro">\InputPin \OutputPin \ParameterSet \LocalPrecondition</span></div>
+          <p class="example-desc">Input, output, value and control pins, stream and exception pins, parameter sets and local pre- and postconditions.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Pins,straight]
+  \ActionNode[at={(0,0)},minimum width=24mm]{a1}{Fill Order}
+  \InputPin[at={(a1.west)},uml pin arrow=right,uml pos=left]{i1}{order: Order}
+  \OutputPin[at={(a1.east)},uml pin arrow=right,uml pos=right]{o1}{filled}
+  \ActionNode[at={(7.8,0)},minimum width=24mm]{a2}{Ship Order}
+  \InputPin[at={(a2.west)},uml stream,uml pin arrow=right,uml annotation=stream,uml pos=left]{i2}{lines}
+  \OutputPin[at={(a2.east)},uml stream,uml in state=shipped,uml pos=right]{o2}{parcel}
+  \ActionNode[at={(15.4,0)},minimum width=24mm]{a3}{Charge Card}
+  \OutputPin[at={(a3.east)},uml exception=right,uml pos=below]{o3}{error}
+  \ActionNode[at={(19.8,0)},minimum width=20mm]{h}{Notify}
+  \InputPin[at={(h.west)}]{ih}{}
+  \ObjectFlow{o3 -&gt; ih}
+  \ActionNode[at={(0,-3.2)}]{b1}{Pack}
+  \Pin[at={(3.2,-3.2)},uml pos=above]{sp}{Parcel}
+  \ActionNode[at={(6.4,-3.2)}]{b2}{Label}
+  \ObjectFlow{b1 -&gt; sp -&gt; b2}
+  \ActionNode[at={(11,-3.2)},minimum width=24mm]{ad}{Add}
+  \ValuePin[at={(ad.west)},uml pos=left]{vp}{5}
+  \ControlPin[at={(ad.east)},uml pos=right]{cp}{}
+  \ActionNode[at={(3,-7)},minimum height=26mm,minimum width=24mm]{c}{Process}
+  \InputPin[at={([yshift=6mm]c.west)}]{p1}{}
+  \InputPin[at={([yshift=3.4mm]c.west)}]{p2}{}
+  \InputPin[at={([yshift=-5mm]c.west)}]{p3}{}
+  \ParameterSet{ps1}{p1,p2}
+  \ParameterSet{ps2}{p3}
+  \ActionNode[at={(10,-6.8)}]{d}{Dispense Drink}
+  \LocalPrecondition[for=d,at={(10,-4.8)}]{lp}{coin inserted}
+  \LocalPostcondition[for=d,at={(10,-8.9)}]{lq}{drink dispensed}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-uact1.png" alt="Pins and parameter sets"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Interruptible and expansion regions</h3><span class="example-macro">\InterruptibleRegion \ExpansionRegion \ExceptionHandler</span></div>
+          <p class="example-desc">An interruptible region with its interrupting edge, an iterative expansion region and an exception handler.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Regions,straight]
+  \InitialNode[at={(0,0)}]{i}{}
+  \ActionNode[at={(2.8,0)}]{a1}{Fill Order}
+  \ActionNode[at={(6.8,0)}]{a2}{Ship Order}
+  \AcceptEventAction[at={(4.8,-2.6)}]{ev}{Cancel Request}
+  \ActionNode[at={(11.6,-2.6)}]{can}{Cancel Order}
+  \InterruptibleRegion{ir}{a1,a2,ev}
+  \ControlFlow{i -&gt; a1}
+  \ControlFlow{a1 -&gt; a2}
+  \InterruptingEdge{ev -&gt; can}
+  \ObjectNode[at={(0,-6.6)}]{ol}{Line Items}
+  \ActionNode[at={(4,-6.6)}]{chk}{Check Item}
+  \ExpansionRegion{er}{iterative}{chk}
+  \ActionNode[at={(10,-6.6)}]{chg}{Charge Card}
+  \ActionNode[at={(10,-9.6)}]{nt}{Notify Customer}
+  \InputPin[at={(nt.north)}]{hp}{}
+  \ControlFlow{ol -&gt; er}
+  \ControlFlow{er -&gt; chg}
+  \ExceptionHandler{chg -&gt; |PaymentError| hp}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-uact2.png" alt="Interruptible and expansion regions"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>State machine pseudostates</h3><span class="example-macro">\Initial \Choice \Junction \ShallowHistory \Terminate</span></div>
+          <p class="example-desc">Initial, final, junction, choice, history, terminate, fork and join, entry and exit points.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=stm,name=Pseudostates]
+  \Initial[at={(0,0)}]{p1}{initial}
+  \FinalState[at={(2.8,0)}]{p2}{final}
+  \Junction[at={(5.4,0)}]{p3}{junction}
+  \Choice[at={(8,0)}]{p4}{}
+  \node[uml label,anchor=north] at (p4.south) {choice};
+  \ShallowHistory[at={(10.8,0)}]{p5}{shallowHistory}
+  \DeepHistory[at={(14,0)}]{p6}{deepHistory}
+  \Terminate[at={(0,-2.4)}]{p7}{terminate}
+  \Fork[at={(3,-2.4)}]{p8}{fork, join}
+  \Fork[at={(6.4,-2.4)},uml horizontal]{p9}{}
+  \EntryPoint[at={(9.2,-2.4)}]{p10}{entryPoint}
+  \ExitPoint[at={(12.6,-2.4)}]{p11}{exitPoint}
+  \Initial[at={(0,-5.8)}]{i}{}
+  \State[at={(2.6,-5.8)}]{a}{A}
+  \Choice[at={(5.6,-5.8)}]{c}{}
+  \State[at={(5.6,-3.6)}]{b}{B}
+  \State[at={(5.6,-8)}]{d}{D}
+  \Junction[at={(9.2,-5.8)}]{j}{}
+  \FinalState[at={(11.2,-5.8)}]{f}{}
+  \Transition{i -&gt; a}
+  \Transition{a -&gt; |go| c}
+  \Transition{c -&gt; |[x &gt; 0]| b}
+  \Transition{c -&gt; |[else]| d}
+  \Transition{b -&gt; j}
+  \Transition{d -&gt; j}
+  \Transition{j -&gt; f}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-ustm.png" alt="State machine pseudostates"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Combined fragments and interaction use</h3><span class="example-macro">\CombinedFragment \InteractionUse \StateInvariant</span></div>
+          <p class="example-desc">alt with its else operand, loop, interaction use and state invariant in the sd frame.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=sd,name=Fragments]
+  \Lifeline{c}{:Customer}
+  \Lifeline{o}{:Order}
+  \Lifeline{s}{:Stock}
+  \Message{c -&gt; o}{place()}
+  \CombinedFragment{alt}{c,o,s}{in stock}
+    \Message[activate]{o -&gt; s}{reserve()}
+    \Message[deactivate]{s --&gt; o}{ok}
+  \InteractionOperand{else}
+    \Message{o --&gt; c}{rejected}
+  \EndCombinedFragment
+  \CombinedFragment{loop}{c,o}{each item}
+    \Message{c -&gt;&gt; o}{add(item)}
+  \EndCombinedFragment
+  \InteractionUse{c,o}{Payment}
+  \StateInvariant{o}{paid}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-usd.png" alt="Combined fragments and interaction use"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Extend with condition and extension points</h3><span class="example-macro">\Extend \UseCase[extension points=]</span></div>
+          <p class="example-desc">An extend relation with its condition and extension point, in the uc frame.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=uc,name=Extend,LR,gap=4.5cm]
+  \UseCase[extension points={selection}]{perf}{Perform ATM Transaction}
+  \UseCase{help}{On-line Help}
+  \Extend[note={condition: \{customer selected HELP\}\\extension point: selection}]{help -&gt; perf}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-uuc.png" alt="Extend with condition and extension points"></div>
         </article>
 
         <article class="example-card">
