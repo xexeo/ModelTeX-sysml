@@ -66,10 +66,27 @@
       </div>
     </section>
 
+    <section class="alt" id="method">
+      <div class="wrap">
+        <h2 class="sec-title">SysML em um minuto</h2>
+        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
+        <table>
+          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
+          <tbody>
+            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
+            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
+            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
+            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os onze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os doze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -270,6 +287,29 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-uc.png" alt="Diagrama de casos de uso"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Extensões de atividade</h3><span class="example-macro">\SysControlOperator \SysNoBuffer \SysContinuousFlow \SysAllocateCallout</span></div>
+          <p class="example-desc">Operador de controle, objeto noBuffer, fluxos contínuo e probabilístico, partições e callout de alocação.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Dose]
+  \InitialNode[at={(0,0)}]{i}{}
+  \SysControlOperator[at={(0,-2)}]{co}{Enable}
+  \ActionNode[at={(5,-2)}]{ad}{Add Water}
+  \SysNoBuffer[at={(5,-4.4)}]{w}{Water}
+  \ActionNode[at={(10,-2)}]{st}{Stop Dose}
+  \SysAllocateCallout[at={(10,-4.2)}]{al}{Pump}{Dosing}
+  \ControlFlow{i -&gt; co}
+  \ControlFlow{co -&gt; ad}
+  \SysProbabilityFlow{ad}{st}{0.9}
+  \SysContinuousFlow[label pos=w]{ad}{w}{}
+  \SysAnnotate{al}{st.south}
+  \Swimlanes{lanes}{Controller, Pump}{i,co|ad,st,w}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-actx.png" alt="Extensões de atividade"></div>
         </article>
 
         <article class="example-card">

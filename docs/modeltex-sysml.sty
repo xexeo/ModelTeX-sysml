@@ -268,9 +268,26 @@
 \NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
 \def\SysStereo#1{\modeltexuml@guil{#1}}
-\def\SysProb#1{\{probability=#1\}}
-\def\SysRate#1{\{rate=#1\}}
-\tikzset{sys continuous/.style={uml tips={}{{uml open}{uml open}}}}
+\def\SysProb#1{\{probability\symbol{61}#1\}}
+\def\SysRate#1{\{rate\symbol{61}#1\}}
+\tikzset{sys continuous/.style={uml line,
+  -{Straight Barb[length=2.6mm,width=2.6mm]Straight Barb[length=2.6mm,width=2.6mm]}},
+  sys discrete/.style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}}}
+\NewDocumentCommand\SysControlOperator{O{} m m}{%
+  \ActionNode[#1]{#2}{\modeltexuml@guil{controlOperator}\\ #3}}
+\NewDocumentCommand\SysContinuousFlow{O{} m m m}{%
+  \modeltexLink[style={sys continuous},#1]{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
+\NewDocumentCommand\SysDiscreteFlow{O{} m m m}{%
+  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
+\NewDocumentCommand\SysProbabilityFlow{O{} m m m}{%
+  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysProb{#4}}}
+\NewDocumentCommand\SysNoBuffer{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{noBuffer}\\ #3}}
+\NewDocumentCommand\SysOverwrite{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{overwrite}\\ #3}}
+\NewDocumentCommand\SysOptional{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{optional}\\ #3}}
+\NewDocumentCommand\SysAllocateCallout{O{} m m m}{%
+  \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
+\NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
+  \Swimlanes[#1]{#2}{#3}{#4}}
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}
 \newif\ifsys@frame\newif\ifsys@beh
 \pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,

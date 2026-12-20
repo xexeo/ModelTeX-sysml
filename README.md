@@ -26,6 +26,7 @@ SysML 1.7 diagrams in LaTeX/TikZ: block definition, internal block, requirement 
 | Parametric | constraint properties, value properties, parameters, binding |
 | Package | model, library, profile, subsystem, import, access, view, viewpoint, conform, expose, stereotype, extension |
 | Activity, state machine, sequence, use case | the UML commands inside `sysmldiagram` (the kind chooses the environment and the heading) |
+| Activity extensions | control operator, noBuffer, overwrite, optional, continuous and discrete flows, probability, allocation partitions and callouts |
 | Annotations | rationale, problem, comment, callouts, allocation compartments |
 
 ## Build

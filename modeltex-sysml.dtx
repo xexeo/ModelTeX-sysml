@@ -240,6 +240,15 @@
 % \cs{SysStereotype}, \cs{SysMetaclass} and \cs{SysExtension} (the filled-triangle extension).
 % \sysexample{pkg}
 %
+% \section{Activity extensions and allocation}
+% \cs{SysControlOperator}, \cs{SysNoBuffer}, \cs{SysOverwrite} and \cs{SysOptional} draw the
+% stereotyped action and object nodes. \cs{SysContinuousFlow} (two arrowheads, \texttt{\{rate=continuous\}}),
+% \cs{SysDiscreteFlow} and \cs{SysProbabilityFlow} draw the flows with a rate or probability.
+% Allocation is shown in two forms: \cs{SysAllocationPartition} (the partitions of an activity named after the
+% blocks that perform it, the same as \cs{Swimlanes}) and \cs{SysAllocateCallout} (a note
+% \guillemotleft allocate\guillemotright{} attached to an action, linked with \cs{SysAnnotate}).
+% \sysexample{actx}
+%
 % \section{Other model elements}
 % \cs{SysActorBlock}, \cs{SysSignal}, \cs{SysEnumeration}, \cs{SysDataType}, \cs{SysUnit},
 % \cs{SysQuantityKind} (with \texttt{symbol=} and \texttt{definition URI=}) and
@@ -259,7 +268,7 @@
 % Requirement & requirement and sub-kinds, text, id, risk, verification, source, derived compartments, satisfy, verify, refine, deriveReqt, trace, copy, containment, allocate\\
 % Parametric & constraint properties, value properties, parameters, binding\\
 % Package & model, model library, profile, subsystem, import, access, view, viewpoint, conform, expose, stereotype, metaclass, extension\\
-% Activity, state machine, sequence, use case & through \textsf{modeltex-uml}, in the frame of the diagram\\
+% Activity, state machine, sequence, use case & through \textsf{modeltex-uml}, in the frame of the diagram; control operators, stereotyped object nodes, continuous, discrete and probability flows, allocation partitions and callouts\\
 % Annotations & rationale, problem, comment, callouts, allocation compartments\\
 % \bottomrule\end{tabular}
 % \end{center}
@@ -541,9 +550,27 @@
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
 % --- behaviour helpers ------------------------------------------------------------
 \def\SysStereo#1{\modeltexuml@guil{#1}}
-\def\SysProb#1{\{probability=#1\}}
-\def\SysRate#1{\{rate=#1\}}
-\tikzset{sys continuous/.style={uml tips={}{{uml open}{uml open}}}}
+\def\SysProb#1{\{probability\symbol{61}#1\}}
+\def\SysRate#1{\{rate\symbol{61}#1\}}
+\tikzset{sys continuous/.style={uml line,
+  -{Straight Barb[length=2.6mm,width=2.6mm]Straight Barb[length=2.6mm,width=2.6mm]}},
+  sys discrete/.style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}}}
+\NewDocumentCommand\SysControlOperator{O{} m m}{%
+  \ActionNode[#1]{#2}{\modeltexuml@guil{controlOperator}\\ #3}}
+\NewDocumentCommand\SysContinuousFlow{O{} m m m}{%
+  \modeltexLink[style={sys continuous},#1]{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
+\NewDocumentCommand\SysDiscreteFlow{O{} m m m}{%
+  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
+\NewDocumentCommand\SysProbabilityFlow{O{} m m m}{%
+  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysProb{#4}}}
+\NewDocumentCommand\SysNoBuffer{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{noBuffer}\\ #3}}
+\NewDocumentCommand\SysOverwrite{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{overwrite}\\ #3}}
+\NewDocumentCommand\SysOptional{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{optional}\\ #3}}
+% allocation: callout (action <- block) and partition (lanes named after blocks)
+\NewDocumentCommand\SysAllocateCallout{O{} m m m}{%
+  \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
+\NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
+  \Swimlanes[#1]{#2}{#3}{#4}}
 % --- diagram frame --------------------------------------------------------------
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}
 \newif\ifsys@frame\newif\ifsys@beh
