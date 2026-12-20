@@ -83,10 +83,27 @@
       </div>
     </section>
 
+    <section class="alt" id="method">
+      <div class="wrap">
+        <h2 class="sec-title">SysML in a minute</h2>
+        <p class="sec-sub">SysML is the OMG language for <em>model-based systems engineering</em>: one model of the system, drawn as diagrams that are views of it. It is a profile of UML that adds the <strong>block</strong>, flows, requirements and equations. Four pillars, nine diagrams:</p>
+        <table>
+          <thead><tr><th>Pillar</th><th>Question</th><th>Diagrams</th></tr></thead>
+          <tbody>
+            <tr><td>Structure</td><td>What is it made of?</td><td>block definition (bdd), internal block (ibd), package (pkg)</td></tr>
+            <tr><td>Behaviour</td><td>What does it do?</td><td>activity (act), state machine (stm), sequence (sd), use case (uc)</td></tr>
+            <tr><td>Requirements</td><td>What must it do?</td><td>requirement (req)</td></tr>
+            <tr><td>Parametrics</td><td>Which equations hold?</td><td>parametric (par)</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-sub">A way of working: use cases &rarr; requirements &rarr; structure (bdd, ibd) &rarr; behaviour &rarr; equations &rarr; allocation, satisfy and verify. The examples below follow that order for one small system, a garden irrigation; the <a href="manual.pdf">manual</a> explains the method in ten minutes.</p>
+      </div>
+    </section>
+
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All twelve examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All fourteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -328,6 +345,55 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-alloc.png" alt="Allocation and callouts"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Catalog of model elements</h3><span class="example-macro">\SysEnumeration \SysSignal \SysUnit \SysGeneralizationSet \SysAssociationBlock</span></div>
+          <p class="example-desc">Enumeration, signal, actor, data type, unit, quantity kind, flow specification, interface block, generalization set, association block, aggregation and dependency.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=bdd,name=Catalog]
+  \SysEnumeration[at={(0,0)},compartment={}{dry\\ moist\\ wet}]{lv}{Level}
+  \SysSignal[at={(4.2,0)},values={level : Level}]{sg}{MoistureAlarm}
+  \SysActorBlock[at={(8.4,0)}]{ow}{Owner}
+  \SysDataType[at={(12.2,0)},values={x : Real}]{dt}{Point}
+  \SysQuantityKind[at={(4.2,-3.2)},symbol={V}]{qk}{Volume}
+  \SysFlowSpecification[at={(8.4,-3.2)},flow properties={in water : Liters}]{fs}{WaterFlow}
+  \SysInterfaceBlock[at={(12.2,-3.2)},operations={read()}]{ib}{IRead}
+  \SysBlock[at={(4.2,-6.4)}]{a}{Vehicle}
+  \SysBlock[at={(1.8,-9.8)}]{b}{Car}
+  \SysBlock[at={(6.6,-9.8)}]{c}{Truck}
+  \SysBlock[at={(12.2,-6.4)}]{e}{Engine}
+  \SysBlock[at={(12.2,-9.8)}]{f}{Wheel}
+  \SysUnit[at={(9,-9.8)},symbol={L}]{un}{Liter}
+  \SysGeneralizationSet{a}{b,c}{disjoint}
+  \SysAggregation[uml vertical]{e.south}{f.north}{wheels}{4}
+  \SysDependency{e.north}{ib.south}{use}
+  \SysAssociationBlock{e.west}{a.east}{}{}{}{}{un}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-cat.png" alt="Catalog of model elements"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Profile, stereotype and extension</h3><span class="example-macro">\SysProfile \SysMetaclass \SysStereotype \SysExtension</span></div>
+          <p class="example-desc">A profile with a stereotype that extends a metaclass, a model library, a subsystem and an access relation.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=pkg,name=Profile]
+  \SysProfile[at={(0,0)}]{Water}{}
+  \SysMetaclass[at={(5,0)}]{mc}{Class}
+  \SysStereotype[at={(5,-3)},values={volume : Real}]{stp}{Tank}
+  \SysExtension{stp.north}{mc.south}
+  \SysModelLibrary[at={(9.5,0)}]{Units}{}
+  \SysSubsystem[at={(9.5,-3)}]{Pumping}{}
+  \SysAccess{Pumping.north}{Units.south}
+  \SysViewpoint[at={(0,-5.5)},purpose={operation}]{vp}{Ops}{}
+  \SysView[at={(5,-5.5)}]{vw}{OpsView}{}
+  \SysConform{vw.west}{vp.east}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-cat2.png" alt="Profile, stereotype and extension"></div>
         </article>
 
         <article class="example-card">

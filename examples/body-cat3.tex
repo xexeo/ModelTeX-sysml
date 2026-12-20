@@ -1,0 +1,9 @@
+\begin{sysmldiagram}[kind=act,name=Misc]
+  \InitialNode[at={(0,0)}]{i}{}
+  \SysOverwrite[at={(4,0)}]{o}{Level}
+  \SysOptional[at={(8,0)}]{p}{Hint}
+  \ActionNode[at={(4,-2.6)}]{a}{Act}
+  \ControlFlow{i -> a}
+  \SysDiscreteFlow{a}{o}{}
+  \SysDiscreteFlow[label pos=e]{a}{p}{}
+\end{sysmldiagram}
