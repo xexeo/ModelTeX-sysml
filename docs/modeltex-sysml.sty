@@ -31,10 +31,10 @@
   \ifx\sys@tg\@empty\else\noexpand\\\fi #1 = ``\unexpanded{#2}''}}
 \long\def\sys@tagraw#1{\edef\sys@tg{\unexpanded\expandafter{\sys@tg}%
   \ifx\sys@tg\@empty\else\noexpand\\\fi \unexpanded{#1}}}
-\def\sys@cl{}\def\sys@stk{block}\def\sys@nameit{}
+\def\sys@cl{}\def\sys@stk{block}\def\sys@nameit{}\def\sys@cp{}
 \long\def\sys@addc#1#2{\g@addto@macro\sys@cl{\sys@C{#1}{#2}}}
 \long\def\sys@C#1#2{\\[3pt]\hline\noalign{\vskip3pt}%
-  \ifx\relax#1\relax\else\textbf{\scriptsize #1}\\\fi #2}
+  \ifx\relax#1\relax\else\textbf{\scriptsize \sys@cp#1}\\\fi #2}
 \long\def\sys@Cn#1{\\[3pt]\hline\noalign{\vskip3pt}#1}
 \pgfqkeys{/sysml/blk}{%
   parts/.code={\sys@addc{parts}{#1}},
@@ -50,6 +50,14 @@
   satisfies/.code={\sys@addc{satisfies}{#1}},
   owned behaviors/.code={\sys@addc{owned behaviors}{#1}},
   namespace/.code={\sys@addc{namespace}{#1}},
+  classifier behavior/.code={\sys@addc{classifier behavior}{#1}},
+  initial values/.code={\sys@addc{initial values}{#1}},
+  full ports/.code={\sys@addc{full ports}{#1}},
+  proxy ports/.code={\sys@addc{proxy ports}{#1}},
+  flow ports/.code={\sys@addc{flow ports}{#1}},
+  parameters/.code={\sys@addc{parameters}{#1}},
+  allocated elements/.code={\sys@addc{allocatedElements}{#1}},
+  allocated to elements/.code={\sys@addc{allocatedToElements}{#1}},
   bound references/.code={\sys@addc{bound references}{#1}},
   receptions/.code={\sys@addc{receptions}{#1}},
   required interfaces/.code={\sys@addc{required interfaces}{#1}},
@@ -138,6 +146,14 @@
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
     align=center,name={#2},inner sep=3pt\ifsys@ref,dashed\fi\unexpanded\expandafter{\sys@rest}]
     {\unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
+  \sys@do
+  \endgroup}
+\NewDocumentCommand\SysPartBox{O{} m m}{%
+  \begingroup
+  \def\sys@cl{}\def\sys@rest{}\def\sys@stk{}\def\sys@tg{}\def\sys@nameit{}\def\sys@cp{:\,}%
+  \pgfqkeys{/sysml/blk}{#1}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,name={#2},inner ysep=3pt\unexpanded\expandafter{\sys@rest}]
+    {\noexpand\sys@table{\unexpanded{#3}}};}%
   \sys@do
   \endgroup}
 \NewDocumentCommand\SysPartFrame{O{} m m m}{%

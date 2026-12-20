@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os vinte e seis exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os vinte e sete exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -632,6 +632,20 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-tab.png" alt="Representações tabulares"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Compartimentos de partes e portas</h3><span class="example-macro">\SysPartBox initial\ values proxy\ ports parameters</span></div>
+          <p class="example-desc">Uma parte com compartimentos, valores iniciais, comportamento do classificador, compartimentos de portas proxy, full e de fluxo e parâmetros de restrição.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Compartments]
+  \SysPartBox[at={(0,0)},values={speed : Real},initial values={speed = 0},classifier behavior={Drive}]{p1}{e : Engine}
+  \SysBlock[at={(6.4,0)},proxy ports={cmd : ICmd},full ports={bus : Bus},flow ports={in fuel : Liters}]{b}{Pump}
+  \SysConstraintBlock[at={(12,0)},parameters={a : Real\\ b : Real},constraints={\{b = 2a\}}]{cb}{Double}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-comp.png" alt="Compartimentos de partes e portas"></div>
         </article>
 
         <article class="example-card">

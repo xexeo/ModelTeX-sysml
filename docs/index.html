@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All twenty-six examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All twenty-seven examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -632,6 +632,20 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-tab.png" alt="Tabular representations"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Compartments of parts and ports</h3><span class="example-macro">\SysPartBox initial\ values proxy\ ports parameters</span></div>
+          <p class="example-desc">A part with typed compartments, initial values, classifier behavior, proxy, full and flow port compartments and constraint parameters.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Compartments]
+  \SysPartBox[at={(0,0)},values={speed : Real},initial values={speed = 0},classifier behavior={Drive}]{p1}{e : Engine}
+  \SysBlock[at={(6.4,0)},proxy ports={cmd : ICmd},full ports={bus : Bus},flow ports={in fuel : Liters}]{b}{Pump}
+  \SysConstraintBlock[at={(12,0)},parameters={a : Real\\ b : Real},constraints={\{b = 2a\}}]{cb}{Double}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-comp.png" alt="Compartments of parts and ports"></div>
         </article>
 
         <article class="example-card">
