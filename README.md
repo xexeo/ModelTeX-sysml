@@ -31,8 +31,15 @@ SysML 1.7 diagrams in LaTeX/TikZ: block definition, internal block, requirement 
 | Other nodes and paths | constraint note, stakeholder, element group, realization, instance, actor part, proxy and full ports, unidirectional connector, multibranch composition, requirement callouts, profile application |
 | Annotations | rationale, problem, comment, callouts, allocation compartments |
 
+## Shared structural views
+
+Use `collect` in bdd, ibd, par, req and pkg diagrams to enable deferred
+validation and rendering. Add `monochrome` for black-and-white printing.
+The [gallery](https://xexeo.github.io/ModelTeX-sysml/) shows a composition
+declared before its blocks and includes the source.
+
 ## Build
 
-Requires `modeltex-uml` (which loads `modeltex-base`) and the T1 font encoding. Run `latex modeltex-sysml.ins` to generate the package and `lualatex modeltex-sysml.dtx` twice for the manual. Works with pdfLaTeX and LuaLaTeX. `modeltex-sysml.dtx` is the single source.
+Requires `modeltex-uml` 1.1.0 and `modeltex-base` 0.6.4 or later and the T1 font encoding. Run `latex modeltex-sysml.ins` to generate the package and `lualatex modeltex-sysml.dtx` twice for the manual. Works with pdfLaTeX and LuaLaTeX. `modeltex-sysml.dtx` is the single source.
 
 Licence: LPPL 1.3c or later. Copyright 2026 Geraldo Xexéo.

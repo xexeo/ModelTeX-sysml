@@ -37,7 +37,7 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.png" alt="modeltex-sysml logo"></div>
-        <div class="badges"><span class="badge stable">v0.2.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
+        <div class="badges"><span class="badge stable">v0.3.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
         <h1>SysML diagrams in native LaTeX</h1>
         <p class="lead">All nine SysML diagrams, with the frame and heading of the standard: blocks, ports and interfaces, requirements, parametrics, packages and views, activities, states, sequences and use cases. Built on <code>modeltex-uml</code>.</p>
         <div class="cta-row">
@@ -689,13 +689,24 @@
           </div>
           <div class="fig"><img src="ex-pkg.png" alt="Package, view and viewpoint"></div>
         </article>
+        <article class="example-card">
+          <div class="example-head"><h3>Black-and-white structural view</h3></div>
+          <p class="example-desc">With collect, the composition can appear before the blocks it connects. The monochrome option selects the print palette.</p>
+          <pre><code>\begin{sysmldiagram}[kind=bdd,name=Water system,collect,monochrome]
+  \SysComposition{system.east}{pump.west}{delivery pump}{1}
+  \SysBlock[at={(0,0)},values={volume : Liters}]{system}{Water System}
+  \SysBlock[at={(5.6,0)}]{pump}{Pump}
+\end{sysmldiagram}</code></pre>
+          <div class="fig"><img src="ex-monochrome.png" alt="SysML block definition diagram in black and white"></div>
+          <p><a href="ex-monochrome.tex">LaTeX source</a></p>
+        </article>
       </div>
     </section>
 
     <section class="alt" id="install">
       <div class="wrap">
         <h2 class="sec-title">Install &amp; source</h2>
-        <p class="sec-sub">Everything is generated from a single literate source, <code>modeltex-sysml.dtx</code>. Requires <code>modeltex-uml</code> (which loads <code>modeltex-base</code>) and the T1 font encoding.</p>
+        <p class="sec-sub">Everything is generated from a single literate source, <code>modeltex-sysml.dtx</code>. Requires <code>modeltex-uml</code> 1.1.0 (which loads <code>modeltex-base</code>) and the T1 font encoding.</p>
         <div class="code-wrap">
           <button class="copy-btn" type="button" aria-label="Copy installation commands">Copy</button>
           <pre><code>latex modeltex-sysml.ins

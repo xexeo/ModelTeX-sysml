@@ -6,9 +6,14 @@
 \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
 \usepackage{lmodern}
 \usepackage[colors]{modeltex-sysml}
-\usepackage{hyperref}
+\usepackage[hyperindex=false]{hyperref}
 \usepackage{fvextra}
-\usepackage{booktabs}
+\usepackage{booktabs,tabularx}
+\setlength{\emergencystretch}{3em}
+\let\sysmanualmarg\marg
+\let\sysmanualoarg\oarg
+\renewcommand\marg[1]{\allowbreak\sysmanualmarg{#1}}
+\renewcommand\oarg[1]{\allowbreak\sysmanualoarg{#1}}
 \DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
   {fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={},
    breakindent=1em,numbers=left,firstnumber=last,xleftmargin=2em,xrightmargin=0pt}
@@ -25,7 +30,7 @@
 % \fi
 % \title{\textsf{modeltex-sysml}\\\large SysML 1.7 diagrams with TikZ}
 % \author{Geraldo Xexéo}
-% \date{Version 0.2.0, 20 December 2026}
+% \date{Version 0.3.0, 20 December 2026}
 % \maketitle
 % \begin{abstract}\noindent
 % \textsf{modeltex-sysml} draws the nine diagrams of SysML 1.7 with TikZ: block definition,
@@ -37,6 +42,7 @@
 % \end{abstract}
 % \tableofcontents
 %
+% \part{Introduction}
 % \section{The method in ten minutes}
 % \subsection{What SysML is for}
 % Systems engineering designs things that are not only software: a pump, a valve, a controller, a
@@ -52,13 +58,13 @@
 % The language is usually explained by four pillars, and each pillar answers one question
 % about the system.
 % \begin{center}\small
-% \begin{tabular}{@{}lll@{}}\toprule
+% \begin{tabularx}{\linewidth}{@{}l p{.29\linewidth} X@{}}\toprule
 % Pillar & Question & Diagrams\\\midrule
 % Structure & what is it made of? & block definition (\texttt{bdd}), internal block (\texttt{ibd}), package (\texttt{pkg})\\
 % Behaviour & what does it do? & activity (\texttt{act}), state machine (\texttt{stm}), sequence (\texttt{sd}), use case (\texttt{uc})\\
 % Requirements & what must it do? & requirement (\texttt{req})\\
 % Parametrics & which equations hold? & parametric (\texttt{par})\\
-% \bottomrule\end{tabular}
+% \bottomrule\end{tabularx}
 % \end{center}
 %
 % \subsection{A way of working}
@@ -93,6 +99,7 @@
 % \guillemotleft verify\guillemotright, \dots). The package draws each of them with the lines and
 % tips of the standard.
 %
+% \part{Diagram models and examples}
 % \section{Overview}
 % SysML is a profile of UML for systems engineering. This package takes the same position:
 % the lines, tips, fonts, fills and the relations of the UML library are reused, and only
@@ -104,8 +111,12 @@
 % Every command names its node, and the names are the same ones \textsf{modeltex-uml}
 % relations use, so \cs{umlassoc}, \cs{umlgen} and \cs{umldep} work between SysML nodes.
 %
-% \paragraph{Loading.} The document must use the T1 font encoding (\texttt{\textbackslash usepackage[T1]\{fontenc\}}), which has the guillemets. \verb!\usepackage[colors]{modeltex-sysml}! loads \textsf{modeltex-uml} with
-% the same option; \texttt{colors} gives each kind of element a pastel fill, \texttt{nocolors}
+% \paragraph{Loading.} Use T1 font encoding for the guillemets.
+% \begin{modeltexmanualexample}
+% \usepackage[T1]{fontenc}
+% \usepackage[colors]{modeltex-sysml}
+% \end{modeltexmanualexample}
+% The package loads \textsf{modeltex-uml} with the same option; \texttt{colors} gives each kind of element a pastel fill, \texttt{nocolors}
 % (the default) leaves them white.
 %
 % \section{Diagram frame}
@@ -204,7 +215,8 @@
 % \cs{State}, \cs{Initial}, \cs{Transition} (\texttt{from -> |event[guard]/effect| to}).
 % \sysexample{stm}
 % \subsection{Sequence diagrams}
-% \cs{Lifeline}, \cs{Message} and \cs{CombinedFragment} with \cs{InteractionOperand}.
+% Use \cs{Lifeline} for participants and \cs{Message} for exchanges.
+% Each branch of a \cs{CombinedFragment} uses \cs{InteractionOperand}.
 % \sysexample{sd}
 % \subsection{Use case diagrams}
 % \cs{Actor}, \cs{UseCase}, \cs{Subject}, \cs{Association}, \cs{Include}; the key
@@ -328,9 +340,10 @@
 % \sysexample{cat}
 % \sysexample{cat2}
 %
+% \part{Reference and verification}
 % \section{Coverage of SysML 1.7}
 % \begin{center}\small
-% \begin{tabular}{@{}lp{8.4cm}@{}}\toprule
+% \begin{tabularx}{\linewidth}{@{}p{.28\linewidth} X@{}}\toprule
 % Diagram & Elements\\\midrule
 % Block definition & blocks, constraint blocks, value types, interface blocks, flow specifications, signals, actors, enumerations, data types, units, quantity kinds, compartments, composition, aggregation, reference, association, association block, generalization and sets, dependency\\
 % Internal block & parts, reference parts, part frame, ports, flow ports, provided and required interfaces, connectors with multiplicities, item flows, binding\\
@@ -339,23 +352,61 @@
 % Package & model, model library, profile, subsystem, import, access, view, viewpoint, conform, expose, stereotype, metaclass, extension\\
 % Activity, state machine, sequence, use case & through \textsf{modeltex-uml}, in the frame of the diagram; control operators, stereotyped object nodes, continuous, discrete and probability flows, allocation partitions and callouts\\
 % Annotations & rationale, problem, comment, callouts, allocation compartments\\
-% \bottomrule\end{tabular}
+% \bottomrule\end{tabularx}
 % \end{center}
 %
 % \StopEventually{}
+% \section{Deferred structural diagrams}
+% Use \texttt{collect} on a structural \texttt{sysmldiagram} to share
+% the ModelTeX validation, shape, group and edge phases. The supported kinds
+% are \texttt{bdd}, \texttt{ibd}, \texttt{par}, \texttt{req} and
+% \texttt{pkg}. The default is immediate rendering. Use the latter for raw
+% TikZ interleaving, for elements referencing coordinates from previous
+% edges, or for behavioral diagrams with their own drawing order.
+% Diagram Common describes the dimensions and positions; the UML and
+% SysML renderers own the SysML geometry and labels. The deferred collector
+% validates the view identifiers and resolves symbolic endpoints.
+%
+% A nested part frame declares its member identifiers in order from the
+% innermost frame to the outer frame. Direct position dependencies within
+% ordinary shape declarations also retain their declaration order. A relation
+% can occur before its endpoints. Explicit ModelTeX ports such as
+% \verb|\ModelTeXViewPort{pump}{delivery}{east}| can be endpoints in
+% deferred connectors. Native drawn ports can depend on an earlier shape by
+% position. Ports positioned on a fitted frame and raw TikZ drawing
+% sequences still use the immediate environment. The option
+% \texttt{monochrome} selects the black-on-white UML palette for the current
+% figure and leaves the following figures' palette in its enclosing state.
+% \sysexample{mono}
+%
+% \section{Verification}
+% Run \verb|latex modeltex-sysml.ins| to extract the package and examples.
+% Compile the manual and \texttt{modeltex-sysml-tests.tex} with pdfLaTeX and LuaLaTeX. The tests declare a connector
+% before either part, validate an inner and an outer frame, and exercise
+% an aliased port and invalid endpoint. Repeated identifiers in consecutive
+% figures and an immediate TikZ example check scope and compatibility.
+% The monochrome example is compiled from the same source used in the
+% web gallery, and the earlier gallery covers the existing behavioral syntax.
+%
+% \part{Annotated implementation}
 % \section{Implementation}
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2021-11-15]
-\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.2.0 SysML 1.7 diagrams with TikZ]
+\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.3.0 SysML 1.7 diagrams with TikZ]
 \DeclareOption{colors}{\PassOptionsToPackage{colors}{modeltex-uml}}
 \DeclareOption{nocolors}{\PassOptionsToPackage{nocolors}{modeltex-uml}}
 \ProcessOptions\relax
-\RequirePackage{modeltex-uml}
+\RequirePackage{modeltex-uml}[2026/12/20]
 \RequirePackage{array}
 \RequirePackage{xparse}
 \usetikzlibrary{calc,decorations.markings,arrows.meta,backgrounds,fit}
 % --- appended-keys helper ---------------------------------------------------
+%    \end{modeltexmanualcode}
+% Key scanning is local to each node or edge. Store unknown TikZ options
+% without expanding their value tokens. The renderer sees the original keys
+% after the vocabulary-specific ones have been consumed.
+%    \begin{modeltexmanualcode}
 \def\sys@rest{}
 \long\def\sys@append#1#2{\edef\sys@rest{\sys@rest,#1={\unexpanded{#2}}}}
 \def\sys@unknown{%
@@ -374,7 +425,9 @@
   \ifx\sys@tg\@empty\else\noexpand\\\fi \unexpanded{#1}}}
 % --- blocks -------------------------------------------------------------------
 \def\sys@cl{}\def\sys@stk{block}\def\sys@nameit{}\def\sys@cp{}
-\long\def\sys@addc#1#2{\g@addto@macro\sys@cl{\sys@C{#1}{#2}}}
+\long\def\sys@addtokens#1{%
+  \edef\sys@cl{\unexpanded\expandafter{\sys@cl}\unexpanded{#1}}}
+\long\def\sys@addc#1#2{\sys@addtokens{\sys@C{#1}{#2}}}
 \long\def\sys@C#1#2{\\[3pt]\hline\noalign{\vskip3pt}%
   \ifx\relax#1\relax\else\textbf{\scriptsize \sys@cp#1}\\\fi #2}
 \long\def\sys@Cn#1{\\[3pt]\hline\noalign{\vskip3pt}#1}
@@ -432,11 +485,18 @@
   \begin{tabular}{@{\hspace{5pt}}l@{\hspace{5pt}}}
     \multicolumn{1}{c}{\sys@head{#1}}\sys@cl
   \end{tabular}}
+%    \end{modeltexmanualcode}
+% Every block variant uses the same compartment renderer. The UML adapter
+% passes its identifier to the OMG DD collector and holds the original
+% text and options until rendering. Plain TikZ calls render immediately.
+%    \begin{modeltexmanualcode}
 \long\def\sys@node#1#2#3#4#5{%
+  \UMLViewShape{#4}{\sys@drawnode{#1}{#2}{#3}{#4}{#5}}}
+\long\def\sys@drawnode#1#2#3#4#5{%
   \begingroup
   \def\sys@cl{}\def\sys@rest{}\def\sys@stk{#1}\def\sys@tg{}\def\sys@nameit{}%
   \pgfqkeys{/sysml/blk}{#3}%
-  \ifx\sys@tg\@empty\else\g@addto@macro\sys@cl{\sys@Cn{\sys@tg}}\fi
+  \ifx\sys@tg\@empty\else\sys@addtokens{\sys@Cn{\sys@tg}}\fi
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-#2,name={#4},inner ysep=3pt\unexpanded\expandafter{\sys@rest}]
     {\noexpand\sys@table{\unexpanded{#5}}};}%
   \sys@do
@@ -464,28 +524,40 @@
 \NewDocumentCommand\SysReference{O{} m m m m}{\umlassoc[uml directed association,#1]{#2}{#3}{}{}{#4}{#5}{}}
 \NewDocumentCommand\SysAssociation{O{} m m m m m m}{\umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}}
 \NewDocumentCommand\SysAssociationBlock{O{} m m m m m m m}{%
+  \UMLViewConnection{#2,#3,#8}{%
+    \sys@drawAssociationBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}{#8}}}
+\long\def\sys@drawAssociationBlock#1#2#3#4#5#6#7#8{%
   \umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}%
   \draw[uml link] (umlmid) -- (#8);}
 \NewDocumentCommand\SysGeneralization{O{} m m}{\umlgen[#1]{#2}{#3}}
-\NewDocumentCommand\SysGeneralizationSet{O{} m m m}{\umlgenset[#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysGeneralizationSet{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[#1]{#2}{#3}{#4}}}
 \NewDocumentCommand\SysDependency{O{} m m m}{\umldep[#1]{#2}{#3}{#4}}
 \NewDocumentCommand\SysImport{O{} m m}{\umldep[#1]{#2}{#3}{import}}
 \NewDocumentCommand\SysAccess{O{} m m}{\umldep[#1]{#2}{#3}{access}}
 \NewDocumentCommand\SysConform{O{} m m}{\umldep[#1]{#2}{#3}{conform}}
 \NewDocumentCommand\SysExpose{O{} m m}{\umldep[#1]{#2}{#3}{expose}}
 \NewDocumentCommand\SysExtension{O{} m m}{%
-  \draw[uml line,-{Triangle[length=3mm,width=3mm]},fill=black,#1] (#2) -- (#3);}
+  \UMLViewConnection{#2,#3}{%
+    \draw[uml line,-{Triangle[length=3mm,width=3mm]},fill=black,#1] (#2) -- (#3);}}
 % --- packages, models, libraries ---------------------------------------------
-\NewDocumentCommand\SysPackage{O{} m m}{\umlpackage[#1]{#2}{#3}}
-\NewDocumentCommand\SysModel{O{} m m}{\begingroup\def\modeltexuml@pkgkw{model}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysModelLibrary{O{} m m}{\begingroup\def\modeltexuml@pkgkw{modelLibrary}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysProfile{O{} m m}{\begingroup\def\modeltexuml@pkgkw{profile}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysSubsystem{O{} m m}{\begingroup\def\modeltexuml@pkgkw{subsystem}\umlpackage[#1]{#2}{#3}\endgroup}
+\NewDocumentCommand\SysPackage{O{} m m}{\UMLViewShape{#2}{\umlpackage[#1]{#2}{#3}}}
+\NewDocumentCommand\SysModel{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{model}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysModelLibrary{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{modelLibrary}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysProfile{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{profile}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysSubsystem{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{subsystem}\umlpackage[#1]{#2}{#3}\endgroup}}
 % --- parts, frames -------------------------------------------------------------
+%    \end{modeltexmanualcode}
+% A drawn part, port or compartment box has a named shape. A fitted
+% frame has a named containment group with an explicit member list. The
+% group phase computes its fit after its member shapes are drawn. Retain
+% the foreground border and name so that a nested frame remains visible.
+%    \begin{modeltexmanualcode}
 \newif\ifsys@ref
 \def\sys@mult{}
 \pgfqkeys{/sysml/part}{ref/.is if=sys@ref,mult/.store in=\sys@mult,.unknown/.code={\sys@unknown}}
 \NewDocumentCommand\SysPart{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPart{#1}{#2}{#3}}}
+\long\def\sys@drawPart#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
   \pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
@@ -494,6 +566,8 @@
   \sys@do
   \endgroup}
 \NewDocumentCommand\SysPartBox{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPartBox{#1}{#2}{#3}}}
+\long\def\sys@drawPartBox#1#2#3{%
   \begingroup
   \def\sys@cl{}\def\sys@rest{}\def\sys@stk{}\def\sys@tg{}\def\sys@nameit{}\def\sys@cp{:\,}%
   \pgfqkeys{/sysml/blk}{#1}%
@@ -502,6 +576,8 @@
   \sys@do
   \endgroup}
 \NewDocumentCommand\SysPartFrame{O{} m m m}{%
+  \UMLViewGroup{#2}{#4}{\sys@drawPartFrame{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawPartFrame#1#2#3#4{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
   \pgfqkeys{/sysml/part}{#1}%
   \def\sys@fitl{}\@for\sys@fk:=#4\do{\edef\sys@fitl{\sys@fitl(\sys@fk)}}%
@@ -533,6 +609,8 @@
     \fi
   \fi}
 \NewDocumentCommand\SysPort{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPort{#1}{#2}{#3}}}
+\long\def\sys@drawPort#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}\def\sys@pkind{}%
   \pgfqkeys{/sysml/port}{#1}%
   \ifx\sys@pedge\@empty\let\sys@pedge\sys@pside\fi
@@ -552,6 +630,8 @@
   \endgroup}
 \pgfqkeys{/sysml/if}{side/.store in=\sys@pside,.unknown/.code={\sys@unknown}}
 \NewDocumentCommand\SysProvided{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawProvided{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawProvided#1#2#3#4{%
   \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
   \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
   \draw[uml line] (#3.\sys@pside) -- ++(\sys@th:4.6mm);
@@ -560,6 +640,8 @@
   \node[uml label,anchor=south] at ($(#2)+(0,2.6mm)$) {#4};
   \endgroup}
 \NewDocumentCommand\SysRequired{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawRequired{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawRequired#1#2#3#4{%
   \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
   \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
   \pgfmathsetmacro\sys@s{\sys@th+90}\pgfmathsetmacro\sys@e{\sys@th+270}%
@@ -569,10 +651,28 @@
   \node[uml label,anchor=south] at ($(#2)+(0,2.6mm)$) {#4};
   \endgroup}
 % --- connectors -----------------------------------------------------------------
+%    \end{modeltexmanualcode}
+% Binary connectors stage two endpoints for deferred validation, then
+% resolve their semantic ports by using the core. They pass resolved
+% anchors and the original options to the existing SysML renderer. The
+% immediate branch passes the literal endpoints supplied by the caller.
+%    \begin{modeltexmanualcode}
 \def\sys@cm@a{}\def\sys@cm@b{}
 \pgfqkeys{/sysml/conn}{mult start/.store in=\sys@cm@a,mult end/.store in=\sys@cm@b,
   .unknown/.code={\sys@unknown}}
+\long\def\sys@binary#1#2#3#4#5{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageConnection{#3,#4}{%
+       \begingroup
+       \ModelTeXResolveEndpoint\sys@from{#3}%
+       \ModelTeXResolveEndpoint\sys@to{#4}%
+       #1{#2}{\sys@from}{\sys@to}{#5}%
+       \endgroup}}
+    {#1{#2}{#3}{#4}{#5}}}
+\long\def\sys@link#1#2#3#4{\modeltexLink[#1]{#2}{#3}{#4}}
 \NewDocumentCommand\SysConnector{O{} m m m}{%
+  \sys@binary\sys@drawConnector{#1}{#2}{#3}{#4}}
+\long\def\sys@drawConnector#1#2#3#4{%
   \begingroup\def\sys@rest{}\def\sys@cm@a{}\def\sys@cm@b{}\pgfqkeys{/sysml/conn}{#1}%
   \edef\sys@do{\noexpand\modeltexLink[style={uml line,-}\unexpanded\expandafter{\sys@rest}]{#2}{#3}{#4}}%
   \sys@do
@@ -581,8 +681,8 @@
   \endgroup}
 \tikzset{sys itemflow/.style={uml line,-,postaction={decorate},
   decoration={markings,mark=at position .5 with {\fill[black] (1.6mm,0) -- (-1.2mm,1.3mm) -- (-1.2mm,-1.3mm) -- cycle;}}}}
-\NewDocumentCommand\SysItemFlow{O{} m m m}{\modeltexLink[style={sys itemflow},#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysBinding{O{} m m}{\modeltexLink[style={uml line,-},#1]{#2}{#3}{}}
+\NewDocumentCommand\SysItemFlow{O{} m m m}{\sys@binary\sys@link{style={sys itemflow},#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SysBinding{O{} m m}{\sys@binary\sys@link{style={uml line,-},#1}{#2}{#3}{}}
 % --- requirements ---------------------------------------------------------------
 \def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}\def\sys@rkind{}\def\sys@rw{5.4cm}
 \pgfqkeys{/sysml/req}{id/.store in=\sys@rid,text/.store in=\sys@rtext,risk/.store in=\sys@rrisk,
@@ -598,6 +698,8 @@
   .unknown/.code={\sys@unknown}}
 \long\def\sys@rline#1#2{\ifx#2\@empty\else\\#1 = ``#2''\fi}
 \NewDocumentCommand\SysRequirement{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawRequirement{#1}{#2}{#3}}}
+\long\def\sys@drawRequirement#1#2#3{%
   \begingroup
   \def\sys@rest{}\def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}
   \def\sys@rkind{}\def\sys@rw{5.4cm}\def\sys@cl{}\def\sys@nameit{}%
@@ -621,21 +723,24 @@
 \NewDocumentCommand\SysCopy{O{} m m}{\umldep[#1]{#2}{#3}{copy}}
 \NewDocumentCommand\SysAllocate{O{} m m}{\umldep[#1]{#2}{#3}{allocate}}
 \NewDocumentCommand\SysContain{O{} m m}{%
-  \draw[uml line,#1] (#2) -- (#3);
+  \UMLViewConnection{#2,#3}{%
+    \draw[uml line,#1] (#2) -- (#3);
   \node[draw,circle,fill=white,inner sep=0pt,minimum size=3.4mm,line width=\modeltexuml@lw,
     path picture={\draw[line width=.5pt]
       (path picture bounding box.west) -- (path picture bounding box.east)
       (path picture bounding box.south) -- (path picture bounding box.north);}]
-    at ($(#2)!3.4mm!(#3)$) {};}
+    at ($(#2)!3.4mm!(#3)$) {};}}
 % callouts and comments
 \NewDocumentCommand\SysCallout{O{} m m m m}{%
   \umlnote[name={#2},#1]{\modeltexuml@guil{#3}\\ #4 #5}}
-\NewDocumentCommand\SysRationale{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{rationale}\\ #3}}
-\NewDocumentCommand\SysProblem{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{problem}\\ #3}}
-\NewDocumentCommand\SysNote{O{} m m}{\umlnote[name={#2},#1]{#3}}
-\NewDocumentCommand\SysAnnotate{O{} m m}{\draw[uml link,#1] (#2) -- (#3);}
+\NewDocumentCommand\SysRationale{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{rationale}\\ #3}}}
+\NewDocumentCommand\SysProblem{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{problem}\\ #3}}}
+\NewDocumentCommand\SysNote{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{#3}}}
+\NewDocumentCommand\SysAnnotate{O{} m m}{\UMLViewConnection{#2,#3}{\draw[uml link,#1] (#2) -- (#3);}}
 % --- parametric -----------------------------------------------------------------
 \NewDocumentCommand\SysConstraintProp{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawConstraintProp{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawConstraintProp#1#2#3#4{%
   \begingroup\def\sys@rest{}\pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-enumeration,rounded corners=5pt,minimum width=26mm,
     align=center,name={#2},inner sep=4pt\unexpanded\expandafter{\sys@rest}]
@@ -645,29 +750,31 @@
 \NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
 % --- further elements of the standard (tables 7.1--17.3) -------------------------
-\NewDocumentCommand\SysConstraintNote{O{} m m}{\umlnote[name={#2},#1]{\{#3\}}}
-\NewDocumentCommand\SysStakeholder{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{stakeholder}\\ \textbf{#3}\\ concern = ``#4''}}
-\NewDocumentCommand\SysElementGroup{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{elementGroup}\\ name = ``#3''\\ criterion = ``#4''}}
+\NewDocumentCommand\SysConstraintNote{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\{#3\}}}}
+\NewDocumentCommand\SysStakeholder{O{} m m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{stakeholder}\\ \textbf{#3}\\ concern = ``#4''}}}
+\NewDocumentCommand\SysElementGroup{O{} m m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{elementGroup}\\ name = ``#3''\\ criterion = ``#4''}}}
 \NewDocumentCommand\SysRealization{O{} m m}{\umldep[uml realization,#1]{#2}{#3}{}}
-\NewDocumentCommand\SysInstance{O{} m m m}{\umlinstance[name={#2},#1]{#3}{#4}}
+\NewDocumentCommand\SysInstance{O{} m m m}{\UMLViewShape{#2}{\umlinstance[name={#2},#1]{#3}{#4}}}
 \NewDocumentCommand\SysActorPart{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawActorPart{#1}{#2}{#3}}}
+\long\def\sys@drawActorPart#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse\pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
     align=center,name={#2},inner sep=3pt\unexpanded\expandafter{\sys@rest}]
     {\noexpand\modeltexuml@guil{actor}\noexpand\\ \unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
   \sys@do\endgroup}
 \NewDocumentCommand\SysUniConnector{O{} m m m}{%
-  \modeltexLink[style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}},#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysMultiComposition{O{} m m m}{\umlgenset[merge tip=uml filled diamond,#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysMultiAggregation{O{} m m m}{\umlgenset[merge tip=uml diamond,#1]{#2}{#3}{#4}}
+  \sys@binary\sys@link{style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}},#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SysMultiComposition{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[merge tip=uml filled diamond,#1]{#2}{#3}{#4}}}
+\NewDocumentCommand\SysMultiAggregation{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[merge tip=uml diamond,#1]{#2}{#3}{#4}}}
 \NewDocumentCommand\SysProfileApply{O{} m m}{\umldep[#1]{#2}{#3}{apply}}
 \NewDocumentCommand\SysMetamodelReference{O{} m m}{\umldep[#1]{#2}{#3}{reference}}
-\NewDocumentCommand\SysSatisfyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{satisfy}\\ #3}}
-\NewDocumentCommand\SysVerifyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{verify}\\ #3}}
-\NewDocumentCommand\SysRefineCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{refine}\\ #3}}
-\NewDocumentCommand\SysTraceCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{trace}\\ #3}}
-\NewDocumentCommand\SysDeriveCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{deriveReqt}\\ #3}}
-\NewDocumentCommand\SysMasterCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{copy}\\ #3}}
+\NewDocumentCommand\SysSatisfyCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{satisfy}\\ #3}}}
+\NewDocumentCommand\SysVerifyCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{verify}\\ #3}}}
+\NewDocumentCommand\SysRefineCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{refine}\\ #3}}}
+\NewDocumentCommand\SysTraceCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{trace}\\ #3}}}
+\NewDocumentCommand\SysDeriveCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{deriveReqt}\\ #3}}}
+\NewDocumentCommand\SysMasterCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{copy}\\ #3}}}
 % --- sequence diagram: time notation (table 12.1), used inside umlsequence ----------
 \NewDocumentCommand\SysSeqPoint{m m}{%
   \modeltexuml@sq@get\sys@sqx{x@#2}%
@@ -706,16 +813,18 @@
 \NewDocumentCommand\SysControlOperator{O{} m m}{%
   \ActionNode[#1]{#2}{\modeltexuml@guil{controlOperator}\\ #3}}
 \NewDocumentCommand\SysContinuousFlow{O{} m m m}{%
-  \modeltexLink[style={sys continuous},#1]{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
+  \sys@binary\sys@link{style={sys continuous},#1}{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
 \NewDocumentCommand\SysDiscreteFlow{O{} m m m}{%
-  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
+  \sys@binary\sys@link{style={sys discrete},#1}{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
 \NewDocumentCommand\SysProbabilityFlow{O{} m m m}{%
-  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysProb{#4}}}
+  \sys@binary\sys@link{style={sys discrete},#1}{#2}{#3}{\SysProb{#4}}}
 \NewDocumentCommand\SysNoBuffer{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{noBuffer}\\ #3}}
 \NewDocumentCommand\SysOverwrite{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{overwrite}\\ #3}}
 \NewDocumentCommand\SysOptional{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{optional}\\ #3}}
 % allocation: callout (action <- block) and partition (lanes named after blocks)
 \NewDocumentCommand\SysAllocateCallout{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawAllocateCallout{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawAllocateCallout#1#2#3#4{%
   \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
 \NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
   \Swimlanes[#1]{#2}{#3}{#4}}
@@ -733,7 +842,17 @@
 % --- diagram frame --------------------------------------------------------------
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}
 \newif\ifsys@frame\newif\ifsys@beh
-\pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,
+%    \end{modeltexmanualcode}
+% The structural environment owns the frame and picture options.
+% When collection is requested, start it inside the picture and schedule
+% the frame as the final annotation. Validation suppresses the frame and the
+% shapes together. Keep the UML behavioral environments and the public
+% immediate mode in the original drawing order.
+%    \begin{modeltexmanualcode}
+\newif\ifsys@collect
+\pgfqkeys{/sysml/dia}{%
+  collect/.is if=sys@collect,
+  monochrome/.code={\ModelTeXMonochrome\umlset{colors=false}},kind/.store in=\sys@dkind,element/.store in=\sys@delem,
   name/.store in=\sys@dname,diagram name/.store in=\sys@dnm,usage/.store in=\sys@usage,
   version/.store in=\sys@dver,description/.store in=\sys@ddesc,status/.store in=\sys@dstat,reference/.store in=\sys@dref,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
 \def\sys@el@bdd{package}\def\sys@el@req{package}\def\sys@el@uc{package}\def\sys@el@pkg{package}
@@ -768,11 +887,18 @@
     \fi
   \fi}
 \newenvironment{sysmldiagram}[1][]
-  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}\def\sys@rest{}\sys@frametrue
+  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}\def\sys@rest{}\sys@frametrue\sys@collectfalse
    \pgfqkeys{/sysml/dia}{#1}\sys@setelem
    \sys@behfalse
    \@for\sys@k:=\sys@bkinds\do{\ifx\sys@k\sys@dkind\sys@beh@true\fi}%
    \ifx\sys@dkind\sys@sdk\sys@seqtrue\else\sys@seqfalse\fi
+   \ifsys@collect
+     \ifcsname sys@struct@\sys@dkind\endcsname\else
+       \PackageError{modeltex-sysml}{Collect is available for structural diagram kinds}%
+         {Use bdd, ibd, par, req or pkg, or omit collect.}%
+       \sys@collectfalse
+     \fi
+   \fi
    \ifsys@beh
      \edef\sys@do{\noexpand\umldiagram[\unexpanded\expandafter{\sys@rest}]}%
    \else
@@ -781,9 +907,564 @@
    \ifsys@seq
      \edef\sys@do{\noexpand\umlsequence[frame={[\sys@delem]\space\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
    \fi
-   \sys@do}
-  {\ifsys@seq\endumlsequence\else\ifsys@beh\sys@drawframe\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}
+   \sys@do
+   \ifsys@collect\begin{modeltexcollect}\fi}
+  {\ifsys@seq\endumlsequence\else
+     \ifsys@beh\sys@drawframe\endumldiagram\else
+       \ifsys@collect
+         \ModelTeXViewAnnotation{\sys@drawframe}%
+         \end{modeltexcollect}%
+       \else
+         \sys@drawframe
+       \fi
+       \endtikzpicture
+     \fi
+   \fi}
+\def\sys@struct@bdd{}\def\sys@struct@ibd{}\def\sys@struct@par{}
+\def\sys@struct@req{}\def\sys@struct@pkg{}
 \def\sys@beh@true{\sys@behtrue}
 %</package>
 %    \end{modeltexmanualcode}
+% \iffalse
+%<*mono>
+\begin{sysmldiagram}[kind=bdd,name=Water system,collect,monochrome]
+  \SysComposition{system.east}{pump.west}{delivery pump}{1}
+  \SysBlock[at={(0,0)},values={volume : Liters}]{system}{Water System}
+  \SysBlock[at={(5.6,0)}]{pump}{Pump}
+\end{sysmldiagram}
+%</mono>
+% \fi
+% \iffalse
+%<*test>
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colors]{modeltex-sysml}
+\begin{document}
+\newcommand\AssertSysNode[1]{%
+  \ifcsname pgf@sh@ns@#1\endcsname\else
+    \PackageError{modeltex-sysml-tests}{Missing node #1}{}\fi}
+\newcount\SysViewCount
+\AddToHook{env/modeltexcollect/begin}{\global\advance\SysViewCount by 1}
+\extractcolorspec{umlfill-class}\OriginalSysFill
+\begin{sysmldiagram}[kind=ibd,name=Water system,collect,monochrome]
+  \SysConnector{a.out}{b.west}{Water, filtered}
+  \SysPart[at={(0,0)}]{a}{a : Filter}
+  \SysPart[at={(4,0)}]{b}{b : Pump}
+  \ModelTeXViewPort{a}{out}{east}
+  \SysPartFrame{stage}{Delivery stage}{b}
+  \SysPartFrame{system}{Water system}{a,stage}
+  \ModelTeXViewAnnotation{%
+    \AssertSysNode{a}\AssertSysNode{b}\AssertSysNode{stage}\AssertSysNode{system}}
+\end{sysmldiagram}\par
+\ifnum\SysViewCount=1\else
+  \PackageError{modeltex-sysml-tests}{Expected deferred collector}{}\fi
+\extractcolorspec{umlfill-class}\ActualSysFill
+\ifx\ActualSysFill\OriginalSysFill\else
+  \PackageError{modeltex-sysml-tests}{Monochrome state leaked}{}\fi
+\ExplSyntaxOn
+\msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+\ExplSyntaxOff
+\newcount\SysInvalidRender
+\begin{sysmldiagram}[kind=req,collect,noframe]
+  \SysSatisfy{agent}{missing}
+  \SysBlock[execute at begin node={\global\advance\SysInvalidRender by 1}]{agent}{Agent}
+\end{sysmldiagram}\par
+\ifnum\SysInvalidRender=0\else
+  \PackageError{modeltex-sysml-tests}{Invalid view rendered a shape}{}\fi
+\begin{sysmldiagram}[kind=req,collect,noframe]
+  \SysSatisfy{agent.east}{req.west}
+  \SysBlock[at={(0,0)}]{agent}{Agent}
+  \SysRequirement[at={(5,0)},text width=2cm,id=R1,text={Report earned credit}]{req}{Report}
+\end{sysmldiagram}\par
+\begin{tikzpicture}[uml diagram]
+  \SysBlock{a}{Immediate}
+  \SysBlock[right=of a]{b}{Normal}
+  \SysGeneralization{a}{b}
+  \AssertSysNode{a}\AssertSysNode{b}
+\end{tikzpicture}
+\end{document}
+%</test>
+% \fi
+% \iffalse
+%<*gallery-act>
+\begin{sysmldiagram}[kind=act,name=Irrigate]
+  \InitialNode[at={(0,0)}]{i}{}
+  \ActionNode[at={(0,-1.8)}]{rd}{Read Moisture}
+  \DecisionNode[at={(0,-3.7)}]{d}{}
+  \ActionNode[at={(4.2,-3.7)}]{op}{Open Valve}
+  \ObjectNode[at={(4.2,-5.7)}]{w}{Water}
+  \ActionNode[at={(8.4,-3.7)}]{cl}{Close Valve}
+  \ActivityFinalNode[at={(8.4,-5.7)}]{fin}{}
+  \ControlFlow{i -> rd}
+  \ControlFlow{rd -> d}
+  \ControlFlow{d -> |[dry]| op}
+  \ControlFlow{op -> cl}
+  \ControlFlow{cl -> fin}
+  \ObjectFlow{op -> w}
+  \Swimlanes{lanes}{Sensor, Controller}{i,rd|d,op,cl,fin,w}
+\end{sysmldiagram}
+%</gallery-act>
+% \fi
+% \iffalse
+%<*gallery-actx>
+\begin{sysmldiagram}[kind=act,name=Dose]
+  \InitialNode[at={(0,0)}]{i}{}
+  \SysControlOperator[at={(0,-2)}]{co}{Enable}
+  \ActionNode[at={(5,-2)}]{ad}{Add Water}
+  \SysNoBuffer[at={(5,-4.4)}]{w}{Water}
+  \ActionNode[at={(10,-2)}]{st}{Stop Dose}
+  \SysAllocateCallout[at={(10,-4.2)}]{al}{Pump}{Dosing}
+  \ControlFlow{i -> co}
+  \ControlFlow{co -> ad}
+  \SysProbabilityFlow{ad}{st}{0.9}
+  \SysContinuousFlow[label pos=w]{ad}{w}{}
+  \SysAnnotate{al}{st.south}
+  \Swimlanes{lanes}{Controller, Pump}{i,co|ad,st,w}
+\end{sysmldiagram}
+%</gallery-actx>
+% \fi
+% \iffalse
+%<*gallery-alloc>
+\begin{sysmldiagram}[kind=bdd,name=Allocation]
+  \SysBlock[at={(0,0)},allocated from={Irrigate\\ Read Moisture}]{ctl}{Controller}
+  \SysBlock[at={(6,0)},allocated to={Controller}]{act}{Irrigate}
+  \SysAllocate{act.west}{ctl.east}
+  \SysRationale[at={(3,-3)}]{rt}{Software decides, hardware acts}
+  \SysAnnotate{rt}{act.south west}
+  \SysProblem[at={(9,-3)}]{pb}{Latency of the soil probe}
+  \SysAnnotate{pb}{act.south east}
+\end{sysmldiagram}
+%</gallery-alloc>
+% \fi
+% \iffalse
+%<*gallery-bdd>
+\begin{sysmldiagram}[kind=bdd,name=Irrigation]
+  \SysBlock[at={(6,0)},values={capacity : Liters},operations={start()\\ stop()}]{sys}{IrrigationSystem}
+  \SysBlock[at={(0,-4.4)},values={schedule : Schedule},operations={decide()}]{ctl}{Controller}
+  \SysBlock[at={(4.3,-4.4)},values={flow : Liters}]{pump}{Pump}
+  \SysBlock[at={(8.4,-4.4)},values={open : Boolean}]{valve}{Valve}
+  \SysBlock[at={(12.8,-4.4)}]{sen}{Sensor}
+  \SysBlock[at={(12.8,-8)},values={humidity : Percent}]{ms}{MoistureSensor}
+  \SysValueType[at={(0,-8)},compartment={}{unit = L}]{lit}{Liters}
+  \SysComposition[uml vertical]{[xshift=-14mm]sys.south}{ctl.north}{controller}{1}
+  \SysComposition[uml vertical]{[xshift=-5mm]sys.south}{pump.north}{pump}{1}
+  \SysComposition[uml vertical]{[xshift=5mm]sys.south}{valve.north}{valves}{1..*}
+  \SysComposition[uml vertical]{[xshift=14mm]sys.south}{sen.north}{sensors}{*}
+  \SysGeneralization{ms.north}{sen.south}
+  \SysReference[uml vertical]{ctl.south}{lit.north}{}{}
+\end{sysmldiagram}
+%</gallery-bdd>
+% \fi
+% \iffalse
+%<*gallery-cat>
+\begin{sysmldiagram}[kind=bdd,name=Catalog]
+  \SysEnumeration[at={(0,0)},compartment={}{dry\\ moist\\ wet}]{lv}{Level}
+  \SysSignal[at={(4.2,0)},values={level : Level}]{sg}{MoistureAlarm}
+  \SysActorBlock[at={(8.4,0)}]{ow}{Owner}
+  \SysDataType[at={(12.2,0)},values={x : Real}]{dt}{Point}
+  \SysQuantityKind[at={(4.2,-3.2)},symbol={V}]{qk}{Volume}
+  \SysFlowSpecification[at={(8.4,-3.2)},flow properties={in water : Liters}]{fs}{WaterFlow}
+  \SysInterfaceBlock[at={(12.2,-3.2)},operations={read()}]{ib}{IRead}
+  \SysBlock[at={(4.2,-6.4)}]{a}{Vehicle}
+  \SysBlock[at={(1.8,-9.8)}]{b}{Car}
+  \SysBlock[at={(6.6,-9.8)}]{c}{Truck}
+  \SysBlock[at={(12.2,-6.4)}]{e}{Engine}
+  \SysBlock[at={(12.2,-9.8)}]{f}{Wheel}
+  \SysUnit[at={(9,-9.8)},symbol={L}]{un}{Liter}
+  \SysGeneralizationSet{a}{b,c}{disjoint}
+  \SysAggregation[uml vertical]{e.south}{f.north}{wheels}{4}
+  \SysDependency{e.north}{ib.south}{use}
+  \SysAssociationBlock{e.west}{a.east}{}{}{}{}{un}
+\end{sysmldiagram}
+%</gallery-cat>
+% \fi
+% \iffalse
+%<*gallery-cat2>
+\begin{sysmldiagram}[kind=pkg,name=Profile]
+  \SysProfile[at={(0,0)}]{Water}{}
+  \SysMetaclass[at={(5,0)}]{mc}{Class}
+  \SysStereotype[at={(5,-3)},values={volume : Real}]{stp}{Tank}
+  \SysExtension{stp.north}{mc.south}
+  \SysModelLibrary[at={(9.5,0)}]{Units}{}
+  \SysSubsystem[at={(9.5,-3)}]{Pumping}{}
+  \SysAccess{Pumping.north}{Units.south}
+  \SysViewpoint[at={(0,-5.5)},purpose={operation}]{vp}{Ops}{}
+  \SysView[at={(5,-5.5)}]{vw}{OpsView}{}
+  \SysConform{vw.west}{vp.east}
+\end{sysmldiagram}
+%</gallery-cat2>
+% \fi
+% \iffalse
+%<*gallery-cat3>
+\begin{sysmldiagram}[kind=act,name=Misc]
+  \InitialNode[at={(0,1.8)}]{i}{}
+  \ActionNode[at={(0,0)}]{a}{Act}
+  \SysOverwrite[at={(6,1.6)}]{o}{Level}
+  \SysOptional[at={(6,-1.6)}]{p}{Hint}
+  \ControlFlow{i -> a}
+  \SysDiscreteFlow[label pos=n]{a.east}{o.west}{}
+  \SysDiscreteFlow[label pos=s]{a.east}{p.west}{}
+\end{sysmldiagram}
+%</gallery-cat3>
+% \fi
+% \iffalse
+%<*gallery-comp>
+\begin{sysmldiagram}[kind=ibd,name=Compartments]
+  \SysPartBox[at={(0,0)},values={speed : Real},initial values={speed = 0},classifier behavior={Drive}]{p1}{e : Engine}
+  \SysBlock[at={(6.4,0)},proxy ports={cmd : ICmd},full ports={bus : Bus},flow ports={in fuel : Liters}]{b}{Pump}
+  \SysConstraintBlock[at={(12,0)},parameters={a : Real\\ b : Real},constraints={\{b = 2a\}}]{cb}{Double}
+\end{sysmldiagram}
+%</gallery-comp>
+% \fi
+% \iffalse
+%<*gallery-frame>
+\begin{sysmldiagram}[kind=uc,name=Garden Care,diagram name=Context,usage=ContextDiagram,version={1.0},description={Who uses the garden system},status={complete},reference={SRS 3.1},straight]
+  \Actor[at={(-1.8,0)}]{ow}{Owner}
+  \UseCase[at={(3.8,0)}]{ir}{Irrigate Garden}
+  \Subject{gs}{Garden System}{ir}
+  \Association{ow -- ir}
+\end{sysmldiagram}
+%</gallery-frame>
+% \fi
+% \iffalse
+%<*gallery-ibd>
+\begin{sysmldiagram}[kind=ibd,name=IrrigationSystem]
+  \SysPart[at={(0,0)},minimum width=30mm]{ctl}{c : Controller}
+  \SysPart[at={(8.5,2.4)},minimum width=30mm,mult=1..*]{val}{v : Valve}
+  \SysPart[at={(8.5,-2.4)},minimum width=30mm]{pmp}{p : Pump}
+  \SysPart[at={(0,4.8)},minimum width=36mm,mult=*,ref]{sen}{s : MoistureSensor}
+  \SysPort[at={([yshift=3mm]ctl.east)},side=east,edge=east,flow=out]{cv}{}
+  \SysPort[at={([yshift=-3mm]ctl.east)},side=east,edge=east,flow=out]{cp}{}
+  \SysPort[at={(val.west)},side=west,edge=west,flow=in]{vc}{}
+  \SysPort[at={(pmp.west)},side=west,edge=west,flow=in]{pc}{}
+  \SysPort[at={(sen.south)},side=east,edge=south,flow=out]{so}{}
+  \SysPort[at={(ctl.north)},side=east,edge=north,flow=in]{ci}{}
+  \SysItemFlow[route=straight,label at=.62,label pos=n]{cv}{vc}{command : Signal}
+  \SysItemFlow[route=straight,label at=.62,label pos=s]{cp}{pc}{start : Signal}
+  \SysItemFlow[route=straight,label at=.3,label pos=e]{so}{ci}{reading : Moisture}
+\end{sysmldiagram}
+%</gallery-ibd>
+% \fi
+% \iffalse
+%<*gallery-iface>
+\begin{sysmldiagram}[kind=ibd,element=block,name=IrrigationSystem]
+  \SysPart[at={(0,0)}]{ctl}{c : Controller}
+  \SysPart[at={(8,0)}]{pump}{p : Pump}
+  \SysPort[at={(ctl.east)},side=north,edge=east,flow=out]{cp}{start}
+  \SysPort[at={(pump.west)},side=north,edge=west,flow=in]{pp}{start}
+  \SysConnector{cp}{pp}{}
+  \SysPart[at={(0,-3.6)}]{sen}{s : Sensor}
+  \SysPart[at={(8,-3.6)}]{rd}{r : Reader}
+  \SysRequired[side=east]{rq}{sen}{IRead}
+  \SysProvided[side=west]{pv}{rd}{IRead}
+  \draw[uml line] (rq) -- (pv);
+  \SysPartFrame{sys}{IrrigationSystem}{ctl,pump,sen,rd}
+\end{sysmldiagram}
+%</gallery-iface>
+% \fi
+% \iffalse
+%<*gallery-nest>
+\begin{sysmldiagram}[kind=ibd,name=Vehicle]
+  \SysPart[at={(0,0)}]{e}{e : Engine}
+  \SysPart[at={(5,0)}]{t}{t : Transmission}
+  \SysPart[at={(10,0)}]{w}{w : Wheel [4]}
+  \SysPartFrame{drv}{drive : Driveline}{t,w}
+  \SysPartFrame{veh}{v : Vehicle}{e,drv}
+  \SysConnector{e.east}{t.west}{}
+  \SysConnector{t.east}{w.west}{}
+  \SysAllocateCallout[at={(5,-3.6)}]{al}{Engine}{Drive}
+  \SysAnnotate{al}{e.south}
+\end{sysmldiagram}
+%</gallery-nest>
+% \fi
+% \iffalse
+%<*gallery-par>
+\begin{sysmldiagram}[kind=par,name=WaterBalance]
+  \SysConstraintProp[at={(0,0)},minimum width=58mm,minimum height=22mm]{eq}{wb : WaterBalance}{demand = area $\times$ rate}
+  \SysValueProp[at={(-7.2,2)}]{area}{area : Area}
+  \SysValueProp[at={(-7.2,-2)}]{rate}{rate : Rate}
+  \SysValueProp[at={(7.2,0)}]{dem}{demand : Liters}
+  \SysParam[at={([yshift=5mm]eq.west)},side=east,edge=west]{pa}{area}
+  \SysParam[at={([yshift=-5mm]eq.west)},side=east,edge=west]{pr}{rate}
+  \SysParam[at={(eq.east)},side=west,edge=east]{pd}{demand}
+  \SysBinding[route=straight]{area.east}{pa.west}
+  \SysBinding[route=straight]{rate.east}{pr.west}
+  \SysBinding{pd.east}{dem.west}
+\end{sysmldiagram}
+%</gallery-par>
+% \fi
+% \iffalse
+%<*gallery-pkg>
+\begin{sysmldiagram}[kind=pkg,name=Garden Model]
+  \SysModel[at={(0,0)}]{Garden}{}
+  \SysPackage[at={(0,-3.2)}]{Structure}{}
+  \SysPackage[at={(4.6,-3.2)}]{Requirements}{}
+  \SysPackage[at={(9.2,-3.2)}]{Behavior}{}
+  \SysViewpoint[at={(0,-6.8)},stakeholder={Owner},concern={watering effort},language={SysML}]{vp}{OwnerViewpoint}{}
+  \SysView[at={(8,-6.8)}]{vw}{OwnerView}{}
+  \SysContain{Garden.south}{Structure.north}
+  \SysImport{Requirements.west}{Structure.east}
+  \SysImport{Behavior.west}{Requirements.east}
+  \SysConform{vw.west}{vp.east}
+  \SysExpose{vw.north}{Requirements.south}
+\end{sysmldiagram}
+%</gallery-pkg>
+% \fi
+% \iffalse
+%<*gallery-pst>
+\begin{sysmldiagram}[kind=bdd,name=Property Types]
+  \SysBlock[at={(0,0)},bound references={speed : Real},receptions={start(t : Time)}]{eng}{Engine}
+  \SysPropertySpecificType[at={(6,0)},values={limit : Real}]{ps}{Rated}{Engine}
+\end{sysmldiagram}
+%</gallery-pst>
+% \fi
+% \iffalse
+%<*gallery-req>
+\begin{sysmldiagram}[kind=req,name=Irrigation Requirements]
+  \SysRequirement[at={(0,0)},id=R1,text={The system shall keep soil moisture above 30\%.}]{r1}{Moisture}
+  \SysRequirement[at={(-4.2,-4)},id=R1.1,text={The sensor shall read at least every 10 minutes.},kind=performance]{r11}{ReadRate}
+  \SysRequirement[at={(4.6,-4)},id=R1.2,text={The valve shall open within 2 seconds.},kind=functional]{r12}{OpenTime}
+  \SysBlock[at={(-4.2,-8)}]{sen}{MoistureSensor}
+  \SysBlock[at={(4.6,-8)}]{val}{Valve}
+  \SysBlock[at={(-4.2,-11)},stereotype=testCase]{t1}{CheckReadRate}
+  \coordinate (k1) at ([xshift=-12mm]r1.south);
+  \coordinate (k2) at ([xshift=12mm]r1.south);
+  \SysContain{k1}{r11.north}
+  \SysContain{k2}{r12.north}
+  \SysSatisfy{sen.north}{r11.south}
+  \SysSatisfy{val.north}{r12.south}
+  \SysVerify{t1.north}{sen.south}
+\end{sysmldiagram}
+%</gallery-req>
+% \fi
+% \iffalse
+%<*gallery-sd>
+\begin{sysmldiagram}[kind=sd,name=Irrigation Cycle]
+  \Lifeline{c}{:Controller}
+  \Lifeline{s}{:Sensor}
+  \Lifeline{v}{:Valve}
+  \Message[activate]{c -> s}{read()}
+  \Message[deactivate]{s --> c}{moisture}
+  \CombinedFragment{alt}{c,v}{moisture low}
+    \Message[activate]{c -> v}{open()}
+    \Message[deactivate]{v --> c}{opened}
+  \InteractionOperand{else}
+    \Message{c -> c}{wait()}
+  \EndCombinedFragment
+\end{sysmldiagram}
+%</gallery-sd>
+% \fi
+% \iffalse
+%<*gallery-seqt>
+\begin{sysmldiagram}[kind=sd,name=Timing]
+  \Lifeline{c}{:Controller}
+  \Lifeline{v}{:Valve}
+  \SysGate{g}{in}
+  \SysSeqPoint{p1}{c}
+  \Message{c -> v}{open()}
+  \SysSeqPoint{p2}{v}
+  \SysTimeObservation{t1}{v}{t = now}
+  \Gap{0.5}
+  \SysCoregion{v}{0.8}
+  \Gap{0.3}
+  \Message{v --> c}{opened}
+  \SysSeqPoint{p3}{c}
+  \SysDurationConstraint{p1}{p3}{d..3d}
+  \SysGeneralOrdering{t1}{p3}
+  \SysTimeConstraint{p3}{t < 5}
+\end{sysmldiagram}
+%</gallery-seqt>
+% \fi
+% \iffalse
+%<*gallery-spec1>
+\begin{sysmldiagram}[kind=ibd,name=Station]
+  \SysActorPart[at={(0,0)}]{op}{o : Operator}
+  \SysPart[at={(8,0)}]{st}{s : Station}
+  \SysPort[at={(st.west)},side=north,edge=west,kind=proxy]{pp}{ctl : IControl}
+  \SysPort[at={(st.east)},side=north,edge=east,kind=full]{fp}{bus : Bus}
+  \SysUniConnector{op.east}{pp}{}
+  \SysInstance[at={(0,-3.4)}]{i1}{w1 : Wheel}{tire = "Michelin"}
+  \SysConstraintNote[at={(8,-3.4)}]{cn}{self.size > 0}
+\end{sysmldiagram}
+%</gallery-spec1>
+% \fi
+% \iffalse
+%<*gallery-spec2>
+\begin{sysmldiagram}[kind=bdd,name=Multibranch]
+  \SysBlock[at={(4,0)}]{car}{Car}
+  \SysBlock[at={(0,-3.2)}]{e}{Engine}
+  \SysBlock[at={(4,-3.2)}]{w}{Wheel}
+  \SysBlock[at={(8,-3.2)}]{d}{Door}
+  \SysMultiComposition{car}{e,w,d}{}
+  \SysStakeholder[at={(11,0)}]{sk}{Driver}{comfort}
+  \SysElementGroup[at={(11,-1.8)}]{eg}{Parts}{owned by Car}
+  \SysRealization[uml vertical]{e.south}{w.south}
+\end{sysmldiagram}
+%</gallery-spec2>
+% \fi
+% \iffalse
+%<*gallery-stm>
+\begin{sysmldiagram}[kind=stm,element=state machine,name=Valve]
+  \Initial[at={(0,0)}]{i}{}
+  \State[at={(3,0)}]{cl}{Closed}
+  \State[at={(9.4,0)}]{op}{Open}{entry/startFlow()\\ exit/stopFlow()}
+  \State[at={(9.4,-3.4)}]{er}{Fault}
+  \Transition{i -> cl}
+  \Transition{cl -> |[dry]/open| op}
+  \Transition{er -> |reset| cl}
+  \Transition{op -> |blocked| er}
+\end{sysmldiagram}
+%</gallery-stm>
+% \fi
+% \iffalse
+%<*gallery-tab>
+\begin{sysmldiagram}[kind=pkg,name=Allocations,noframe]
+  \node[anchor=north west] (t1) at (0,0) {\SysAllocationTable{
+    allocate & ProportionPower & PowerControlUnit\\
+    allocate & ProvideGasPower & InternalCombustionEngine\\
+    allocate & ControlElectricPower & ElectricalPowerController}};
+  \node[anchor=north west] (t2) at ([yshift=-6mm]t1.south west) {\SysMatrix{3}
+    {&PowerControlUnit&Engine&Controller}
+    {A1 : ProportionPower&\SysMark&&\\ A2 : ProvideGasPower&&\SysMark&\\ A3 : ControlElectricPower&&&\SysMark}};
+  \node[anchor=north west] at ([yshift=-6mm]t2.south west) {\SysRequirementsTable{
+    R1 & Moisture & Keep soil moisture above 30\,\%. & Controller & CheckReadRate & Crop yield}};
+\end{sysmldiagram}
+%</gallery-tab>
+% \fi
+% \iffalse
+%<*gallery-uact1>
+\begin{sysmldiagram}[kind=act,name=Pins,straight]
+  \ActionNode[at={(0,0)},minimum width=24mm]{a1}{Fill Order}
+  \InputPin[at={(a1.west)},uml pin arrow=right,uml pos=left]{i1}{order: Order}
+  \OutputPin[at={(a1.east)},uml pin arrow=right,uml pos=right]{o1}{filled}
+  \ActionNode[at={(7.8,0)},minimum width=24mm]{a2}{Ship Order}
+  \InputPin[at={(a2.west)},uml stream,uml pin arrow=right,uml annotation=stream,uml pos=left]{i2}{lines}
+  \OutputPin[at={(a2.east)},uml stream,uml in state=shipped,uml pos=right]{o2}{parcel}
+  \ActionNode[at={(15.4,0)},minimum width=24mm]{a3}{Charge Card}
+  \OutputPin[at={(a3.east)},uml exception=right,uml pos=below]{o3}{error}
+  \ActionNode[at={(19.8,0)},minimum width=20mm]{h}{Notify}
+  \InputPin[at={(h.west)}]{ih}{}
+  \ObjectFlow{o3 -> ih}
+  \ActionNode[at={(0,-3.2)}]{b1}{Pack}
+  \Pin[at={(3.2,-3.2)},uml pos=above]{sp}{Parcel}
+  \ActionNode[at={(6.4,-3.2)}]{b2}{Label}
+  \ObjectFlow{b1 -> sp -> b2}
+  \ActionNode[at={(11,-3.2)},minimum width=24mm]{ad}{Add}
+  \ValuePin[at={(ad.west)},uml pos=left]{vp}{5}
+  \ControlPin[at={(ad.east)},uml pos=right]{cp}{}
+  \ActionNode[at={(3,-7)},minimum height=26mm,minimum width=24mm]{c}{Process}
+  \InputPin[at={([yshift=6mm]c.west)}]{p1}{}
+  \InputPin[at={([yshift=3.4mm]c.west)}]{p2}{}
+  \InputPin[at={([yshift=-5mm]c.west)}]{p3}{}
+  \ParameterSet{ps1}{p1,p2}
+  \ParameterSet{ps2}{p3}
+  \ActionNode[at={(10,-6.8)}]{d}{Dispense Drink}
+  \LocalPrecondition[for=d,at={(10,-4.8)}]{lp}{coin inserted}
+  \LocalPostcondition[for=d,at={(10,-8.9)}]{lq}{drink dispensed}
+\end{sysmldiagram}
+%</gallery-uact1>
+% \fi
+% \iffalse
+%<*gallery-uact2>
+\begin{sysmldiagram}[kind=act,name=Regions,straight]
+  \InitialNode[at={(0,0)}]{i}{}
+  \ActionNode[at={(2.8,0)}]{a1}{Fill Order}
+  \ActionNode[at={(6.8,0)}]{a2}{Ship Order}
+  \AcceptEventAction[at={(4.8,-2.6)}]{ev}{Cancel Request}
+  \ActionNode[at={(11.6,-2.6)}]{can}{Cancel Order}
+  \InterruptibleRegion{ir}{a1,a2,ev}
+  \ControlFlow{i -> a1}
+  \ControlFlow{a1 -> a2}
+  \InterruptingEdge{ev -> can}
+  \ObjectNode[at={(0,-6.6)}]{ol}{Line Items}
+  \ActionNode[at={(4,-6.6)}]{chk}{Check Item}
+  \ExpansionRegion{er}{iterative}{chk}
+  \ActionNode[at={(10,-6.6)}]{chg}{Charge Card}
+  \ActionNode[at={(10,-9.6)}]{nt}{Notify Customer}
+  \InputPin[at={(nt.north)}]{hp}{}
+  \ControlFlow{ol -> er}
+  \ControlFlow{er -> chg}
+  \ExceptionHandler{chg -> |PaymentError| hp}
+\end{sysmldiagram}
+%</gallery-uact2>
+% \fi
+% \iffalse
+%<*gallery-uc>
+\begin{sysmldiagram}[kind=uc,name=Garden Care,straight]
+  \Actor[at={(-1.8,0)}]{ow}{Owner}
+  \Actor[at={(14.2,0)}]{wx}{Weather Service}
+  \UseCase[at={(3.8,1.8)}]{ir}{Irrigate Garden}
+  \UseCase[at={(3.8,-1.6)}]{pl}{Plan Schedule}
+  \UseCase[at={(9.4,1.8)}]{fc}{Check Forecast}
+  \Subject{gs}{Garden System}{ir,pl,fc}
+  \Association{ow -- ir}
+  \Association{ow -- pl}
+  \Association{wx -- fc}
+  \Include{ir -> fc}
+\end{sysmldiagram}
+%</gallery-uc>
+% \fi
+% \iffalse
+%<*gallery-usd>
+\begin{sysmldiagram}[kind=sd,name=Fragments]
+  \Lifeline{c}{:Customer}
+  \Lifeline{o}{:Order}
+  \Lifeline{s}{:Stock}
+  \Message{c -> o}{place()}
+  \CombinedFragment{alt}{c,o,s}{in stock}
+    \Message[activate]{o -> s}{reserve()}
+    \Message[deactivate]{s --> o}{ok}
+  \InteractionOperand{else}
+    \Message{o --> c}{rejected}
+  \EndCombinedFragment
+  \CombinedFragment{loop}{c,o}{each item}
+    \Message{c ->> o}{add(item)}
+  \EndCombinedFragment
+  \InteractionUse{c,o}{Payment}
+  \StateInvariant{o}{paid}
+\end{sysmldiagram}
+%</gallery-usd>
+% \fi
+% \iffalse
+%<*gallery-ustm>
+\begin{sysmldiagram}[kind=stm,name=Pseudostates]
+  \Initial[at={(0,0)}]{p1}{initial}
+  \FinalState[at={(2.8,0)}]{p2}{final}
+  \Junction[at={(5.4,0)}]{p3}{junction}
+  \Choice[at={(8,0)}]{p4}{}
+  \node[uml label,anchor=north] at (p4.south) {choice};
+  \ShallowHistory[at={(10.8,0)}]{p5}{shallowHistory}
+  \DeepHistory[at={(14,0)}]{p6}{deepHistory}
+  \Terminate[at={(0,-2.4)}]{p7}{terminate}
+  \Fork[at={(3,-2.4)}]{p8}{fork, join}
+  \Fork[at={(6.4,-2.4)},uml horizontal]{p9}{}
+  \EntryPoint[at={(9.2,-2.4)}]{p10}{entryPoint}
+  \ExitPoint[at={(12.6,-2.4)}]{p11}{exitPoint}
+  \Initial[at={(0,-5.8)}]{i}{}
+  \State[at={(2.6,-5.8)}]{a}{A}
+  \Choice[at={(5.6,-5.8)}]{c}{}
+  \State[at={(5.6,-3.6)}]{b}{B}
+  \State[at={(5.6,-8)}]{d}{D}
+  \Junction[at={(9.2,-5.8)}]{j}{}
+  \FinalState[at={(11.2,-5.8)}]{f}{}
+  \Transition{i -> a}
+  \Transition{a -> |go| c}
+  \Transition{c -> |[x > 0]| b}
+  \Transition{c -> |[else]| d}
+  \Transition{b -> j}
+  \Transition{d -> j}
+  \Transition{j -> f}
+\end{sysmldiagram}
+%</gallery-ustm>
+% \fi
+% \iffalse
+%<*gallery-uuc>
+\begin{sysmldiagram}[kind=uc,name=Extend,LR,gap=4.5cm]
+  \UseCase[extension points={selection}]{perf}{Perform ATM Transaction}
+  \UseCase{help}{On-line Help}
+  \Extend[note={condition: \{customer selected HELP\}\\extension point: selection}]{help -> perf}
+\end{sysmldiagram}
+%</gallery-uuc>
+% \fi
 % \Finale

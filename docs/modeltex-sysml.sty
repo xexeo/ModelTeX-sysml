@@ -8,11 +8,11 @@
 %% Copyright (C) 2026 Geraldo Xexéo. LPPL 1.3c or later.
 %% Generated file. Edit the dtx source.
 \NeedsTeXFormat{LaTeX2e}[2021-11-15]
-\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.2.0 SysML 1.7 diagrams with TikZ]
+\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.3.0 SysML 1.7 diagrams with TikZ]
 \DeclareOption{colors}{\PassOptionsToPackage{colors}{modeltex-uml}}
 \DeclareOption{nocolors}{\PassOptionsToPackage{nocolors}{modeltex-uml}}
 \ProcessOptions\relax
-\RequirePackage{modeltex-uml}
+\RequirePackage{modeltex-uml}[2026/12/20]
 \RequirePackage{array}
 \RequirePackage{xparse}
 \usetikzlibrary{calc,decorations.markings,arrows.meta,backgrounds,fit}
@@ -32,7 +32,9 @@
 \long\def\sys@tagraw#1{\edef\sys@tg{\unexpanded\expandafter{\sys@tg}%
   \ifx\sys@tg\@empty\else\noexpand\\\fi \unexpanded{#1}}}
 \def\sys@cl{}\def\sys@stk{block}\def\sys@nameit{}\def\sys@cp{}
-\long\def\sys@addc#1#2{\g@addto@macro\sys@cl{\sys@C{#1}{#2}}}
+\long\def\sys@addtokens#1{%
+  \edef\sys@cl{\unexpanded\expandafter{\sys@cl}\unexpanded{#1}}}
+\long\def\sys@addc#1#2{\sys@addtokens{\sys@C{#1}{#2}}}
 \long\def\sys@C#1#2{\\[3pt]\hline\noalign{\vskip3pt}%
   \ifx\relax#1\relax\else\textbf{\scriptsize \sys@cp#1}\\\fi #2}
 \long\def\sys@Cn#1{\\[3pt]\hline\noalign{\vskip3pt}#1}
@@ -91,10 +93,12 @@
     \multicolumn{1}{c}{\sys@head{#1}}\sys@cl
   \end{tabular}}
 \long\def\sys@node#1#2#3#4#5{%
+  \UMLViewShape{#4}{\sys@drawnode{#1}{#2}{#3}{#4}{#5}}}
+\long\def\sys@drawnode#1#2#3#4#5{%
   \begingroup
   \def\sys@cl{}\def\sys@rest{}\def\sys@stk{#1}\def\sys@tg{}\def\sys@nameit{}%
   \pgfqkeys{/sysml/blk}{#3}%
-  \ifx\sys@tg\@empty\else\g@addto@macro\sys@cl{\sys@Cn{\sys@tg}}\fi
+  \ifx\sys@tg\@empty\else\sys@addtokens{\sys@Cn{\sys@tg}}\fi
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-#2,name={#4},inner ysep=3pt\unexpanded\expandafter{\sys@rest}]
     {\noexpand\sys@table{\unexpanded{#5}}};}%
   \sys@do
@@ -121,26 +125,32 @@
 \NewDocumentCommand\SysReference{O{} m m m m}{\umlassoc[uml directed association,#1]{#2}{#3}{}{}{#4}{#5}{}}
 \NewDocumentCommand\SysAssociation{O{} m m m m m m}{\umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}}
 \NewDocumentCommand\SysAssociationBlock{O{} m m m m m m m}{%
+  \UMLViewConnection{#2,#3,#8}{%
+    \sys@drawAssociationBlock{#1}{#2}{#3}{#4}{#5}{#6}{#7}{#8}}}
+\long\def\sys@drawAssociationBlock#1#2#3#4#5#6#7#8{%
   \umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}%
   \draw[uml link] (umlmid) -- (#8);}
 \NewDocumentCommand\SysGeneralization{O{} m m}{\umlgen[#1]{#2}{#3}}
-\NewDocumentCommand\SysGeneralizationSet{O{} m m m}{\umlgenset[#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysGeneralizationSet{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[#1]{#2}{#3}{#4}}}
 \NewDocumentCommand\SysDependency{O{} m m m}{\umldep[#1]{#2}{#3}{#4}}
 \NewDocumentCommand\SysImport{O{} m m}{\umldep[#1]{#2}{#3}{import}}
 \NewDocumentCommand\SysAccess{O{} m m}{\umldep[#1]{#2}{#3}{access}}
 \NewDocumentCommand\SysConform{O{} m m}{\umldep[#1]{#2}{#3}{conform}}
 \NewDocumentCommand\SysExpose{O{} m m}{\umldep[#1]{#2}{#3}{expose}}
 \NewDocumentCommand\SysExtension{O{} m m}{%
-  \draw[uml line,-{Triangle[length=3mm,width=3mm]},fill=black,#1] (#2) -- (#3);}
-\NewDocumentCommand\SysPackage{O{} m m}{\umlpackage[#1]{#2}{#3}}
-\NewDocumentCommand\SysModel{O{} m m}{\begingroup\def\modeltexuml@pkgkw{model}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysModelLibrary{O{} m m}{\begingroup\def\modeltexuml@pkgkw{modelLibrary}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysProfile{O{} m m}{\begingroup\def\modeltexuml@pkgkw{profile}\umlpackage[#1]{#2}{#3}\endgroup}
-\NewDocumentCommand\SysSubsystem{O{} m m}{\begingroup\def\modeltexuml@pkgkw{subsystem}\umlpackage[#1]{#2}{#3}\endgroup}
+  \UMLViewConnection{#2,#3}{%
+    \draw[uml line,-{Triangle[length=3mm,width=3mm]},fill=black,#1] (#2) -- (#3);}}
+\NewDocumentCommand\SysPackage{O{} m m}{\UMLViewShape{#2}{\umlpackage[#1]{#2}{#3}}}
+\NewDocumentCommand\SysModel{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{model}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysModelLibrary{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{modelLibrary}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysProfile{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{profile}\umlpackage[#1]{#2}{#3}\endgroup}}
+\NewDocumentCommand\SysSubsystem{O{} m m}{\UMLViewShape{#2}{\begingroup\def\modeltexuml@pkgkw{subsystem}\umlpackage[#1]{#2}{#3}\endgroup}}
 \newif\ifsys@ref
 \def\sys@mult{}
 \pgfqkeys{/sysml/part}{ref/.is if=sys@ref,mult/.store in=\sys@mult,.unknown/.code={\sys@unknown}}
 \NewDocumentCommand\SysPart{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPart{#1}{#2}{#3}}}
+\long\def\sys@drawPart#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
   \pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
@@ -149,6 +159,8 @@
   \sys@do
   \endgroup}
 \NewDocumentCommand\SysPartBox{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPartBox{#1}{#2}{#3}}}
+\long\def\sys@drawPartBox#1#2#3{%
   \begingroup
   \def\sys@cl{}\def\sys@rest{}\def\sys@stk{}\def\sys@tg{}\def\sys@nameit{}\def\sys@cp{:\,}%
   \pgfqkeys{/sysml/blk}{#1}%
@@ -157,6 +169,8 @@
   \sys@do
   \endgroup}
 \NewDocumentCommand\SysPartFrame{O{} m m m}{%
+  \UMLViewGroup{#2}{#4}{\sys@drawPartFrame{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawPartFrame#1#2#3#4{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
   \pgfqkeys{/sysml/part}{#1}%
   \def\sys@fitl{}\@for\sys@fk:=#4\do{\edef\sys@fitl{\sys@fitl(\sys@fk)}}%
@@ -187,6 +201,8 @@
     \fi
   \fi}
 \NewDocumentCommand\SysPort{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawPort{#1}{#2}{#3}}}
+\long\def\sys@drawPort#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}\def\sys@pkind{}%
   \pgfqkeys{/sysml/port}{#1}%
   \ifx\sys@pedge\@empty\let\sys@pedge\sys@pside\fi
@@ -206,6 +222,8 @@
   \endgroup}
 \pgfqkeys{/sysml/if}{side/.store in=\sys@pside,.unknown/.code={\sys@unknown}}
 \NewDocumentCommand\SysProvided{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawProvided{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawProvided#1#2#3#4{%
   \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
   \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
   \draw[uml line] (#3.\sys@pside) -- ++(\sys@th:4.6mm);
@@ -214,6 +232,8 @@
   \node[uml label,anchor=south] at ($(#2)+(0,2.6mm)$) {#4};
   \endgroup}
 \NewDocumentCommand\SysRequired{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawRequired{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawRequired#1#2#3#4{%
   \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
   \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
   \pgfmathsetmacro\sys@s{\sys@th+90}\pgfmathsetmacro\sys@e{\sys@th+270}%
@@ -225,7 +245,19 @@
 \def\sys@cm@a{}\def\sys@cm@b{}
 \pgfqkeys{/sysml/conn}{mult start/.store in=\sys@cm@a,mult end/.store in=\sys@cm@b,
   .unknown/.code={\sys@unknown}}
+\long\def\sys@binary#1#2#3#4#5{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageConnection{#3,#4}{%
+       \begingroup
+       \ModelTeXResolveEndpoint\sys@from{#3}%
+       \ModelTeXResolveEndpoint\sys@to{#4}%
+       #1{#2}{\sys@from}{\sys@to}{#5}%
+       \endgroup}}
+    {#1{#2}{#3}{#4}{#5}}}
+\long\def\sys@link#1#2#3#4{\modeltexLink[#1]{#2}{#3}{#4}}
 \NewDocumentCommand\SysConnector{O{} m m m}{%
+  \sys@binary\sys@drawConnector{#1}{#2}{#3}{#4}}
+\long\def\sys@drawConnector#1#2#3#4{%
   \begingroup\def\sys@rest{}\def\sys@cm@a{}\def\sys@cm@b{}\pgfqkeys{/sysml/conn}{#1}%
   \edef\sys@do{\noexpand\modeltexLink[style={uml line,-}\unexpanded\expandafter{\sys@rest}]{#2}{#3}{#4}}%
   \sys@do
@@ -234,8 +266,8 @@
   \endgroup}
 \tikzset{sys itemflow/.style={uml line,-,postaction={decorate},
   decoration={markings,mark=at position .5 with {\fill[black] (1.6mm,0) -- (-1.2mm,1.3mm) -- (-1.2mm,-1.3mm) -- cycle;}}}}
-\NewDocumentCommand\SysItemFlow{O{} m m m}{\modeltexLink[style={sys itemflow},#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysBinding{O{} m m}{\modeltexLink[style={uml line,-},#1]{#2}{#3}{}}
+\NewDocumentCommand\SysItemFlow{O{} m m m}{\sys@binary\sys@link{style={sys itemflow},#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SysBinding{O{} m m}{\sys@binary\sys@link{style={uml line,-},#1}{#2}{#3}{}}
 \def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}\def\sys@rkind{}\def\sys@rw{5.4cm}
 \pgfqkeys{/sysml/req}{id/.store in=\sys@rid,text/.store in=\sys@rtext,risk/.store in=\sys@rrisk,
   verify/.store in=\sys@rver,source/.store in=\sys@rsrc,kind/.store in=\sys@rkind,
@@ -250,6 +282,8 @@
   .unknown/.code={\sys@unknown}}
 \long\def\sys@rline#1#2{\ifx#2\@empty\else\\#1 = ``#2''\fi}
 \NewDocumentCommand\SysRequirement{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawRequirement{#1}{#2}{#3}}}
+\long\def\sys@drawRequirement#1#2#3{%
   \begingroup
   \def\sys@rest{}\def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}
   \def\sys@rkind{}\def\sys@rw{5.4cm}\def\sys@cl{}\def\sys@nameit{}%
@@ -273,19 +307,22 @@
 \NewDocumentCommand\SysCopy{O{} m m}{\umldep[#1]{#2}{#3}{copy}}
 \NewDocumentCommand\SysAllocate{O{} m m}{\umldep[#1]{#2}{#3}{allocate}}
 \NewDocumentCommand\SysContain{O{} m m}{%
-  \draw[uml line,#1] (#2) -- (#3);
+  \UMLViewConnection{#2,#3}{%
+    \draw[uml line,#1] (#2) -- (#3);
   \node[draw,circle,fill=white,inner sep=0pt,minimum size=3.4mm,line width=\modeltexuml@lw,
     path picture={\draw[line width=.5pt]
       (path picture bounding box.west) -- (path picture bounding box.east)
       (path picture bounding box.south) -- (path picture bounding box.north);}]
-    at ($(#2)!3.4mm!(#3)$) {};}
+    at ($(#2)!3.4mm!(#3)$) {};}}
 \NewDocumentCommand\SysCallout{O{} m m m m}{%
   \umlnote[name={#2},#1]{\modeltexuml@guil{#3}\\ #4 #5}}
-\NewDocumentCommand\SysRationale{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{rationale}\\ #3}}
-\NewDocumentCommand\SysProblem{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{problem}\\ #3}}
-\NewDocumentCommand\SysNote{O{} m m}{\umlnote[name={#2},#1]{#3}}
-\NewDocumentCommand\SysAnnotate{O{} m m}{\draw[uml link,#1] (#2) -- (#3);}
+\NewDocumentCommand\SysRationale{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{rationale}\\ #3}}}
+\NewDocumentCommand\SysProblem{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{problem}\\ #3}}}
+\NewDocumentCommand\SysNote{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{#3}}}
+\NewDocumentCommand\SysAnnotate{O{} m m}{\UMLViewConnection{#2,#3}{\draw[uml link,#1] (#2) -- (#3);}}
 \NewDocumentCommand\SysConstraintProp{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawConstraintProp{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawConstraintProp#1#2#3#4{%
   \begingroup\def\sys@rest{}\pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-enumeration,rounded corners=5pt,minimum width=26mm,
     align=center,name={#2},inner sep=4pt\unexpanded\expandafter{\sys@rest}]
@@ -294,29 +331,31 @@
   \endgroup}
 \NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
-\NewDocumentCommand\SysConstraintNote{O{} m m}{\umlnote[name={#2},#1]{\{#3\}}}
-\NewDocumentCommand\SysStakeholder{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{stakeholder}\\ \textbf{#3}\\ concern = ``#4''}}
-\NewDocumentCommand\SysElementGroup{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{elementGroup}\\ name = ``#3''\\ criterion = ``#4''}}
+\NewDocumentCommand\SysConstraintNote{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\{#3\}}}}
+\NewDocumentCommand\SysStakeholder{O{} m m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{stakeholder}\\ \textbf{#3}\\ concern = ``#4''}}}
+\NewDocumentCommand\SysElementGroup{O{} m m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{elementGroup}\\ name = ``#3''\\ criterion = ``#4''}}}
 \NewDocumentCommand\SysRealization{O{} m m}{\umldep[uml realization,#1]{#2}{#3}{}}
-\NewDocumentCommand\SysInstance{O{} m m m}{\umlinstance[name={#2},#1]{#3}{#4}}
+\NewDocumentCommand\SysInstance{O{} m m m}{\UMLViewShape{#2}{\umlinstance[name={#2},#1]{#3}{#4}}}
 \NewDocumentCommand\SysActorPart{O{} m m}{%
+  \UMLViewShape{#2}{\sys@drawActorPart{#1}{#2}{#3}}}
+\long\def\sys@drawActorPart#1#2#3{%
   \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse\pgfqkeys{/sysml/part}{#1}%
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
     align=center,name={#2},inner sep=3pt\unexpanded\expandafter{\sys@rest}]
     {\noexpand\modeltexuml@guil{actor}\noexpand\\ \unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
   \sys@do\endgroup}
 \NewDocumentCommand\SysUniConnector{O{} m m m}{%
-  \modeltexLink[style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}},#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysMultiComposition{O{} m m m}{\umlgenset[merge tip=uml filled diamond,#1]{#2}{#3}{#4}}
-\NewDocumentCommand\SysMultiAggregation{O{} m m m}{\umlgenset[merge tip=uml diamond,#1]{#2}{#3}{#4}}
+  \sys@binary\sys@link{style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}},#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SysMultiComposition{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[merge tip=uml filled diamond,#1]{#2}{#3}{#4}}}
+\NewDocumentCommand\SysMultiAggregation{O{} m m m}{\UMLViewConnection{#2,#3}{\umlgenset[merge tip=uml diamond,#1]{#2}{#3}{#4}}}
 \NewDocumentCommand\SysProfileApply{O{} m m}{\umldep[#1]{#2}{#3}{apply}}
 \NewDocumentCommand\SysMetamodelReference{O{} m m}{\umldep[#1]{#2}{#3}{reference}}
-\NewDocumentCommand\SysSatisfyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{satisfy}\\ #3}}
-\NewDocumentCommand\SysVerifyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{verify}\\ #3}}
-\NewDocumentCommand\SysRefineCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{refine}\\ #3}}
-\NewDocumentCommand\SysTraceCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{trace}\\ #3}}
-\NewDocumentCommand\SysDeriveCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{deriveReqt}\\ #3}}
-\NewDocumentCommand\SysMasterCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{copy}\\ #3}}
+\NewDocumentCommand\SysSatisfyCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{satisfy}\\ #3}}}
+\NewDocumentCommand\SysVerifyCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{verify}\\ #3}}}
+\NewDocumentCommand\SysRefineCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{refine}\\ #3}}}
+\NewDocumentCommand\SysTraceCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{trace}\\ #3}}}
+\NewDocumentCommand\SysDeriveCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{deriveReqt}\\ #3}}}
+\NewDocumentCommand\SysMasterCallout{O{} m m}{\UMLViewShape{#2}{\umlnote[name={#2},#1]{\modeltexuml@guil{copy}\\ #3}}}
 \NewDocumentCommand\SysSeqPoint{m m}{%
   \modeltexuml@sq@get\sys@sqx{x@#2}%
   \coordinate (#1) at (\sys@sqx cm,\modeltexuml@sq@y cm);}
@@ -353,15 +392,17 @@
 \NewDocumentCommand\SysControlOperator{O{} m m}{%
   \ActionNode[#1]{#2}{\modeltexuml@guil{controlOperator}\\ #3}}
 \NewDocumentCommand\SysContinuousFlow{O{} m m m}{%
-  \modeltexLink[style={sys continuous},#1]{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
+  \sys@binary\sys@link{style={sys continuous},#1}{#2}{#3}{\SysRate{continuous}\ifx\relax#4\relax\else\ #4\fi}}
 \NewDocumentCommand\SysDiscreteFlow{O{} m m m}{%
-  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
+  \sys@binary\sys@link{style={sys discrete},#1}{#2}{#3}{\SysRate{discrete}\ifx\relax#4\relax\else\ #4\fi}}
 \NewDocumentCommand\SysProbabilityFlow{O{} m m m}{%
-  \modeltexLink[style={sys discrete},#1]{#2}{#3}{\SysProb{#4}}}
+  \sys@binary\sys@link{style={sys discrete},#1}{#2}{#3}{\SysProb{#4}}}
 \NewDocumentCommand\SysNoBuffer{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{noBuffer}\\ #3}}
 \NewDocumentCommand\SysOverwrite{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{overwrite}\\ #3}}
 \NewDocumentCommand\SysOptional{O{} m m}{\ObjectNode[#1]{#2}{\modeltexuml@guil{optional}\\ #3}}
 \NewDocumentCommand\SysAllocateCallout{O{} m m m}{%
+  \UMLViewShape{#2}{\sys@drawAllocateCallout{#1}{#2}{#3}{#4}}}
+\long\def\sys@drawAllocateCallout#1#2#3#4{%
   \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
 \NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
   \Swimlanes[#1]{#2}{#3}{#4}}
@@ -377,7 +418,10 @@
   {\sys@tabstyle\begin{tabular}{|l|*{#1}{c|}}\hline #2\\\hline #3\\\hline\end{tabular}}}
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}
 \newif\ifsys@frame\newif\ifsys@beh
-\pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,
+\newif\ifsys@collect
+\pgfqkeys{/sysml/dia}{%
+  collect/.is if=sys@collect,
+  monochrome/.code={\ModelTeXMonochrome\umlset{colors=false}},kind/.store in=\sys@dkind,element/.store in=\sys@delem,
   name/.store in=\sys@dname,diagram name/.store in=\sys@dnm,usage/.store in=\sys@usage,
   version/.store in=\sys@dver,description/.store in=\sys@ddesc,status/.store in=\sys@dstat,reference/.store in=\sys@dref,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
 \def\sys@el@bdd{package}\def\sys@el@req{package}\def\sys@el@uc{package}\def\sys@el@pkg{package}
@@ -412,11 +456,18 @@
     \fi
   \fi}
 \newenvironment{sysmldiagram}[1][]
-  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}\def\sys@rest{}\sys@frametrue
+  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}\def\sys@rest{}\sys@frametrue\sys@collectfalse
    \pgfqkeys{/sysml/dia}{#1}\sys@setelem
    \sys@behfalse
    \@for\sys@k:=\sys@bkinds\do{\ifx\sys@k\sys@dkind\sys@beh@true\fi}%
    \ifx\sys@dkind\sys@sdk\sys@seqtrue\else\sys@seqfalse\fi
+   \ifsys@collect
+     \ifcsname sys@struct@\sys@dkind\endcsname\else
+       \PackageError{modeltex-sysml}{Collect is available for structural diagram kinds}%
+         {Use bdd, ibd, par, req or pkg, or omit collect.}%
+       \sys@collectfalse
+     \fi
+   \fi
    \ifsys@beh
      \edef\sys@do{\noexpand\umldiagram[\unexpanded\expandafter{\sys@rest}]}%
    \else
@@ -425,8 +476,21 @@
    \ifsys@seq
      \edef\sys@do{\noexpand\umlsequence[frame={[\sys@delem]\space\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
    \fi
-   \sys@do}
-  {\ifsys@seq\endumlsequence\else\ifsys@beh\sys@drawframe\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}
+   \sys@do
+   \ifsys@collect\begin{modeltexcollect}\fi}
+  {\ifsys@seq\endumlsequence\else
+     \ifsys@beh\sys@drawframe\endumldiagram\else
+       \ifsys@collect
+         \ModelTeXViewAnnotation{\sys@drawframe}%
+         \end{modeltexcollect}%
+       \else
+         \sys@drawframe
+       \fi
+       \endtikzpicture
+     \fi
+   \fi}
+\def\sys@struct@bdd{}\def\sys@struct@ibd{}\def\sys@struct@par{}
+\def\sys@struct@req{}\def\sys@struct@pkg{}
 \def\sys@beh@true{\sys@behtrue}
 \endinput
 %%
