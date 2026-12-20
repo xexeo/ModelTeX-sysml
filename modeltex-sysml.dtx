@@ -249,6 +249,30 @@
 % \guillemotleft allocate\guillemotright{} attached to an action, linked with \cs{SysAnnotate}).
 % \sysexample{actx}
 %
+% \section{The frame, as the standard describes it}
+% The heading is \textbf{kind} \texttt{[modelElementType] modelElementName [diagramName]}
+% (Annex A.2). The keys \texttt{diagram name=} (the last bracket), \texttt{usage=} (the
+% \guillemotleft diagramUsage\guillemotright{} above the heading) and \texttt{version=},
+% \texttt{description=}, \texttt{status=} (completion status) and \texttt{reference=} (the
+% diagram description, a note attached to the frame by a dashed line) complete it. The
+% default model element type follows the table of Annex A.1: \texttt{package} for \texttt{bdd},
+% \texttt{req}, \texttt{uc} and \texttt{pkg}; \texttt{block} for \texttt{ibd} and \texttt{par};
+% \texttt{activity}, \texttt{state machine}, \texttt{interaction}.
+% \sysexample{frame}
+%
+% \section{Further elements from the tables of the standard}
+% From tables 7.1, 8.1--8.4, 9.1--9.2, 16.2 and 17.2: \cs{SysConstraintNote}, \cs{SysStakeholder},
+% \cs{SysElementGroup}, \cs{SysRealization}, \cs{SysInstance} (an instance specification),
+% \cs{SysActorPart}, \cs{SysUniConnector} (unidirectional connector), \cs{SysMultiComposition}
+% and \cs{SysMultiAggregation} (a shared source segment), the callouts \cs{SysSatisfyCallout},
+% \cs{SysVerifyCallout}, \cs{SysRefineCallout}, \cs{SysTraceCallout}, \cs{SysDeriveCallout} and
+% \cs{SysMasterCallout}, \cs{SysProfileApply} and \cs{SysMetamodelReference}. A port takes
+% \texttt{kind=proxy} or \texttt{kind=full}, and the compartments \texttt{required interfaces},
+% \texttt{provided interfaces}, \texttt{required features} and \texttt{provided features}
+% complete a block.
+% \sysexample{spec1}
+% \sysexample{spec2}
+%
 % \section{Other model elements}
 % \cs{SysActorBlock}, \cs{SysSignal}, \cs{SysEnumeration}, \cs{SysDataType}, \cs{SysUnit},
 % \cs{SysQuantityKind} (with \texttt{symbol=} and \texttt{definition URI=}) and
@@ -325,6 +349,12 @@
   satisfies/.code={\sys@addc{satisfies}{#1}},
   owned behaviors/.code={\sys@addc{owned behaviors}{#1}},
   namespace/.code={\sys@addc{namespace}{#1}},
+  required interfaces/.code={\sys@addc{required interfaces}{#1}},
+  provided interfaces/.code={\sys@addc{provided interfaces}{#1}},
+  required features/.code={\sys@addc{required features}{#1}},
+  provided features/.code={\sys@addc{provided features}{#1}},
+  participant properties/.code={\sys@addc{participant properties}{#1}},
+  constraints parameters/.code={\sys@addc{constraint parameters}{#1}},
   structure/.code={\sys@addc{structure}{#1}},
   compartment/.code 2 args={\sys@addc{#1}{#2}},
   tags/.code={\sys@tagraw{#1}},
@@ -423,7 +453,8 @@
 \def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}
 \def\sys@a@west{180}\def\sys@a@east{0}\def\sys@a@north{90}\def\sys@a@south{270}
 \def\sys@oa@west{east}\def\sys@oa@east{west}\def\sys@oa@north{south}\def\sys@oa@south{north}
-\pgfqkeys{/sysml/port}{flow/.store in=\sys@pflow,side/.store in=\sys@pside,edge/.store in=\sys@pedge,
+\def\sys@pkind{}
+\pgfqkeys{/sysml/port}{kind/.store in=\sys@pkind,flow/.store in=\sys@pflow,side/.store in=\sys@pside,edge/.store in=\sys@pedge,
   type/.store in=\sys@ptype,.unknown/.code={\sys@unknown}}
 \def\sys@inout{inout}\def\sys@in{in}
 \def\sys@portarrow{%
@@ -439,7 +470,7 @@
     \fi
   \fi}
 \NewDocumentCommand\SysPort{O{} m m}{%
-  \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}%
+  \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}\def\sys@pkind{}%
   \pgfqkeys{/sysml/port}{#1}%
   \ifx\sys@pedge\@empty\let\sys@pedge\sys@pside\fi
   \edef\sys@th{\csname sys@a@\sys@pedge\endcsname}%
@@ -450,10 +481,10 @@
     inner sep=0pt,name={#2},path picture={\noexpand\sys@portarrow}\unexpanded\expandafter{\sys@rest}] {};}%
   \sys@do
   \def\sys@lab{#3}%
-  \ifx\sys@lab\@empty\ifx\sys@ptype\@empty\else\def\sys@lab{\ }\fi\fi
+  \ifx\sys@lab\@empty\ifx\sys@ptype\@empty\ifx\sys@pkind\@empty\else\def\sys@lab{\ }\fi\else\def\sys@lab{\ }\fi\fi
   \ifx\sys@lab\@empty\else
     \node[uml label,anchor=\csname sys@oa@\sys@pside\endcsname,align=center] at (#2.\sys@pside)
-      {\ifx\sys@ptype\@empty\else\modeltexuml@guil{\sys@ptype}\\\fi #3};%
+      {\ifx\sys@pkind\@empty\else\modeltexuml@guil{\sys@pkind}\\\fi\ifx\sys@ptype\@empty\else\modeltexuml@guil{\sys@ptype}\\\fi #3};%
   \fi
   \endgroup}
 \pgfqkeys{/sysml/if}{side/.store in=\sys@pside,.unknown/.code={\sys@unknown}}
@@ -550,6 +581,30 @@
   \endgroup}
 \NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
+% --- further elements of the standard (tables 7.1--17.3) -------------------------
+\NewDocumentCommand\SysConstraintNote{O{} m m}{\umlnote[name={#2},#1]{\{#3\}}}
+\NewDocumentCommand\SysStakeholder{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{stakeholder}\\ \textbf{#3}\\ concern = ``#4''}}
+\NewDocumentCommand\SysElementGroup{O{} m m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{elementGroup}\\ name = ``#3''\\ criterion = ``#4''}}
+\NewDocumentCommand\SysRealization{O{} m m}{\umldep[uml realization,#1]{#2}{#3}{}}
+\NewDocumentCommand\SysInstance{O{} m m m}{\umlinstance[name={#2},#1]{#3}{#4}}
+\NewDocumentCommand\SysActorPart{O{} m m}{%
+  \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse\pgfqkeys{/sysml/part}{#1}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
+    align=center,name={#2},inner sep=3pt\unexpanded\expandafter{\sys@rest}]
+    {\noexpand\modeltexuml@guil{actor}\noexpand\\ \unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
+  \sys@do\endgroup}
+\NewDocumentCommand\SysUniConnector{O{} m m m}{%
+  \modeltexLink[style={uml line,-{Straight Barb[length=2.6mm,width=2.6mm]}},#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysMultiComposition{O{} m m m}{\umlgenset[merge tip=uml filled diamond,#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysMultiAggregation{O{} m m m}{\umlgenset[merge tip=uml diamond,#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysProfileApply{O{} m m}{\umldep[#1]{#2}{#3}{apply}}
+\NewDocumentCommand\SysMetamodelReference{O{} m m}{\umldep[#1]{#2}{#3}{reference}}
+\NewDocumentCommand\SysSatisfyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{satisfy}\\ #3}}
+\NewDocumentCommand\SysVerifyCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{verify}\\ #3}}
+\NewDocumentCommand\SysRefineCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{refine}\\ #3}}
+\NewDocumentCommand\SysTraceCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{trace}\\ #3}}
+\NewDocumentCommand\SysDeriveCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{deriveReqt}\\ #3}}
+\NewDocumentCommand\SysMasterCallout{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{copy}\\ #3}}
 % --- behaviour helpers ------------------------------------------------------------
 \def\SysStereo#1{\modeltexuml@guil{#1}}
 \def\SysProb#1{\{probability\symbol{61}#1\}}
@@ -574,10 +629,11 @@
 \NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
   \Swimlanes[#1]{#2}{#3}{#4}}
 % --- diagram frame --------------------------------------------------------------
-\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}
+\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}
 \newif\ifsys@frame\newif\ifsys@beh
 \pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,
-  name/.store in=\sys@dname,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
+  name/.store in=\sys@dname,diagram name/.store in=\sys@dnm,usage/.store in=\sys@usage,
+  version/.store in=\sys@dver,description/.store in=\sys@ddesc,status/.store in=\sys@dstat,reference/.store in=\sys@dref,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
 \def\sys@el@bdd{package}\def\sys@el@req{package}\def\sys@el@uc{package}\def\sys@el@pkg{package}
 \def\sys@el@ibd{block}\def\sys@el@par{block}\def\sys@el@act{activity}
 \def\sys@el@stm{state machine}\def\sys@el@sd{interaction}
@@ -586,37 +642,45 @@
   \ifx\sys@delem\@empty
     \@ifundefined{sys@el@\sys@dkind}{\def\sys@delem{package}}{\edef\sys@delem{\csname sys@el@\sys@dkind\endcsname}}%
   \fi}
+\def\sys@htext{\textbf{\sys@dkind}\ [\sys@delem]\ \sys@dname\ifx\sys@dnm\@empty\else\ [\sys@dnm]\fi\strut}
 \def\sys@drawframe{%
   \ifsys@frame
     \path let \p1=(current bounding box.south west),\p2=(current bounding box.north east) in
       [draw=black,line width=\modeltexuml@lw]
       ({\x1-5mm},{\y1-5mm}) rectangle ({\x2+5mm},{\y2+9mm})
-      coordinate (sys@nw) at ({\x1-5mm},{\y2+9mm});
-    \node[anchor=north west,inner sep=3pt,font=\sffamily\scriptsize,name=sys@h] at (sys@nw)
-      {\sys@dkind\ [\sys@delem]\ \sys@dname\strut};
+      coordinate (sys@nw) at ({\x1-5mm},{\y2+9mm})
+      coordinate (sys@ne) at ({\x2+5mm},{\y2+9mm});
+    \node[anchor=north west,inner sep=3pt,font=\sffamily\scriptsize,name=sys@h,align=left] at (sys@nw)
+      {\ifx\sys@usage\@empty\else\modeltexuml@guil{\sys@usage}\\\fi\sys@htext};
     \draw[line width=\modeltexuml@lw] (sys@h.north west) -- (sys@h.north east) --
       ($(sys@h.south east)+(0,2mm)$) -- ($(sys@h.south east)+(-2mm,0)$) -- (sys@h.south west) -- cycle;
+    \def\sys@dlines{}%
+    \ifx\sys@dver\@empty\else\edef\sys@dlines{\sys@dlines Version: \sys@dver\noexpand\\}\fi
+    \ifx\sys@ddesc\@empty\else\edef\sys@dlines{\sys@dlines Description: \sys@ddesc\noexpand\\}\fi
+    \ifx\sys@dstat\@empty\else\edef\sys@dlines{\sys@dlines Completion Status: \sys@dstat\noexpand\\}\fi
+    \ifx\sys@dref\@empty\else\edef\sys@dlines{\sys@dlines Reference: \sys@dref\noexpand\\}\fi
+    \ifx\sys@dlines\@empty\else
+      \node[uml note,anchor=south east,font=\sffamily\tiny,align=left,name=sys@dn] at ([yshift=5mm]sys@ne)
+        {\sys@dlines\unskip};
+      \draw[dashed,line width=.4pt] (sys@dn.south east) -- (sys@ne);
+    \fi
   \fi}
 \newenvironment{sysmldiagram}[1][]
-  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@rest{}\sys@frametrue
+  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}\def\sys@rest{}\sys@frametrue
    \pgfqkeys{/sysml/dia}{#1}\sys@setelem
    \sys@behfalse
    \@for\sys@k:=\sys@bkinds\do{\ifx\sys@k\sys@dkind\sys@beh@true\fi}%
    \ifx\sys@dkind\sys@sdk\sys@seqtrue\else\sys@seqfalse\fi
    \ifsys@beh
-     \ifsys@frame
-       \edef\sys@do{\noexpand\umldiagram[frame={\sys@dkind\space[\sys@delem]\space\sys@dname}\unexpanded\expandafter{\sys@rest}]}%
-     \else
-       \edef\sys@do{\noexpand\umldiagram[\unexpanded\expandafter{\sys@rest}]}%
-     \fi
+     \edef\sys@do{\noexpand\umldiagram[\unexpanded\expandafter{\sys@rest}]}%
    \else
      \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \ifsys@seq
-     \edef\sys@do{\noexpand\umlsequence[frame={\sys@dname}\unexpanded\expandafter{\sys@rest}]}%
+     \edef\sys@do{\noexpand\umlsequence[frame={\sys@dname\ifx\sys@dnm\@empty\else\space[\sys@dnm]\fi}\unexpanded\expandafter{\sys@rest}]}%
    \fi
    \sys@do}
-  {\ifsys@seq\endumlsequence\else\ifsys@beh\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}
+  {\ifsys@seq\endumlsequence\else\ifsys@beh\sys@drawframe\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}
 \def\sys@beh@true{\sys@behtrue}
 %</package>
 %    \end{modeltexmanualcode}

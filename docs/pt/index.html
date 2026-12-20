@@ -19,7 +19,6 @@
         <span>ModelTeX<span class="suffix">-sysml</span></span>
       </a>
       <nav class="nav-links">
-        <a href="#overview">Visão Geral</a>
         <a href="#method">Método</a>
         <a href="#examples">Exemplos</a>
         <a href="#install">Instalação</a>
@@ -66,61 +65,10 @@
       </div>
     </section>
 
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML em um minuto</h2>
-        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
-        <table>
-          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
-          <tbody>
-            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
-            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
-            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
-            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
-      </div>
-    </section>
-
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML em um minuto</h2>
-        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
-        <table>
-          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
-          <tbody>
-            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
-            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
-            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
-            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
-      </div>
-    </section>
-
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML em um minuto</h2>
-        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
-        <table>
-          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
-          <tbody>
-            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
-            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
-            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
-            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
-      </div>
-    </section>
-
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os quinze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os dezoito exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -419,16 +367,68 @@
           <div class="code-wrap">
             <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=act,name=Misc]
-  \InitialNode[at={(0,0)}]{i}{}
-  \SysOverwrite[at={(4,0)}]{o}{Level}
-  \SysOptional[at={(8,0)}]{p}{Hint}
-  \ActionNode[at={(4,-2.6)}]{a}{Act}
+  \InitialNode[at={(0,1.8)}]{i}{}
+  \ActionNode[at={(0,0)}]{a}{Act}
+  \SysOverwrite[at={(6,1.6)}]{o}{Level}
+  \SysOptional[at={(6,-1.6)}]{p}{Hint}
   \ControlFlow{i -&gt; a}
-  \SysDiscreteFlow{a}{o}{}
-  \SysDiscreteFlow[label pos=e]{a}{p}{}
+  \SysDiscreteFlow[label pos=n]{a.east}{o.west}{}
+  \SysDiscreteFlow[label pos=s]{a.east}{p.west}{}
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-cat3.png" alt="Nós de objeto estereotipados e fluxos discretos"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Quadro, uso e descrição do diagrama</h3><span class="example-macro">diagram name= usage= version= description= status= reference=</span></div>
+          <p class="example-desc">O cabeçalho com tipo do elemento e nome do diagrama, o estereótipo de uso e a nota de descrição ligada ao quadro.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=uc,name=Garden Care,diagram name=Context,usage=ContextDiagram,version={1.0},description={Who uses the garden system},status={complete},reference={SRS 3.1},straight]
+  \Actor[at={(-1.8,0)}]{ow}{Owner}
+  \UseCase[at={(3.8,0)}]{ir}{Irrigate Garden}
+  \Subject{gs}{Garden System}{ir}
+  \Association{ow -- ir}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-frame.png" alt="Quadro, uso e descrição do diagrama"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Portas proxy e full, parte-ator, instância</h3><span class="example-macro">\SysPort[kind=proxy] \SysActorPart \SysUniConnector \SysInstance</span></div>
+          <p class="example-desc">Uma porta proxy e uma full, uma parte-ator, um conector unidirecional, uma especificação de instância e uma nota de restrição.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Station]
+  \SysActorPart[at={(0,0)}]{op}{o : Operator}
+  \SysPart[at={(8,0)}]{st}{s : Station}
+  \SysPort[at={(st.west)},side=north,edge=west,kind=proxy]{pp}{ctl : IControl}
+  \SysPort[at={(st.east)},side=north,edge=east,kind=full]{fp}{bus : Bus}
+  \SysUniConnector{op.east}{pp}{}
+  \SysInstance[at={(0,-3.4)}]{i1}{w1 : Wheel}{tire = &quot;Michelin&quot;}
+  \SysConstraintNote[at={(8,-3.4)}]{cn}{self.size &gt; 0}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-spec1.png" alt="Portas proxy e full, parte-ator, instância"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Composição multirramo, stakeholder, grupo de elementos</h3><span class="example-macro">\SysMultiComposition \SysStakeholder \SysElementGroup \SysRealization</span></div>
+          <p class="example-desc">Composição com segmento de origem compartilhado, um stakeholder, um grupo de elementos e uma realização.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=bdd,name=Multibranch]
+  \SysBlock[at={(4,0)}]{car}{Car}
+  \SysBlock[at={(0,-3.2)}]{e}{Engine}
+  \SysBlock[at={(4,-3.2)}]{w}{Wheel}
+  \SysBlock[at={(8,-3.2)}]{d}{Door}
+  \SysMultiComposition{car}{e,w,d}{}
+  \SysStakeholder[at={(11,0)}]{sk}{Driver}{comfort}
+  \SysElementGroup[at={(11,-1.8)}]{eg}{Parts}{owned by Car}
+  \SysRealization[uml vertical]{e.south}{w.south}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-spec2.png" alt="Composição multirramo, stakeholder, grupo de elementos"></div>
         </article>
 
         <article class="example-card">

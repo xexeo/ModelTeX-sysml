@@ -19,7 +19,6 @@
         <span>ModelTeX<span class="suffix">-sysml</span></span>
       </a>
       <nav class="nav-links">
-        
         <a href="#method">Method</a>
         <a href="#examples">Examples</a>
         <a href="#install">Install</a>
@@ -66,61 +65,10 @@
       </div>
     </section>
 
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML in a minute</h2>
-        <p class="sec-sub">SysML is the OMG language for <em>model-based systems engineering</em>: one model of the system, drawn as diagrams that are views of it. It is a profile of UML that adds the <strong>block</strong>, flows, requirements and equations. Four pillars, nine diagrams:</p>
-        <table>
-          <thead><tr><th>Pillar</th><th>Question</th><th>Diagrams</th></tr></thead>
-          <tbody>
-            <tr><td>Structure</td><td>What is it made of?</td><td>block definition (bdd), internal block (ibd), package (pkg)</td></tr>
-            <tr><td>Behaviour</td><td>What does it do?</td><td>activity (act), state machine (stm), sequence (sd), use case (uc)</td></tr>
-            <tr><td>Requirements</td><td>What must it do?</td><td>requirement (req)</td></tr>
-            <tr><td>Parametrics</td><td>Which equations hold?</td><td>parametric (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">A way of working: use cases &rarr; requirements &rarr; structure (bdd, ibd) &rarr; behaviour &rarr; equations &rarr; allocation, satisfy and verify. The examples below follow that order for one small system, a garden irrigation; the <a href="manual.pdf">manual</a> explains the method in ten minutes.</p>
-      </div>
-    </section>
-
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML in a minute</h2>
-        <p class="sec-sub">SysML is the OMG language for <em>model-based systems engineering</em>: one model of the system, drawn as diagrams that are views of it. It is a profile of UML that adds the <strong>block</strong>, flows, requirements and equations. Four pillars, nine diagrams:</p>
-        <table>
-          <thead><tr><th>Pillar</th><th>Question</th><th>Diagrams</th></tr></thead>
-          <tbody>
-            <tr><td>Structure</td><td>What is it made of?</td><td>block definition (bdd), internal block (ibd), package (pkg)</td></tr>
-            <tr><td>Behaviour</td><td>What does it do?</td><td>activity (act), state machine (stm), sequence (sd), use case (uc)</td></tr>
-            <tr><td>Requirements</td><td>What must it do?</td><td>requirement (req)</td></tr>
-            <tr><td>Parametrics</td><td>Which equations hold?</td><td>parametric (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">A way of working: use cases &rarr; requirements &rarr; structure (bdd, ibd) &rarr; behaviour &rarr; equations &rarr; allocation, satisfy and verify. The examples below follow that order for one small system, a garden irrigation; the <a href="manual.pdf">manual</a> explains the method in ten minutes.</p>
-      </div>
-    </section>
-
-    <section class="alt" id="method">
-      <div class="wrap">
-        <h2 class="sec-title">SysML in a minute</h2>
-        <p class="sec-sub">SysML is the OMG language for <em>model-based systems engineering</em>: one model of the system, drawn as diagrams that are views of it. It is a profile of UML that adds the <strong>block</strong>, flows, requirements and equations. Four pillars, nine diagrams:</p>
-        <table>
-          <thead><tr><th>Pillar</th><th>Question</th><th>Diagrams</th></tr></thead>
-          <tbody>
-            <tr><td>Structure</td><td>What is it made of?</td><td>block definition (bdd), internal block (ibd), package (pkg)</td></tr>
-            <tr><td>Behaviour</td><td>What does it do?</td><td>activity (act), state machine (stm), sequence (sd), use case (uc)</td></tr>
-            <tr><td>Requirements</td><td>What must it do?</td><td>requirement (req)</td></tr>
-            <tr><td>Parametrics</td><td>Which equations hold?</td><td>parametric (par)</td></tr>
-          </tbody>
-        </table>
-        <p class="sec-sub">A way of working: use cases &rarr; requirements &rarr; structure (bdd, ibd) &rarr; behaviour &rarr; equations &rarr; allocation, satisfy and verify. The examples below follow that order for one small system, a garden irrigation; the <a href="manual.pdf">manual</a> explains the method in ten minutes.</p>
-      </div>
-    </section>
-
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All fifteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All eighteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -419,16 +367,68 @@
           <div class="code-wrap">
             <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=act,name=Misc]
-  \InitialNode[at={(0,0)}]{i}{}
-  \SysOverwrite[at={(4,0)}]{o}{Level}
-  \SysOptional[at={(8,0)}]{p}{Hint}
-  \ActionNode[at={(4,-2.6)}]{a}{Act}
+  \InitialNode[at={(0,1.8)}]{i}{}
+  \ActionNode[at={(0,0)}]{a}{Act}
+  \SysOverwrite[at={(6,1.6)}]{o}{Level}
+  \SysOptional[at={(6,-1.6)}]{p}{Hint}
   \ControlFlow{i -&gt; a}
-  \SysDiscreteFlow{a}{o}{}
-  \SysDiscreteFlow[label pos=e]{a}{p}{}
+  \SysDiscreteFlow[label pos=n]{a.east}{o.west}{}
+  \SysDiscreteFlow[label pos=s]{a.east}{p.west}{}
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-cat3.png" alt="Stereotyped object nodes and discrete flows"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Frame, usage and diagram description</h3><span class="example-macro">diagram name= usage= version= description= status= reference=</span></div>
+          <p class="example-desc">The heading with model element type and diagram name, the diagram usage stereotype and the description note attached to the frame.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=uc,name=Garden Care,diagram name=Context,usage=ContextDiagram,version={1.0},description={Who uses the garden system},status={complete},reference={SRS 3.1},straight]
+  \Actor[at={(-1.8,0)}]{ow}{Owner}
+  \UseCase[at={(3.8,0)}]{ir}{Irrigate Garden}
+  \Subject{gs}{Garden System}{ir}
+  \Association{ow -- ir}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-frame.png" alt="Frame, usage and diagram description"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Proxy and full ports, actor part, instance</h3><span class="example-macro">\SysPort[kind=proxy] \SysActorPart \SysUniConnector \SysInstance</span></div>
+          <p class="example-desc">A proxy port and a full port, an actor part, a unidirectional connector, an instance specification and a constraint note.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,name=Station]
+  \SysActorPart[at={(0,0)}]{op}{o : Operator}
+  \SysPart[at={(8,0)}]{st}{s : Station}
+  \SysPort[at={(st.west)},side=north,edge=west,kind=proxy]{pp}{ctl : IControl}
+  \SysPort[at={(st.east)},side=north,edge=east,kind=full]{fp}{bus : Bus}
+  \SysUniConnector{op.east}{pp}{}
+  \SysInstance[at={(0,-3.4)}]{i1}{w1 : Wheel}{tire = &quot;Michelin&quot;}
+  \SysConstraintNote[at={(8,-3.4)}]{cn}{self.size &gt; 0}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-spec1.png" alt="Proxy and full ports, actor part, instance"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Multibranch composition, stakeholder, element group</h3><span class="example-macro">\SysMultiComposition \SysStakeholder \SysElementGroup \SysRealization</span></div>
+          <p class="example-desc">Composition with a shared source segment, a stakeholder, an element group and a realization.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=bdd,name=Multibranch]
+  \SysBlock[at={(4,0)}]{car}{Car}
+  \SysBlock[at={(0,-3.2)}]{e}{Engine}
+  \SysBlock[at={(4,-3.2)}]{w}{Wheel}
+  \SysBlock[at={(8,-3.2)}]{d}{Door}
+  \SysMultiComposition{car}{e,w,d}{}
+  \SysStakeholder[at={(11,0)}]{sk}{Driver}{comfort}
+  \SysElementGroup[at={(11,-1.8)}]{eg}{Parts}{owned by Car}
+  \SysRealization[uml vertical]{e.south}{w.south}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-spec2.png" alt="Multibranch composition, stakeholder, element group"></div>
         </article>
 
         <article class="example-card">
