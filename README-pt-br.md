@@ -18,7 +18,7 @@ Diagramas SysML 1.7 em LaTeX/TikZ: definição de blocos, blocos internos, requi
 
 ## Cobertura da SysML 1.7
 
-Diagrama de definição de blocos (blocos, blocos de restrição, tipos de valor, compartimentos, composição, agregação, referência, generalização), de blocos internos (partes, portas, portas de fluxo, conectores, fluxos de item), de requisitos (requisito, satisfy, verify, refine, deriveReqt, trace, copy, contenção, allocate) e paramétrico. Pacote, atividade, máquina de estados, sequência e casos de uso são diagramas UML, desenhados com `modeltex-uml` dentro de `sysmldiagram`.
+Os nove diagramas da SysML 1.7: definição de blocos, blocos internos (portas, interfaces fornecida e requerida, conectores, fluxos de item), paramétrico, requisitos (satisfy, verify, refine, deriveReqt, trace, copy, contenção, allocate), pacotes (modelo, biblioteca, perfil, view, viewpoint, estereótipos), atividade, máquina de estados, sequência e casos de uso. Os quatro últimos usam os comandos do `modeltex-uml` dentro de `sysmldiagram`, que escolhe o ambiente e o cabeçalho pela chave `kind=`. Anotações (rationale, problem, comentários) e alocação incluídas.
 
 ## Compilação
 

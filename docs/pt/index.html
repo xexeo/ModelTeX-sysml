@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>modeltex-sysml — Diagramas SysML para LaTeX</title>
-  <meta name="description" content="Diagramas SysML 1.7 em LaTeX/TikZ: blocos, blocos internos, requisitos e paramétricos.">
+  <meta name="description" content="SysML 1.7 em LaTeX/TikZ: os nove diagramas, com a moldura e o cabeçalho da norma.">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-sysml/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-sysml/pt/">
@@ -20,6 +20,7 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Visão Geral</a>
+        <a href="#method">Método</a>
         <a href="#examples">Exemplos</a>
         <a href="#install">Instalação</a>
         <a href="#modeltex-family-prefooter">Família</a>
@@ -36,27 +37,44 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.png" alt="modeltex-sysml logo"></div>
-        <div class="badges"><span class="badge stable">v0.1.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.png" alt="modeltex-sysml logo"></div>
+        <div class="badges"><span class="badge stable">v0.2.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
         <h1>Diagramas SysML em LaTeX nativo</h1>
-        <p class="lead">Diagramas de definição de blocos, blocos internos, requisitos e paramétricos, com a moldura e o cabeçalho da norma, sobre o <code>modeltex-uml</code>.</p>
+        <p class="lead">Os nove diagramas da SysML, com a moldura e o cabeçalho da norma: blocos, portas e interfaces, requisitos, paramétricos, pacotes e views, atividades, estados, sequências e casos de uso. Sobre o <code>modeltex-uml</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Manual (PDF)</a>
-          <a class="btn btn-secondary" href="modeltex-sysml.sty" download>Download .sty</a>
+          <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="../modeltex-sysml.sty" download>Download .sty</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sysml" rel="noopener" target="_blank">GitHub ↗</a>
         </div>
+      </div>
+    </section>
+
+    <section class="alt" id="method">
+      <div class="wrap">
+        <h2 class="sec-title">SysML em um minuto</h2>
+        <p class="sec-sub">SysML é a linguagem da OMG para a <em>engenharia de sistemas baseada em modelos</em>: um único modelo do sistema, desenhado em diagramas que são vistas dele. É um perfil da UML que acrescenta o <strong>bloco</strong>, fluxos, requisitos e equações. Quatro pilares, nove diagramas:</p>
+        <table>
+          <thead><tr><th>Pilar</th><th>Pergunta</th><th>Diagramas</th></tr></thead>
+          <tbody>
+            <tr><td>Estrutura</td><td>Do que é feito?</td><td>definição de blocos (bdd), blocos internos (ibd), pacotes (pkg)</td></tr>
+            <tr><td>Comportamento</td><td>O que faz?</td><td>atividades (act), máquina de estados (stm), sequência (sd), casos de uso (uc)</td></tr>
+            <tr><td>Requisitos</td><td>O que deve fazer?</td><td>requisitos (req)</td></tr>
+            <tr><td>Paramétrico</td><td>Que equações valem?</td><td>paramétrico (par)</td></tr>
+          </tbody>
+        </table>
+        <p class="sec-sub">Um modo de trabalhar: casos de uso &rarr; requisitos &rarr; estrutura (bdd, ibd) &rarr; comportamento &rarr; equações &rarr; alocação, satisfy e verify. Os exemplos abaixo seguem essa ordem para um sistema pequeno, a irrigação de um jardim; o <a href="../manual.pdf">manual</a> explica o método em dez minutos (em inglês).</p>
       </div>
     </section>
 
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os quatro exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os onze exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
-          <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition</span></div>
+          <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
           <div class="code-wrap">
-            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=bdd,name=Irrigation]
   \SysBlock[at={(6,0)},values={capacity : Liters},operations={start()\\ stop()}]{sys}{IrrigationSystem}
   \SysBlock[at={(0,-4.4)},values={schedule : Schedule},operations={decide()}]{ctl}{Controller}
@@ -73,14 +91,14 @@
   \SysReference[uml vertical]{ctl.south}{lit.north}{}{}
 \end{sysmldiagram}</code></pre>
           </div>
-          <div class="fig"><img src="ex-bdd.png" alt="Block definition diagram"></div>
+          <div class="fig"><img src="../ex-bdd.png" alt="Diagrama de definição de blocos"></div>
         </article>
 
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de blocos internos</h3><span class="example-macro">\SysPart \SysPort \SysItemFlow</span></div>
-          <p class="example-desc">Partes, portas de fluxo com setas de direção, uma parte de referência e fluxos de item com o triângulo preto.</p>
+          <p class="example-desc">Partes, portas de fluxo com setas de direção, parte de referência e fluxos de item com o triângulo preto.</p>
           <div class="code-wrap">
-            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=ibd,name=IrrigationSystem]
   \SysPart[at={(0,0)},minimum width=30mm]{ctl}{c : Controller}
   \SysPart[at={(8.5,2.4)},minimum width=30mm,mult=1..*]{val}{v : Valve}
@@ -97,14 +115,36 @@
   \SysItemFlow[route=straight,label at=.3,label pos=e]{so}{ci}{reading : Moisture}
 \end{sysmldiagram}</code></pre>
           </div>
-          <div class="fig"><img src="ex-ibd.png" alt="Internal block diagram"></div>
+          <div class="fig"><img src="../ex-ibd.png" alt="Diagrama de blocos internos"></div>
         </article>
 
         <article class="example-card">
-          <div class="example-head"><h3>Diagrama de requisitos</h3><span class="example-macro">\SysRequirement \SysSatisfy \SysVerify</span></div>
-          <p class="example-desc">Requisitos com texto e id, contenção, relações satisfy e verify para blocos e um caso de teste.</p>
+          <div class="example-head"><h3>Portas e interfaces</h3><span class="example-macro">\SysPartFrame \SysProvided \SysRequired</span></div>
+          <p class="example-desc">A parte dona do diagrama, portas de fluxo ligadas por um conector e interfaces fornecida e requerida (bola e soquete).</p>
           <div class="code-wrap">
-            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=ibd,element=block,name=IrrigationSystem]
+  \SysPart[at={(0,0)}]{ctl}{c : Controller}
+  \SysPart[at={(8,0)}]{pump}{p : Pump}
+  \SysPort[at={(ctl.east)},side=north,edge=east,flow=out]{cp}{start}
+  \SysPort[at={(pump.west)},side=north,edge=west,flow=in]{pp}{start}
+  \SysConnector{cp}{pp}{}
+  \SysPart[at={(0,-3.6)}]{sen}{s : Sensor}
+  \SysPart[at={(8,-3.6)}]{rd}{r : Reader}
+  \SysRequired[side=east]{rq}{sen}{IRead}
+  \SysProvided[side=west]{pv}{rd}{IRead}
+  \draw[uml line] (rq) -- (pv);
+  \SysPartFrame{sys}{IrrigationSystem}{ctl,pump,sen,rd}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-iface.png" alt="Portas e interfaces"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Diagrama de requisitos</h3><span class="example-macro">\SysRequirement \SysSatisfy \SysVerify \SysContain</span></div>
+          <p class="example-desc">Uma hierarquia de requisitos com contenção, satisfeitos por blocos e verificados por um caso de teste.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=req,name=Irrigation Requirements]
   \SysRequirement[at={(0,0)},id=R1,text={The system shall keep soil moisture above 30\%.}]{r1}{Moisture}
   \SysRequirement[at={(-4.2,-4)},id=R1.1,text={The sensor shall read at least every 10 minutes.},kind=performance]{r11}{ReadRate}
@@ -121,14 +161,14 @@
   \SysVerify{t1.north}{sen.south}
 \end{sysmldiagram}</code></pre>
           </div>
-          <div class="fig"><img src="ex-req.png" alt="Requirement diagram"></div>
+          <div class="fig"><img src="../ex-req.png" alt="Diagrama de requisitos"></div>
         </article>
 
         <article class="example-card">
-          <div class="example-head"><h3>Diagrama paramétrico</h3><span class="example-macro">\SysConstraintProp \SysParam \SysBinding</span></div>
-          <p class="example-desc">Uma propriedade de restrição com parâmetros ligados a propriedades de valor.</p>
+          <div class="example-head"><h3>Diagrama paramétrico</h3><span class="example-macro">\SysConstraintProp \SysValueProp \SysBinding</span></div>
+          <p class="example-desc">Uma propriedade de restrição ligada a propriedades de valor por seus parâmetros.</p>
           <div class="code-wrap">
-            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
             <pre><code>\begin{sysmldiagram}[kind=par,name=WaterBalance]
   \SysConstraintProp[at={(0,0)},minimum width=58mm,minimum height=22mm]{eq}{wb : WaterBalance}{demand = area $\times$ rate}
   \SysValueProp[at={(-7.2,2)}]{area}{area : Area}
@@ -142,7 +182,134 @@
   \SysBinding{pd.east}{dem.west}
 \end{sysmldiagram}</code></pre>
           </div>
-          <div class="fig"><img src="ex-par.png" alt="Parametric diagram"></div>
+          <div class="fig"><img src="../ex-par.png" alt="Diagrama paramétrico"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Diagrama de atividades</h3><span class="example-macro">\ActionNode \Swimlanes \ObjectFlow</span></div>
+          <p class="example-desc">Ações, uma decisão e um nó de objeto em partições de alocação, na moldura de uma atividade.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=act,name=Irrigate]
+  \InitialNode[at={(0,0)}]{i}{}
+  \ActionNode[at={(0,-1.8)}]{rd}{Read Moisture}
+  \DecisionNode[at={(0,-3.7)}]{d}{}
+  \ActionNode[at={(4.2,-3.7)}]{op}{Open Valve}
+  \ObjectNode[at={(4.2,-5.7)}]{w}{Water}
+  \ActionNode[at={(8.4,-3.7)}]{cl}{Close Valve}
+  \ActivityFinalNode[at={(8.4,-5.7)}]{fin}{}
+  \ControlFlow{i -&gt; rd}
+  \ControlFlow{rd -&gt; d}
+  \ControlFlow{d -&gt; |[dry]| op}
+  \ControlFlow{op -&gt; cl}
+  \ControlFlow{cl -&gt; fin}
+  \ObjectFlow{op -&gt; w}
+  \Swimlanes{lanes}{Sensor, Controller}{i,rd|d,op,cl,fin,w}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-act.png" alt="Diagrama de atividades"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Diagrama de máquina de estados</h3><span class="example-macro">\State \Transition \Initial</span></div>
+          <p class="example-desc">Estados com comportamentos de entrada e saída, transições com guarda e efeito e pseudoestado inicial.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=stm,element=state machine,name=Valve]
+  \Initial[at={(0,0)}]{i}{}
+  \State[at={(3,0)}]{cl}{Closed}
+  \State[at={(9.4,0)}]{op}{Open}{entry/startFlow()\\ exit/stopFlow()}
+  \State[at={(9.4,-3.4)}]{er}{Fault}
+  \Transition{i -&gt; cl}
+  \Transition{cl -&gt; |[dry]/open| op}
+  \Transition{er -&gt; |reset| cl}
+  \Transition{op -&gt; |blocked| er}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-stm.png" alt="Diagrama de máquina de estados"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Diagrama de sequência</h3><span class="example-macro">\Lifeline \Message \CombinedFragment</span></div>
+          <p class="example-desc">Linhas de vida, mensagens com barras de ativação e um fragmento alt com o operando else.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=sd,name=Irrigation Cycle]
+  \Lifeline{c}{:Controller}
+  \Lifeline{s}{:Sensor}
+  \Lifeline{v}{:Valve}
+  \Message[activate]{c -&gt; s}{read()}
+  \Message[deactivate]{s --&gt; c}{moisture}
+  \CombinedFragment{alt}{c,v}{moisture low}
+    \Message[activate]{c -&gt; v}{open()}
+    \Message[deactivate]{v --&gt; c}{opened}
+  \InteractionOperand{else}
+    \Message{c -&gt; c}{wait()}
+  \EndCombinedFragment
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-sd.png" alt="Diagrama de sequência"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Diagrama de casos de uso</h3><span class="example-macro">\Actor \UseCase \Subject \Include</span></div>
+          <p class="example-desc">Atores, casos de uso dentro da fronteira do sistema, associações e relação include.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=uc,name=Garden Care,straight]
+  \Actor[at={(-1.8,0)}]{ow}{Owner}
+  \Actor[at={(14.2,0)}]{wx}{Weather Service}
+  \UseCase[at={(3.8,1.8)}]{ir}{Irrigate Garden}
+  \UseCase[at={(3.8,-1.6)}]{pl}{Plan Schedule}
+  \UseCase[at={(9.4,1.8)}]{fc}{Check Forecast}
+  \Subject{gs}{Garden System}{ir,pl,fc}
+  \Association{ow -- ir}
+  \Association{ow -- pl}
+  \Association{wx -- fc}
+  \Include{ir -&gt; fc}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-uc.png" alt="Diagrama de casos de uso"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Alocação e anotações</h3><span class="example-macro">\SysAllocate \SysRationale \SysProblem</span></div>
+          <p class="example-desc">Compartimentos e relação de alocação, com comentários rationale e problem ligados por linhas tracejadas.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=bdd,name=Allocation]
+  \SysBlock[at={(0,0)},allocated from={Irrigate\\ Read Moisture}]{ctl}{Controller}
+  \SysBlock[at={(6,0)},allocated to={Controller}]{act}{Irrigate}
+  \SysAllocate{act.west}{ctl.east}
+  \SysRationale[at={(3,-3)}]{rt}{Software decides, hardware acts}
+  \SysAnnotate{rt}{act.south west}
+  \SysProblem[at={(9,-3)}]{pb}{Latency of the soil probe}
+  \SysAnnotate{pb}{act.south east}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-alloc.png" alt="Alocação e anotações"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Pacote, view e viewpoint</h3><span class="example-macro">\SysModel \SysPackage \SysViewpoint \SysView</span></div>
+          <p class="example-desc">Um modelo com pacotes, importação e uma view que obedece a um viewpoint e expõe um pacote.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=pkg,name=Garden Model]
+  \SysModel[at={(0,0)}]{Garden}{}
+  \SysPackage[at={(0,-3.2)}]{Structure}{}
+  \SysPackage[at={(4.6,-3.2)}]{Requirements}{}
+  \SysPackage[at={(9.2,-3.2)}]{Behavior}{}
+  \SysViewpoint[at={(0,-6.8)},stakeholder={Owner},concern={watering effort},language={SysML}]{vp}{OwnerViewpoint}{}
+  \SysView[at={(8,-6.8)}]{vw}{OwnerView}{}
+  \SysContain{Garden.south}{Structure.north}
+  \SysImport{Requirements.west}{Structure.east}
+  \SysImport{Behavior.west}{Requirements.east}
+  \SysConform{vw.west}{vp.east}
+  \SysExpose{vw.north}{Requirements.south}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-pkg.png" alt="Pacote, view e viewpoint"></div>
         </article>
       </div>
     </section>

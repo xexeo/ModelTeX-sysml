@@ -24,7 +24,9 @@ SysML 1.7 diagrams in LaTeX/TikZ: block definition, internal block, requirement 
 | Internal block | parts, reference parts, ports, flow ports (in/out/inout), connectors, item flows, binding |
 | Requirement | requirements with text/id/risk/verify method, sub-kinds, satisfy, verify, refine, deriveReqt, trace, copy, containment, allocate |
 | Parametric | constraint properties, value properties, parameters, binding |
-| Package, activity, state machine, sequence, use case | UML diagrams: draw with `modeltex-uml` inside `sysmldiagram` |
+| Package | model, library, profile, subsystem, import, access, view, viewpoint, conform, expose, stereotype, extension |
+| Activity, state machine, sequence, use case | the UML commands inside `sysmldiagram` (the kind chooses the environment and the heading) |
+| Annotations | rationale, problem, comment, callouts, allocation compartments |
 
 ## Build
 

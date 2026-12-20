@@ -17,7 +17,7 @@
 \newcommand\sysexample[1]{%
   \par\smallskip\VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere,
     breaksymbolleft={},breaksymbolright={},frame=lines]{examples/body-#1.tex}%
-  \par\medskip\noindent\diagramfit{\input{examples/body-#1.tex}}\par\medskip}
+  \par\medskip\noindent{\catcode`\|=12 \diagramfit{\input{examples/body-#1.tex}}}\par\medskip}
 \begin{document}
   \DocInput{modeltex-sysml.dtx}
 \end{document}
@@ -25,17 +25,73 @@
 % \fi
 % \title{\textsf{modeltex-sysml}\\\large SysML 1.7 diagrams with TikZ}
 % \author{Geraldo Xexéo}
-% \date{Version 0.1.0, 20 December 2026}
+% \date{Version 0.2.0, 20 December 2026}
 % \maketitle
 % \begin{abstract}\noindent
-% \textsf{modeltex-sysml} draws the structural and requirement diagrams of SysML on top of
-% \textsf{modeltex-uml}: block definition diagrams, internal block diagrams, requirement
-% diagrams and parametric diagrams, with the frame and heading that the standard prescribes.
-% The behavioural diagrams of SysML (activity, state machine, sequence and use case) are the
-% UML ones and are drawn with \textsf{modeltex-uml} inside the same frame. It runs in
-% pdfLaTeX and LuaLaTeX.
+% \textsf{modeltex-sysml} draws the nine diagrams of SysML 1.7 with TikZ: block definition,
+% internal block, parameter, requirement, package, activity, state machine, sequence and use
+% case diagrams, with the frame and heading the standard prescribes. It adds blocks with
+% compartments, flow ports and interfaces, connectors and item flows, requirements and their
+% relations, allocation, views and viewpoints, on top of \textsf{modeltex-uml}. The manual
+% begins with a short introduction to the method. It runs in pdfLaTeX and LuaLaTeX.
 % \end{abstract}
 % \tableofcontents
+%
+% \section{The method in ten minutes}
+% \subsection{What SysML is for}
+% Systems engineering designs things that are not only software: a pump, a valve, a controller, a
+% crew, a procedure. \emph{Model-based systems engineering} (MBSE) keeps one \emph{model} of the
+% system, instead of many documents that disagree, and draws \emph{diagrams} as views of that
+% model. SysML (the Systems Modeling Language of the OMG) is the language of such models. It is a
+% \emph{profile} of UML: it reuses the parts of UML that suit a system (activities, states,
+% interactions, use cases, packages) and adds what systems engineers need: the \emph{block}
+% in place of the class, quantities with units, continuous flows, physical interfaces,
+% requirements, and equations.
+%
+% \subsection{The four pillars}
+% The language is usually explained by four pillars, and each pillar answers one question
+% about the system.
+% \begin{center}\small
+% \begin{tabular}{@{}lll@{}}\toprule
+% Pillar & Question & Diagrams\\\midrule
+% Structure & what is it made of? & block definition (\texttt{bdd}), internal block (\texttt{ibd}), package (\texttt{pkg})\\
+% Behaviour & what does it do? & activity (\texttt{act}), state machine (\texttt{stm}), sequence (\texttt{sd}), use case (\texttt{uc})\\
+% Requirements & what must it do? & requirement (\texttt{req})\\
+% Parametrics & which equations hold? & parametric (\texttt{par})\\
+% \bottomrule\end{tabular}
+% \end{center}
+%
+% \subsection{A way of working}
+% The language does not prescribe a process, but a path that works for most projects follows
+% the sequence below; the examples of this manual describe one small system, a garden
+% irrigation, along it.
+% \begin{enumerate}
+% \item \textbf{Context and use cases.} Who uses the system, and for what? A use case diagram
+%   draws the actors and the system boundary.
+% \item \textbf{Requirements.} Write the needs as requirements with an identifier and a text,
+%   and organise them as a hierarchy in a requirement diagram.
+% \item \textbf{Structure.} The block definition diagram names the kinds of things (blocks), the
+%   values they hold and how they compose. The internal block diagram then shows the parts of one
+%   block, their ports and how they are connected.
+% \item \textbf{Behaviour.} Activities say what is done, state machines how a block reacts, and
+%   sequence diagrams how the parts exchange messages in a scenario.
+% \item \textbf{Parametrics.} Equations that constrain the values (a flow equals area times rate) are
+%   written as constraint blocks and bound to value properties.
+% \item \textbf{Allocation and verification.} Behaviour is allocated to structure, requirements are
+%   \emph{satisfied} by blocks and \emph{verified} by test cases; the relations make the model
+%   traceable from the need to the proof.
+% \end{enumerate}
+% The diagrams of this package follow that order. A package, a view and a viewpoint organise
+% the model for each stakeholder.
+%
+% \subsection{Reading a diagram}
+% Every diagram sits in a frame with a heading: \texttt{bdd [package] Irrigation} says that it is a
+% block definition diagram of the package \texttt{Irrigation}. A block is a box with a
+% \guillemotleft block\guillemotright{} header and compartments (values, parts, operations);
+% a black diamond is composition (\emph{owns}), an open triangle is generalization (\emph{is a});
+% a dashed arrow with a keyword is a dependency (\guillemotleft satisfy\guillemotright,
+% \guillemotleft verify\guillemotright, \dots). The package draws each of them with the lines and
+% tips of the standard.
 %
 % \section{Overview}
 % SysML is a profile of UML for systems engineering. This package takes the same position:
@@ -131,27 +187,80 @@
 % \cs{SysBinding}\oarg{keys}\marg{from}\marg{to} is a binding connector.
 % \sysexample{par}
 %
-% \section{Behaviour}
-% Activity, state machine, sequence and use case diagrams of SysML are UML diagrams, with the
-% extensions of allocation partitions and control operators that need no new drawing. Draw them
-% with \textsf{modeltex-uml} and the frame of this package:
-% \begin{verbatim}
-% \begin{sysmldiagram}[kind=stm,name=Pump]
-%   \umlstate[at={(0,0)},name=off]{Off}{}{}  ...
-% \end{sysmldiagram}
-% \end{verbatim}
+% \section{Behaviour diagrams}
+% Activity, state machine, sequence and use case diagrams of SysML are those of UML, so they are
+% drawn with the commands of \textsf{modeltex-uml}, inside the frame of this package. The
+% environment \texttt{sysmldiagram} chooses the right UML environment from \texttt{kind=}
+% (\texttt{umldiagram} for \texttt{act}, \texttt{stm} and \texttt{uc}, \texttt{umlsequence}
+% for \texttt{sd}) and the heading of the frame. Any other key, such as \texttt{straight}, is
+% handed to that environment.
+%
+% \subsection{Activity diagrams}
+% Actions, decisions, object nodes and flows are \cs{ActionNode}, \cs{DecisionNode},
+% \cs{ObjectNode}, \cs{ControlFlow} and \cs{ObjectFlow}; the allocation partitions of SysML are
+% \cs{Swimlanes}, which draw each partition around its members.
+% \sysexample{act}
+% \subsection{State machine diagrams}
+% \cs{State}, \cs{Initial}, \cs{Transition} (\texttt{from -> |event[guard]/effect| to}).
+% \sysexample{stm}
+% \subsection{Sequence diagrams}
+% \cs{Lifeline}, \cs{Message} and \cs{CombinedFragment} with \cs{InteractionOperand}.
+% \sysexample{sd}
+% \subsection{Use case diagrams}
+% \cs{Actor}, \cs{UseCase}, \cs{Subject}, \cs{Association}, \cs{Include}; the key
+% \texttt{straight} draws the lines between the nearest anchors.
+% \sysexample{uc}
+%
+% \section{Interfaces, ports and connectors}
+% \DescribeMacro{\SysPartFrame}
+% \cs{SysPartFrame}\oarg{keys}\marg{id}\marg{name : Type}\marg{members} draws the part that owns
+% the diagram around the nodes listed in \meta{members}, which must exist before. It is
+% written last. \DescribeMacro{\SysProvided}\DescribeMacro{\SysRequired}
+% \cs{SysProvided}\oarg{side=}\marg{id}\marg{node}\marg{name} is a provided interface (the ball)
+% and \cs{SysRequired} a required one (the socket); \cs{SysInterfaceBlock} and
+% \cs{SysFlowSpecification} define them. Ports take \texttt{flow=}, and a \texttt{type=} key adds
+% the type of the port as a keyword above the name.
+% \sysexample{iface}
+%
+% \section{Allocation, callouts and annotations}
+% \texttt{allocated from} and \texttt{allocated to} are compartments of a block, and
+% \cs{SysAllocate}\oarg{keys}\marg{from}\marg{to} the relation. \cs{SysRationale} and
+% \cs{SysProblem} draw the comments \guillemotleft rationale\guillemotright{} and
+% \guillemotleft problem\guillemotright, \cs{SysNote} a plain comment and \cs{SysCallout}
+% any other keyword; \cs{SysAnnotate}\marg{comment}\marg{target} attaches them with a dashed line.
+% \sysexample{alloc}
+%
+% \section{Packages, models, views and viewpoints}
+% \cs{SysPackage}, \cs{SysModel}, \cs{SysModelLibrary}, \cs{SysProfile} and \cs{SysSubsystem}
+% draw the folders (\texttt{pkg} diagrams); the first argument is the name and also the id.
+% \cs{SysViewpoint} (with the keys \texttt{stakeholder}, \texttt{concern}, \texttt{purpose},
+% \texttt{language}, \texttt{method}, \texttt{presentation}) and \cs{SysView} draw the elements
+% of the view mechanism; \cs{SysConform} and \cs{SysExpose} relate them, and \cs{SysImport},
+% \cs{SysAccess}, \cs{SysContain} relate packages. Stereotype definitions use
+% \cs{SysStereotype}, \cs{SysMetaclass} and \cs{SysExtension} (the filled-triangle extension).
+% \sysexample{pkg}
+%
+% \section{Other model elements}
+% \cs{SysActorBlock}, \cs{SysSignal}, \cs{SysEnumeration}, \cs{SysDataType}, \cs{SysUnit},
+% \cs{SysQuantityKind} (with \texttt{symbol=} and \texttt{definition URI=}) and
+% \cs{SysTestCase} are blocks with the corresponding keyword; \cs{SysGeneralizationSet}
+% draws a generalization set with its constraint; \cs{SysAssociationBlock} ties an association
+% to the block that describes it; \cs{SysDependency} is any other keyworded dependency.
+% The requirement keys \texttt{satisfiedBy}, \texttt{verifiedBy}, \texttt{refinedBy},
+% \texttt{tracedTo}, \texttt{derived}, \texttt{derivedFrom} and \texttt{master} print the derived
+% compartments of the standard.
 %
 % \section{Coverage of SysML 1.7}
 % \begin{center}\small
-% \begin{tabular}{@{}lp{7.2cm}@{}}\toprule
-% Diagram & Status\\\midrule
-% Block definition & blocks, constraint blocks, value types, interface blocks, compartments,
-%   composition, aggregation, reference, association, generalization\\
-% Internal block & parts, reference parts, ports, flow ports, connectors, item flows, binding\\
-% Requirement & requirement, sub-kinds, text/id, satisfy, verify, refine, deriveReqt, trace, copy,
-%   containment, allocate\\
+% \begin{tabular}{@{}lp{8.4cm}@{}}\toprule
+% Diagram & Elements\\\midrule
+% Block definition & blocks, constraint blocks, value types, interface blocks, flow specifications, signals, actors, enumerations, data types, units, quantity kinds, compartments, composition, aggregation, reference, association, association block, generalization and sets, dependency\\
+% Internal block & parts, reference parts, part frame, ports, flow ports, provided and required interfaces, connectors with multiplicities, item flows, binding\\
+% Requirement & requirement and sub-kinds, text, id, risk, verification, source, derived compartments, satisfy, verify, refine, deriveReqt, trace, copy, containment, allocate\\
 % Parametric & constraint properties, value properties, parameters, binding\\
-% Package, activity, state, sequence, use case & through \textsf{modeltex-uml}\\
+% Package & model, model library, profile, subsystem, import, access, view, viewpoint, conform, expose, stereotype, metaclass, extension\\
+% Activity, state machine, sequence, use case & through \textsf{modeltex-uml}, in the frame of the diagram\\
+% Annotations & rationale, problem, comment, callouts, allocation compartments\\
 % \bottomrule\end{tabular}
 % \end{center}
 %
@@ -160,14 +269,14 @@
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2021-11-15]
-\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.1.0 SysML 1.7 diagrams with TikZ]
+\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.2.0 SysML 1.7 diagrams with TikZ]
 \DeclareOption{colors}{\PassOptionsToPackage{colors}{modeltex-uml}}
 \DeclareOption{nocolors}{\PassOptionsToPackage{nocolors}{modeltex-uml}}
 \ProcessOptions\relax
 \RequirePackage{modeltex-uml}
 \RequirePackage{array}
 \RequirePackage{xparse}
-\usetikzlibrary{calc,decorations.markings,arrows.meta}
+\usetikzlibrary{calc,decorations.markings,arrows.meta,backgrounds,fit}
 % --- appended-keys helper ---------------------------------------------------
 \def\sys@rest{}
 \long\def\sys@append#1#2{\edef\sys@rest{\sys@rest,#1={\unexpanded{#2}}}}
@@ -179,11 +288,17 @@
       \expandafter\expandafter\expandafter{\expandafter\pgfkeyscurrentname\expandafter}%
       \expandafter{\pgfkeyscurrentvalue}%
   \fi}
+% --- tagged values: lines `name = "value"' -------------------------------------
+\def\sys@tg{}
+\long\def\sys@tagadd#1#2{\edef\sys@tg{\unexpanded\expandafter{\sys@tg}%
+  \ifx\sys@tg\@empty\else\noexpand\\\fi #1 = ``\unexpanded{#2}''}}
+\long\def\sys@tagraw#1{\edef\sys@tg{\unexpanded\expandafter{\sys@tg}%
+  \ifx\sys@tg\@empty\else\noexpand\\\fi \unexpanded{#1}}}
 % --- blocks -------------------------------------------------------------------
-\def\sys@cl{}\def\sys@stk{block}
+\def\sys@cl{}\def\sys@stk{block}\def\sys@nameit{}
 \long\def\sys@addc#1#2{\g@addto@macro\sys@cl{\sys@C{#1}{#2}}}
 \long\def\sys@C#1#2{\\[3pt]\hline\noalign{\vskip3pt}%
-  \ifx\relax#1\relax\else\multicolumn{1}{l}{\textbf{\scriptsize #1}}\\\fi #2}
+  \ifx\relax#1\relax\else\textbf{\scriptsize #1}\\\fi #2}
 \long\def\sys@Cn#1{\\[3pt]\hline\noalign{\vskip3pt}#1}
 \pgfqkeys{/sysml/blk}{%
   parts/.code={\sys@addc{parts}{#1}},
@@ -194,11 +309,29 @@
   operations/.code={\sys@addc{operations}{#1}},
   constraints/.code={\sys@addc{constraints}{#1}},
   properties/.code={\sys@addc{properties}{#1}},
+  allocated from/.code={\sys@addc{allocatedFrom}{#1}},
+  allocated to/.code={\sys@addc{allocatedTo}{#1}},
+  satisfies/.code={\sys@addc{satisfies}{#1}},
+  owned behaviors/.code={\sys@addc{owned behaviors}{#1}},
+  namespace/.code={\sys@addc{namespace}{#1}},
+  structure/.code={\sys@addc{structure}{#1}},
   compartment/.code 2 args={\sys@addc{#1}{#2}},
+  tags/.code={\sys@tagraw{#1}},
+  stakeholder/.code={\sys@tagadd{stakeholder}{#1}},
+  concern/.code={\sys@tagadd{concern}{#1}},
+  purpose/.code={\sys@tagadd{purpose}{#1}},
+  language/.code={\sys@tagadd{language}{#1}},
+  method/.code={\sys@tagadd{method}{#1}},
+  presentation/.code={\sys@tagadd{presentation}{#1}},
+  viewpoint/.code={\sys@tagadd{viewpoint}{#1}},
+  symbol/.code={\sys@tagadd{symbol}{#1}},
+  quantity kind/.code={\sys@tagadd{quantityKind}{#1}},
+  definition URI/.code={\sys@tagadd{definitionURI}{#1}},
+  abstract/.code={\def\sys@nameit{\itshape}},
   stereotype/.store in=\sys@stk,
   .unknown/.code={\sys@unknown}}
 \long\def\sys@head#1{\begin{tabular}{@{}c@{}}%
-  \ifx\sys@stk\@empty\else\modeltexuml@guil{\sys@stk}\\\fi\textbf{#1}\end{tabular}}
+  \ifx\sys@stk\@empty\else\modeltexuml@guil{\sys@stk}\\\fi\textbf{{\sys@nameit #1}}\end{tabular}}
 \long\def\sys@table#1{%
   \setlength\arrayrulewidth{\modeltexuml@lw}\setlength\tabcolsep{0pt}%
   \renewcommand\arraystretch{1.12}%
@@ -207,8 +340,9 @@
   \end{tabular}}
 \long\def\sys@node#1#2#3#4#5{%
   \begingroup
-  \def\sys@cl{}\def\sys@rest{}\def\sys@stk{#1}%
+  \def\sys@cl{}\def\sys@rest{}\def\sys@stk{#1}\def\sys@tg{}\def\sys@nameit{}%
   \pgfqkeys{/sysml/blk}{#3}%
+  \ifx\sys@tg\@empty\else\g@addto@macro\sys@cl{\sys@Cn{\sys@tg}}\fi
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-#2,name={#4},inner ysep=3pt\unexpanded\expandafter{\sys@rest}]
     {\noexpand\sys@table{\unexpanded{#5}}};}%
   \sys@do
@@ -217,13 +351,42 @@
 \NewDocumentCommand\SysConstraintBlock{O{} m m}{\sys@node{constraint}{enumeration}{#1}{#2}{#3}}
 \NewDocumentCommand\SysValueType{O{} m m}{\sys@node{valueType}{datatype}{#1}{#2}{#3}}
 \NewDocumentCommand\SysInterfaceBlock{O{} m m}{\sys@node{interfaceBlock}{interface}{#1}{#2}{#3}}
+\NewDocumentCommand\SysActorBlock{O{} m m}{\sys@node{actor}{class}{#1}{#2}{#3}}
+\NewDocumentCommand\SysSignal{O{} m m}{\sys@node{signal}{class}{#1}{#2}{#3}}
+\NewDocumentCommand\SysEnumeration{O{} m m}{\sys@node{enumeration}{enumeration}{#1}{#2}{#3}}
+\NewDocumentCommand\SysDataType{O{} m m}{\sys@node{dataType}{datatype}{#1}{#2}{#3}}
+\NewDocumentCommand\SysFlowSpecification{O{} m m}{\sys@node{flowSpecification}{interface}{#1}{#2}{#3}}
+\NewDocumentCommand\SysUnit{O{} m m}{\sys@node{unit}{datatype}{#1}{#2}{#3}}
+\NewDocumentCommand\SysQuantityKind{O{} m m}{\sys@node{quantityKind}{datatype}{#1}{#2}{#3}}
+\NewDocumentCommand\SysStereotype{O{} m m}{\sys@node{stereotype}{class}{#1}{#2}{#3}}
+\NewDocumentCommand\SysMetaclass{O{} m m}{\sys@node{metaclass}{class}{#1}{#2}{#3}}
+\NewDocumentCommand\SysViewpoint{O{} m m}{\sys@node{viewpoint}{note}{#1}{#2}{#3}}
+\NewDocumentCommand\SysView{O{} m m}{\sys@node{view}{note}{#1}{#2}{#3}}
+\NewDocumentCommand\SysTestCase{O{} m m}{\sys@node{testCase}{class}{#1}{#2}{#3}}
 % --- BDD relations ----------------------------------------------------------
 \NewDocumentCommand\SysComposition{O{} m m m m}{\umlassoc[uml composition,#1]{#2}{#3}{}{}{#4}{#5}{}}
 \NewDocumentCommand\SysAggregation{O{} m m m m}{\umlassoc[uml aggregation,#1]{#2}{#3}{}{}{#4}{#5}{}}
 \NewDocumentCommand\SysReference{O{} m m m m}{\umlassoc[uml directed association,#1]{#2}{#3}{}{}{#4}{#5}{}}
 \NewDocumentCommand\SysAssociation{O{} m m m m m m}{\umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}}
+\NewDocumentCommand\SysAssociationBlock{O{} m m m m m m m}{%
+  \umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}%
+  \draw[uml link] (umlmid) -- (#8);}
 \NewDocumentCommand\SysGeneralization{O{} m m}{\umlgen[#1]{#2}{#3}}
-% --- parts, ports, connectors -------------------------------------------------
+\NewDocumentCommand\SysGeneralizationSet{O{} m m m}{\umlgenset[#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysDependency{O{} m m m}{\umldep[#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysImport{O{} m m}{\umldep[#1]{#2}{#3}{import}}
+\NewDocumentCommand\SysAccess{O{} m m}{\umldep[#1]{#2}{#3}{access}}
+\NewDocumentCommand\SysConform{O{} m m}{\umldep[#1]{#2}{#3}{conform}}
+\NewDocumentCommand\SysExpose{O{} m m}{\umldep[#1]{#2}{#3}{expose}}
+\NewDocumentCommand\SysExtension{O{} m m}{%
+  \draw[uml line,-{Triangle[length=3mm,width=3mm]},fill=black,#1] (#2) -- (#3);}
+% --- packages, models, libraries ---------------------------------------------
+\NewDocumentCommand\SysPackage{O{} m m}{\umlpackage[#1]{#2}{#3}}
+\NewDocumentCommand\SysModel{O{} m m}{\begingroup\def\modeltexuml@pkgkw{model}\umlpackage[#1]{#2}{#3}\endgroup}
+\NewDocumentCommand\SysModelLibrary{O{} m m}{\begingroup\def\modeltexuml@pkgkw{modelLibrary}\umlpackage[#1]{#2}{#3}\endgroup}
+\NewDocumentCommand\SysProfile{O{} m m}{\begingroup\def\modeltexuml@pkgkw{profile}\umlpackage[#1]{#2}{#3}\endgroup}
+\NewDocumentCommand\SysSubsystem{O{} m m}{\begingroup\def\modeltexuml@pkgkw{subsystem}\umlpackage[#1]{#2}{#3}\endgroup}
+% --- parts, frames -------------------------------------------------------------
 \newif\ifsys@ref
 \def\sys@mult{}
 \pgfqkeys{/sysml/part}{ref/.is if=sys@ref,mult/.store in=\sys@mult,.unknown/.code={\sys@unknown}}
@@ -235,12 +398,23 @@
     {\unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
   \sys@do
   \endgroup}
-\def\sys@pflow{}\def\sys@pside{west}
+\NewDocumentCommand\SysPartFrame{O{} m m m}{%
+  \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
+  \pgfqkeys{/sysml/part}{#1}%
+  \def\sys@fitl{}\@for\sys@fk:=#4\do{\edef\sys@fitl{\sys@fitl(\sys@fk)}}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,inner sep=5mm,fit=\sys@fitl,name={#2}%
+    \ifsys@ref,dashed\fi\unexpanded\expandafter{\sys@rest}]{};}%
+  \begin{scope}[on background layer]\sys@do\end{scope}%
+  \node[font=\modeltexuml@font,anchor=north west,inner sep=3pt,align=left]
+    at (#2.north west) {#3\ifx\sys@mult\@empty\else\ [\sys@mult]\fi};
+  \endgroup}
+% --- ports ------------------------------------------------------------------------
+\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}
 \def\sys@a@west{180}\def\sys@a@east{0}\def\sys@a@north{90}\def\sys@a@south{270}
 \def\sys@oa@west{east}\def\sys@oa@east{west}\def\sys@oa@north{south}\def\sys@oa@south{north}
-\def\sys@pedge{}
 \pgfqkeys{/sysml/port}{flow/.store in=\sys@pflow,side/.store in=\sys@pside,edge/.store in=\sys@pedge,
-  .unknown/.code={\sys@unknown}}
+  type/.store in=\sys@ptype,.unknown/.code={\sys@unknown}}
+\def\sys@inout{inout}\def\sys@in{in}
 \def\sys@portarrow{%
   \ifx\sys@pflow\@empty\else
     \ifx\sys@pflow\sys@inout
@@ -253,13 +427,11 @@
         ($(path picture bounding box.center)+(\sys@th:1.1mm)$);
     \fi
   \fi}
-\def\sys@inout{inout}
 \NewDocumentCommand\SysPort{O{} m m}{%
-  \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}%
+  \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}\def\sys@ptype{}%
   \pgfqkeys{/sysml/port}{#1}%
   \ifx\sys@pedge\@empty\let\sys@pedge\sys@pside\fi
   \edef\sys@th{\csname sys@a@\sys@pedge\endcsname}%
-  \def\sys@in{in}%
   \ifx\sys@pflow\sys@in
     \pgfmathsetmacro\sys@th{\csname sys@a@\sys@pedge\endcsname+180}%
   \fi
@@ -267,11 +439,41 @@
     inner sep=0pt,name={#2},path picture={\noexpand\sys@portarrow}\unexpanded\expandafter{\sys@rest}] {};}%
   \sys@do
   \def\sys@lab{#3}%
+  \ifx\sys@lab\@empty\ifx\sys@ptype\@empty\else\def\sys@lab{\ }\fi\fi
   \ifx\sys@lab\@empty\else
-    \node[uml label,anchor=\csname sys@oa@\sys@pside\endcsname] at (#2.\sys@pside) {#3};%
+    \node[uml label,anchor=\csname sys@oa@\sys@pside\endcsname,align=center] at (#2.\sys@pside)
+      {\ifx\sys@ptype\@empty\else\modeltexuml@guil{\sys@ptype}\\\fi #3};%
   \fi
   \endgroup}
-\NewDocumentCommand\SysConnector{O{} m m m}{\modeltexLink[style={uml line,-},#1]{#2}{#3}{#4}}
+\pgfqkeys{/sysml/if}{side/.store in=\sys@pside,.unknown/.code={\sys@unknown}}
+\NewDocumentCommand\SysProvided{O{} m m m}{%
+  \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
+  \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
+  \draw[uml line] (#3.\sys@pside) -- ++(\sys@th:4.6mm);
+  \node[draw,circle,fill=white,minimum size=3.4mm,inner sep=0pt,line width=\modeltexuml@lw,name={#2}]
+    at ($(#3.\sys@pside)+(\sys@th:6.3mm)$) {};
+  \node[uml label,anchor=south] at ($(#2)+(0,2.6mm)$) {#4};
+  \endgroup}
+\NewDocumentCommand\SysRequired{O{} m m m}{%
+  \begingroup\def\sys@pside{east}\def\sys@rest{}\pgfqkeys{/sysml/if}{#1}%
+  \edef\sys@th{\csname sys@a@\sys@pside\endcsname}%
+  \pgfmathsetmacro\sys@s{\sys@th+90}\pgfmathsetmacro\sys@e{\sys@th+270}%
+  \coordinate (#2) at ($(#3.\sys@pside)+(\sys@th:6.6mm)$);
+  \draw[uml line] (#3.\sys@pside) -- ($(#2)+(\sys@th:-1.8mm)$);
+  \draw[uml line] ($(#2)+(\sys@s:1.8mm)$) arc[start angle=\sys@s,end angle=\sys@e,radius=1.8mm];
+  \node[uml label,anchor=south] at ($(#2)+(0,2.6mm)$) {#4};
+  \endgroup}
+% --- connectors -----------------------------------------------------------------
+\def\sys@cm@a{}\def\sys@cm@b{}
+\pgfqkeys{/sysml/conn}{mult start/.store in=\sys@cm@a,mult end/.store in=\sys@cm@b,
+  .unknown/.code={\sys@unknown}}
+\NewDocumentCommand\SysConnector{O{} m m m}{%
+  \begingroup\def\sys@rest{}\def\sys@cm@a{}\def\sys@cm@b{}\pgfqkeys{/sysml/conn}{#1}%
+  \edef\sys@do{\noexpand\modeltexLink[style={uml line,-}\unexpanded\expandafter{\sys@rest}]{#2}{#3}{#4}}%
+  \sys@do
+  \ifx\sys@cm@a\@empty\else\node[uml label,anchor=south west] at ($(#2)!5mm!(#3)$) {\sys@cm@a};\fi
+  \ifx\sys@cm@b\@empty\else\node[uml label,anchor=south east] at ($(#3)!5mm!(#2)$) {\sys@cm@b};\fi
+  \endgroup}
 \tikzset{sys itemflow/.style={uml line,-,postaction={decorate},
   decoration={markings,mark=at position .5 with {\fill[black] (1.6mm,0) -- (-1.2mm,1.3mm) -- (-1.2mm,-1.3mm) -- cycle;}}}}
 \NewDocumentCommand\SysItemFlow{O{} m m m}{\modeltexLink[style={sys itemflow},#1]{#2}{#3}{#4}}
@@ -280,18 +482,27 @@
 \def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}\def\sys@rkind{}\def\sys@rw{5.4cm}
 \pgfqkeys{/sysml/req}{id/.store in=\sys@rid,text/.store in=\sys@rtext,risk/.store in=\sys@rrisk,
   verify/.store in=\sys@rver,source/.store in=\sys@rsrc,kind/.store in=\sys@rkind,
-  text width/.store in=\sys@rw,.unknown/.code={\sys@unknown}}
+  text width/.store in=\sys@rw,
+  satisfiedBy/.code={\sys@addc{satisfiedBy}{#1}},
+  refinedBy/.code={\sys@addc{refinedBy}{#1}},
+  verifiedBy/.code={\sys@addc{verifiedBy}{#1}},
+  tracedTo/.code={\sys@addc{tracedTo}{#1}},
+  derived/.code={\sys@addc{derived}{#1}},
+  derivedFrom/.code={\sys@addc{derivedFrom}{#1}},
+  master/.code={\sys@addc{master}{#1}},
+  .unknown/.code={\sys@unknown}}
 \long\def\sys@rline#1#2{\ifx#2\@empty\else\\#1 = ``#2''\fi}
 \NewDocumentCommand\SysRequirement{O{} m m}{%
   \begingroup
   \def\sys@rest{}\def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}
-  \def\sys@rkind{}\def\sys@rw{5.4cm}\def\sys@cl{}%
+  \def\sys@rkind{}\def\sys@rw{5.4cm}\def\sys@cl{}\def\sys@nameit{}%
   \pgfqkeys{/sysml/req}{#1}%
   \ifx\sys@rkind\@empty\def\sys@stk{requirement}\else\edef\sys@stk{\sys@rkind Requirement}\fi
   \ifx\sys@rtext\@empty\else
-    \g@addto@macro\sys@cl{\sys@Cn{\parbox[t]{\sys@rw}{\raggedright text = ``\sys@rtext''%
+    \edef\sys@tmp{\unexpanded{\sys@Cn{\parbox[t]{\sys@rw}{\raggedright text = ``\sys@rtext''%
     \ifx\sys@rid\@empty\else\\id = ``\sys@rid''\fi\sys@rline{risk}\sys@rrisk
-    \sys@rline{verifyMethod}\sys@rver\sys@rline{source}\sys@rsrc}}}%
+    \sys@rline{verifyMethod}\sys@rver\sys@rline{source}\sys@rsrc}}}}%
+    \edef\sys@cl{\unexpanded\expandafter{\sys@tmp}\unexpanded\expandafter{\sys@cl}}%
   \fi
   \edef\sys@do{\noexpand\node[uml box,fill=umlfill-interface,name={#2},inner ysep=3pt,
     minimum width=\sys@rw\unexpanded\expandafter{\sys@rest}]{\noexpand\sys@table{\unexpanded{#3}}};}%
@@ -311,6 +522,13 @@
       (path picture bounding box.west) -- (path picture bounding box.east)
       (path picture bounding box.south) -- (path picture bounding box.north);}]
     at ($(#2)!3.4mm!(#3)$) {};}
+% callouts and comments
+\NewDocumentCommand\SysCallout{O{} m m m m}{%
+  \umlnote[name={#2},#1]{\modeltexuml@guil{#3}\\ #4 #5}}
+\NewDocumentCommand\SysRationale{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{rationale}\\ #3}}
+\NewDocumentCommand\SysProblem{O{} m m}{\umlnote[name={#2},#1]{\modeltexuml@guil{problem}\\ #3}}
+\NewDocumentCommand\SysNote{O{} m m}{\umlnote[name={#2},#1]{#3}}
+\NewDocumentCommand\SysAnnotate{O{} m m}{\draw[uml link,#1] (#2) -- (#3);}
 % --- parametric -----------------------------------------------------------------
 \NewDocumentCommand\SysConstraintProp{O{} m m m}{%
   \begingroup\def\sys@rest{}\pgfqkeys{/sysml/part}{#1}%
@@ -321,19 +539,26 @@
   \endgroup}
 \NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
 \NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
+% --- behaviour helpers ------------------------------------------------------------
+\def\SysStereo#1{\modeltexuml@guil{#1}}
+\def\SysProb#1{\{probability=#1\}}
+\def\SysRate#1{\{rate=#1\}}
+\tikzset{sys continuous/.style={uml tips={}{{uml open}{uml open}}}}
 % --- diagram frame --------------------------------------------------------------
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}
-\newif\ifsys@frame
+\newif\ifsys@frame\newif\ifsys@beh
 \pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,
   name/.store in=\sys@dname,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
 \def\sys@el@bdd{package}\def\sys@el@req{package}\def\sys@el@uc{package}\def\sys@el@pkg{package}
 \def\sys@el@ibd{block}\def\sys@el@par{block}\def\sys@el@act{activity}
 \def\sys@el@stm{state machine}\def\sys@el@sd{interaction}
+\def\sys@bkinds{act,stm,uc}\def\sys@sdk{sd}\newif\ifsys@seq
+\def\sys@setelem{%
+  \ifx\sys@delem\@empty
+    \@ifundefined{sys@el@\sys@dkind}{\def\sys@delem{package}}{\edef\sys@delem{\csname sys@el@\sys@dkind\endcsname}}%
+  \fi}
 \def\sys@drawframe{%
   \ifsys@frame
-    \ifx\sys@delem\@empty
-      \@ifundefined{sys@el@\sys@dkind}{\def\sys@delem{package}}{\edef\sys@delem{\csname sys@el@\sys@dkind\endcsname}}%
-    \fi
     \path let \p1=(current bounding box.south west),\p2=(current bounding box.north east) in
       [draw=black,line width=\modeltexuml@lw]
       ({\x1-5mm},{\y1-5mm}) rectangle ({\x2+5mm},{\y2+9mm})
@@ -345,9 +570,25 @@
   \fi}
 \newenvironment{sysmldiagram}[1][]
   {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@rest{}\sys@frametrue
-   \pgfqkeys{/sysml/dia}{#1}%
-   \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}\sys@do}
-  {\sys@drawframe\endtikzpicture}
+   \pgfqkeys{/sysml/dia}{#1}\sys@setelem
+   \sys@behfalse
+   \@for\sys@k:=\sys@bkinds\do{\ifx\sys@k\sys@dkind\sys@beh@true\fi}%
+   \ifx\sys@dkind\sys@sdk\sys@seqtrue\else\sys@seqfalse\fi
+   \ifsys@beh
+     \ifsys@frame
+       \edef\sys@do{\noexpand\umldiagram[frame={\sys@dkind\space[\sys@delem]\space\sys@dname}\unexpanded\expandafter{\sys@rest}]}%
+     \else
+       \edef\sys@do{\noexpand\umldiagram[\unexpanded\expandafter{\sys@rest}]}%
+     \fi
+   \else
+     \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}%
+   \fi
+   \ifsys@seq
+     \edef\sys@do{\noexpand\umlsequence[frame={\sys@dname}\unexpanded\expandafter{\sys@rest}]}%
+   \fi
+   \sys@do}
+  {\ifsys@seq\endumlsequence\else\ifsys@beh\endumldiagram\else\sys@drawframe\endtikzpicture\fi\fi}
+\def\sys@beh@true{\sys@behtrue}
 %</package>
 %    \end{modeltexmanualcode}
 % \Finale
