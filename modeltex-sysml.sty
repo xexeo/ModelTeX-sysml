@@ -348,6 +348,16 @@
   \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
 \NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
   \Swimlanes[#1]{#2}{#3}{#4}}
+\def\SysMark{\ensuremath{\bullet}}
+\newcommand\sys@tabstyle{\setlength\arrayrulewidth{\modeltexuml@lw}\renewcommand\arraystretch{1.25}\setlength\tabcolsep{5pt}\modeltexuml@font}
+\NewDocumentCommand\SysAllocationTable{m}{%
+  {\sys@tabstyle\begin{tabular}{|l|l|l|}\hline
+   \textbf{Allocation}&\textbf{From}&\textbf{To}\\\hline #1\\\hline\end{tabular}}}
+\NewDocumentCommand\SysRequirementsTable{m}{%
+  {\sys@tabstyle\begin{tabular}{|l|l|p{4.2cm}|l|l|p{2.6cm}|}\hline
+   \textbf{Id}&\textbf{Name}&\textbf{Text}&\textbf{Satisfied by}&\textbf{Verified by}&\textbf{Rationale}\\\hline #1\\\hline\end{tabular}}}
+\NewDocumentCommand\SysMatrix{m m m}{%
+  {\sys@tabstyle\begin{tabular}{|l|*{#1}{c|}}\hline #2\\\hline #3\\\hline\end{tabular}}}
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}
 \newif\ifsys@frame\newif\ifsys@beh
 \pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,

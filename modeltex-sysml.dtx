@@ -297,6 +297,15 @@
 % \guillemotleft pst\guillemotright{} and the most specific general type in parentheses.
 % \sysexample{seqt}
 %
+% \section{Tabular representations}
+% Clauses 15.4.3 and 16.3.1.5 describe tables as an alternative notation. A table
+% is not a node of a diagram, so the commands return a \texttt{tabular} to place in a
+% \texttt{node} of the frame or in the text: \cs{SysAllocationTable}\marg{rows} (kind, from, to),
+% \cs{SysRequirementsTable}\marg{rows} (id, name, text, satisfied by, verified by, rationale) and the
+% sparse matrix \cs{SysMatrix}\marg{columns}\marg{header}\marg{rows}, where \cs{SysMark} marks an
+% allocation.
+% \sysexample{tab}
+%
 % \section{Other model elements}
 % \cs{SysActorBlock}, \cs{SysSignal}, \cs{SysEnumeration}, \cs{SysDataType}, \cs{SysUnit},
 % \cs{SysQuantityKind} (with \texttt{symbol=} and \texttt{definition URI=}) and
@@ -683,6 +692,17 @@
   \umlnote[name={#2},#1]{\modeltexuml@guil{allocate}\\ #3 \\ #4}}
 \NewDocumentCommand\SysAllocationPartition{O{} m m m}{%
   \Swimlanes[#1]{#2}{#3}{#4}}
+% --- tabular representations (clauses 15.4.3 and 16.3.1.5) -----------------------
+\def\SysMark{\ensuremath{\bullet}}
+\newcommand\sys@tabstyle{\setlength\arrayrulewidth{\modeltexuml@lw}\renewcommand\arraystretch{1.25}\setlength\tabcolsep{5pt}\modeltexuml@font}
+\NewDocumentCommand\SysAllocationTable{m}{%
+  {\sys@tabstyle\begin{tabular}{|l|l|l|}\hline
+   \textbf{Allocation}&\textbf{From}&\textbf{To}\\\hline #1\\\hline\end{tabular}}}
+\NewDocumentCommand\SysRequirementsTable{m}{%
+  {\sys@tabstyle\begin{tabular}{|l|l|p{4.2cm}|l|l|p{2.6cm}|}\hline
+   \textbf{Id}&\textbf{Name}&\textbf{Text}&\textbf{Satisfied by}&\textbf{Verified by}&\textbf{Rationale}\\\hline #1\\\hline\end{tabular}}}
+\NewDocumentCommand\SysMatrix{m m m}{%
+  {\sys@tabstyle\begin{tabular}{|l|*{#1}{c|}}\hline #2\\\hline #3\\\hline\end{tabular}}}
 % --- diagram frame --------------------------------------------------------------
 \def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@dnm{}\def\sys@usage{}\def\sys@dver{}\def\sys@ddesc{}\def\sys@dstat{}\def\sys@dref{}
 \newif\ifsys@frame\newif\ifsys@beh

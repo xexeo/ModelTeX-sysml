@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos</h2>
-        <p class="sec-sub">Os vinte e cinco exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
+        <p class="sec-sub">Os vinte e seis exemplos foram compilados dos fontes em <code>examples/</code>. Cada trecho vai direto para o seu documento.</p>
         <article class="example-card">
           <div class="example-head"><h3>Diagrama de definição de blocos</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocos com compartimentos de valores e operações, composição, generalização e referência a um tipo de valor.</p>
@@ -612,6 +612,26 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="../ex-uuc.png" alt="Extend com condição e pontos de extensão"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Representações tabulares</h3><span class="example-macro">\SysAllocationTable \SysMatrix \SysRequirementsTable</span></div>
+          <p class="example-desc">A tabela de alocação, a matriz esparsa de alocação e a tabela de requisitos das cláusulas 15.4.3 e 16.3.1.5.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copiar código LaTeX">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=pkg,name=Allocations,noframe]
+  \node[anchor=north west] (t1) at (0,0) {\SysAllocationTable{
+    allocate &amp; ProportionPower &amp; PowerControlUnit\\
+    allocate &amp; ProvideGasPower &amp; InternalCombustionEngine\\
+    allocate &amp; ControlElectricPower &amp; ElectricalPowerController}};
+  \node[anchor=north west] (t2) at ([yshift=-6mm]t1.south west) {\SysMatrix{3}
+    {&amp;PowerControlUnit&amp;Engine&amp;Controller}
+    {A1 : ProportionPower&amp;\SysMark&amp;&amp;\\ A2 : ProvideGasPower&amp;&amp;\SysMark&amp;\\ A3 : ControlElectricPower&amp;&amp;&amp;\SysMark}};
+  \node[anchor=north west] at ([yshift=-6mm]t2.south west) {\SysRequirementsTable{
+    R1 &amp; Moisture &amp; Keep soil moisture above 30\,\%. &amp; Controller &amp; CheckReadRate &amp; Crop yield}};
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="../ex-tab.png" alt="Representações tabulares"></div>
         </article>
 
         <article class="example-card">
