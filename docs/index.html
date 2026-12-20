@@ -68,7 +68,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Examples</h2>
-        <p class="sec-sub">All eighteen examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
+        <p class="sec-sub">All twenty examples are compiled from the sources in <code>examples/</code>. Copy any snippet straight into your document.</p>
         <article class="example-card">
           <div class="example-head"><h3>Block definition diagram</h3><span class="example-macro">\SysBlock \SysComposition \SysGeneralization</span></div>
           <p class="example-desc">Blocks with value and operation compartments, composition, generalization and a reference to a value type.</p>
@@ -429,6 +429,45 @@
 \end{sysmldiagram}</code></pre>
           </div>
           <div class="fig"><img src="ex-spec2.png" alt="Multibranch composition, stakeholder, element group"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Sequence diagram: time notation</h3><span class="example-macro">\SysCoregion \SysTimeObservation \SysDurationConstraint \SysGate</span></div>
+          <p class="example-desc">Gate, time observation, coregion, duration and time constraints and a general ordering on a sequence diagram.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=sd,name=Timing]
+  \Lifeline{c}{:Controller}
+  \Lifeline{v}{:Valve}
+  \SysGate{g}{in}
+  \SysSeqPoint{p1}{c}
+  \Message{c -&gt; v}{open()}
+  \SysSeqPoint{p2}{v}
+  \SysTimeObservation{t1}{v}{t = now}
+  \Gap{0.5}
+  \SysCoregion{v}{0.8}
+  \Gap{0.3}
+  \Message{v --&gt; c}{opened}
+  \SysSeqPoint{p3}{c}
+  \SysDurationConstraint{p1}{p3}{d..3d}
+  \SysGeneralOrdering{t1}{p3}
+  \SysTimeConstraint{p3}{t &lt; 5}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-seqt.png" alt="Sequence diagram: time notation"></div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-head"><h3>Compartments and property-specific type</h3><span class="example-macro">\SysPropertySpecificType bound\ references receptions</span></div>
+          <p class="example-desc">The compartments bound references and receptions, and a block with the keyword pst and its most specific general type.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" aria-label="Copy LaTeX code">Copy</button>
+            <pre><code>\begin{sysmldiagram}[kind=bdd,name=Property Types]
+  \SysBlock[at={(0,0)},bound references={speed : Real},receptions={start(t : Time)}]{eng}{Engine}
+  \SysPropertySpecificType[at={(6,0)},values={limit : Real}]{ps}{Rated}{Engine}
+\end{sysmldiagram}</code></pre>
+          </div>
+          <div class="fig"><img src="ex-pst.png" alt="Compartments and property-specific type"></div>
         </article>
 
         <article class="example-card">
