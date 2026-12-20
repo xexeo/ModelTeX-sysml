@@ -1,19 +1,33 @@
+![ModelTeX-sysml](logo.svg)
+
 # ModelTeX-sysml
 
-Pacote planejado da família [ModelTeX](https://github.com/xexeo/ModelTeX) para diagramas em LaTeX/TikZ.
+SysML 1.7 diagrams in LaTeX/TikZ: block definition, internal block, requirement and parametric diagrams, on top of [modeltex-uml](https://github.com/xexeo/ModelTeX-uml).
 
-**Estado:** repositório de preparação da etapa final do roteiro.
-**Norma de referência:** [SysML 1.7](https://www.omg.org/spec/SysML/1.7).
-**Tarefa:** [MT-011 no TODO do ModelTeX](https://github.com/xexeo/ModelTeX/blob/main/TODO.md).
+[Português](README-pt-br.md) · [Manual](docs/manual.pdf) · [Site](https://xexeo.github.io/ModelTeX-sysml/)
 
-## Primeiro incremento
+```latex
+\usepackage[T1]{fontenc}
+\usepackage[colors]{modeltex-sysml}
+\begin{sysmldiagram}[kind=bdd,name=Irrigation]
+  \SysBlock[at={(0,0)},values={capacity : Liters}]{sys}{IrrigationSystem}
+  \SysBlock[at={(0,-3.5)}]{ctl}{Controller}
+  \SysComposition[uml vertical]{sys.south}{ctl.north}{controller}{1}
+\end{sysmldiagram}
+```
 
-Iniciar com BDD, IBD e requisitos. Reutilizar primitivas da UML e definir as extensões SysML por cima de uma API documentada.
+## Coverage of SysML 1.7
 
-Exemplo de aceitação: Um sistema de irrigação com blocos, portas, conectores e rastreabilidade entre requisitos e verificação.
+| Diagram | Status |
+|---|---|
+| Block definition | blocks, constraint blocks, value types, interface blocks, free compartments, composition, aggregation, reference, association, generalization |
+| Internal block | parts, reference parts, ports, flow ports (in/out/inout), connectors, item flows, binding |
+| Requirement | requirements with text/id/risk/verify method, sub-kinds, satisfy, verify, refine, deriveReqt, trace, copy, containment, allocate |
+| Parametric | constraint properties, value properties, parameters, binding |
+| Package, activity, state machine, sequence, use case | UML diagrams: draw with `modeltex-uml` inside `sysmldiagram` |
 
-A primeira entrega terá escopo documentado, estilos TikZ e comandos de alto nível quando aplicáveis, fonte DocStrip, exemplo compilável em pdfLaTeX e LuaLaTeX e documentação do build. O README registrará a cobertura da especificação, a versão da dependência compartilhada e a licença usada na publicação.
+## Build
 
-## Coordenação
+Requires `modeltex-uml` (which loads `modeltex-base`) and the T1 font encoding. Run `latex modeltex-sysml.ins` to generate the package and `lualatex modeltex-sysml.dtx` twice for the manual. Works with pdfLaTeX and LuaLaTeX. `modeltex-sysml.dtx` is the single source.
 
-Claude é o desenvolvedor principal. Codex prepara as versões iniciais, ChatGPT coordena a identidade visual e Antigravity coordena as páginas e os textos. Consulte o [protocolo de cooperação do ModelTeX](https://github.com/xexeo/ModelTeX/blob/main/COOPERACAO.md) para assumir a tarefa, combinar escopo e pedir revisão.
+Licence: LPPL 1.3c or later. Copyright 2026 Geraldo Xexéo.

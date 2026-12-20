@@ -1,0 +1,194 @@
+%%
+%% This is file `modeltex-sysml.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-sysml.dtx  (with options: `package')
+%% Copyright (C) 2026 Geraldo Xexéo. LPPL 1.3c or later.
+%% Generated file. Edit the dtx source.
+\NeedsTeXFormat{LaTeX2e}[2021-11-15]
+\ProvidesPackage{modeltex-sysml}[2026/12/20 v0.1.0 SysML 1.7 diagrams with TikZ]
+\DeclareOption{colors}{\PassOptionsToPackage{colors}{modeltex-uml}}
+\DeclareOption{nocolors}{\PassOptionsToPackage{nocolors}{modeltex-uml}}
+\ProcessOptions\relax
+\RequirePackage{modeltex-uml}
+\RequirePackage{array}
+\RequirePackage{xparse}
+\usetikzlibrary{calc,decorations.markings,arrows.meta}
+\def\sys@rest{}
+\long\def\sys@append#1#2{\edef\sys@rest{\sys@rest,#1={\unexpanded{#2}}}}
+\def\sys@unknown{%
+  \ifx\pgfkeyscurrentvalue\pgfkeysnovalue@text
+    \edef\sys@rest{\sys@rest,\pgfkeyscurrentname}%
+  \else
+    \expandafter\expandafter\expandafter\sys@append
+      \expandafter\expandafter\expandafter{\expandafter\pgfkeyscurrentname\expandafter}%
+      \expandafter{\pgfkeyscurrentvalue}%
+  \fi}
+\def\sys@cl{}\def\sys@stk{block}
+\long\def\sys@addc#1#2{\g@addto@macro\sys@cl{\sys@C{#1}{#2}}}
+\long\def\sys@C#1#2{\\[3pt]\hline\noalign{\vskip3pt}%
+  \ifx\relax#1\relax\else\multicolumn{1}{l}{\textbf{\scriptsize #1}}\\\fi #2}
+\long\def\sys@Cn#1{\\[3pt]\hline\noalign{\vskip3pt}#1}
+\pgfqkeys{/sysml/blk}{%
+  parts/.code={\sys@addc{parts}{#1}},
+  references/.code={\sys@addc{references}{#1}},
+  values/.code={\sys@addc{values}{#1}},
+  flow properties/.code={\sys@addc{flow properties}{#1}},
+  ports/.code={\sys@addc{ports}{#1}},
+  operations/.code={\sys@addc{operations}{#1}},
+  constraints/.code={\sys@addc{constraints}{#1}},
+  properties/.code={\sys@addc{properties}{#1}},
+  compartment/.code 2 args={\sys@addc{#1}{#2}},
+  stereotype/.store in=\sys@stk,
+  .unknown/.code={\sys@unknown}}
+\long\def\sys@head#1{\begin{tabular}{@{}c@{}}%
+  \ifx\sys@stk\@empty\else\modeltexuml@guil{\sys@stk}\\\fi\textbf{#1}\end{tabular}}
+\long\def\sys@table#1{%
+  \setlength\arrayrulewidth{\modeltexuml@lw}\setlength\tabcolsep{0pt}%
+  \renewcommand\arraystretch{1.12}%
+  \begin{tabular}{@{\hspace{5pt}}l@{\hspace{5pt}}}
+    \multicolumn{1}{c}{\sys@head{#1}}\sys@cl
+  \end{tabular}}
+\long\def\sys@node#1#2#3#4#5{%
+  \begingroup
+  \def\sys@cl{}\def\sys@rest{}\def\sys@stk{#1}%
+  \pgfqkeys{/sysml/blk}{#3}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-#2,name={#4},inner ysep=3pt\unexpanded\expandafter{\sys@rest}]
+    {\noexpand\sys@table{\unexpanded{#5}}};}%
+  \sys@do
+  \endgroup}
+\NewDocumentCommand\SysBlock{O{} m m}{\sys@node{block}{class}{#1}{#2}{#3}}
+\NewDocumentCommand\SysConstraintBlock{O{} m m}{\sys@node{constraint}{enumeration}{#1}{#2}{#3}}
+\NewDocumentCommand\SysValueType{O{} m m}{\sys@node{valueType}{datatype}{#1}{#2}{#3}}
+\NewDocumentCommand\SysInterfaceBlock{O{} m m}{\sys@node{interfaceBlock}{interface}{#1}{#2}{#3}}
+\NewDocumentCommand\SysComposition{O{} m m m m}{\umlassoc[uml composition,#1]{#2}{#3}{}{}{#4}{#5}{}}
+\NewDocumentCommand\SysAggregation{O{} m m m m}{\umlassoc[uml aggregation,#1]{#2}{#3}{}{}{#4}{#5}{}}
+\NewDocumentCommand\SysReference{O{} m m m m}{\umlassoc[uml directed association,#1]{#2}{#3}{}{}{#4}{#5}{}}
+\NewDocumentCommand\SysAssociation{O{} m m m m m m}{\umlassoc[uml association,#1]{#2}{#3}{#4}{#5}{#6}{#7}{}}
+\NewDocumentCommand\SysGeneralization{O{} m m}{\umlgen[#1]{#2}{#3}}
+\newif\ifsys@ref
+\def\sys@mult{}
+\pgfqkeys{/sysml/part}{ref/.is if=sys@ref,mult/.store in=\sys@mult,.unknown/.code={\sys@unknown}}
+\NewDocumentCommand\SysPart{O{} m m}{%
+  \begingroup\def\sys@rest{}\def\sys@mult{}\sys@reffalse
+  \pgfqkeys{/sysml/part}{#1}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-part,minimum width=24mm,minimum height=11mm,
+    align=center,name={#2},inner sep=3pt\ifsys@ref,dashed\fi\unexpanded\expandafter{\sys@rest}]
+    {\unexpanded{#3}\ifx\sys@mult\@empty\else\noexpand\ [\sys@mult]\fi};}%
+  \sys@do
+  \endgroup}
+\def\sys@pflow{}\def\sys@pside{west}
+\def\sys@a@west{180}\def\sys@a@east{0}\def\sys@a@north{90}\def\sys@a@south{270}
+\def\sys@oa@west{east}\def\sys@oa@east{west}\def\sys@oa@north{south}\def\sys@oa@south{north}
+\def\sys@pedge{}
+\pgfqkeys{/sysml/port}{flow/.store in=\sys@pflow,side/.store in=\sys@pside,edge/.store in=\sys@pedge,
+  .unknown/.code={\sys@unknown}}
+\def\sys@portarrow{%
+  \ifx\sys@pflow\@empty\else
+    \ifx\sys@pflow\sys@inout
+      \draw[line width=.5pt,{Stealth[length=1mm,width=.9mm]}-{Stealth[length=1mm,width=.9mm]}]
+        ($(path picture bounding box.center)+(\sys@th:-1.1mm)$) --
+        ($(path picture bounding box.center)+(\sys@th:1.1mm)$);
+    \else
+      \draw[line width=.5pt,-{Stealth[length=1.1mm,width=1mm]}]
+        ($(path picture bounding box.center)+(\sys@th:-1.1mm)$) --
+        ($(path picture bounding box.center)+(\sys@th:1.1mm)$);
+    \fi
+  \fi}
+\def\sys@inout{inout}
+\NewDocumentCommand\SysPort{O{} m m}{%
+  \begingroup\def\sys@rest{}\def\sys@pflow{}\def\sys@pside{west}\def\sys@pedge{}%
+  \pgfqkeys{/sysml/port}{#1}%
+  \ifx\sys@pedge\@empty\let\sys@pedge\sys@pside\fi
+  \edef\sys@th{\csname sys@a@\sys@pedge\endcsname}%
+  \def\sys@in{in}%
+  \ifx\sys@pflow\sys@in
+    \pgfmathsetmacro\sys@th{\csname sys@a@\sys@pedge\endcsname+180}%
+  \fi
+  \edef\sys@do{\noexpand\node[draw,line width=\modeltexuml@lw,fill=white,minimum size=3.8mm,
+    inner sep=0pt,name={#2},path picture={\noexpand\sys@portarrow}\unexpanded\expandafter{\sys@rest}] {};}%
+  \sys@do
+  \def\sys@lab{#3}%
+  \ifx\sys@lab\@empty\else
+    \node[uml label,anchor=\csname sys@oa@\sys@pside\endcsname] at (#2.\sys@pside) {#3};%
+  \fi
+  \endgroup}
+\NewDocumentCommand\SysConnector{O{} m m m}{\modeltexLink[style={uml line,-},#1]{#2}{#3}{#4}}
+\tikzset{sys itemflow/.style={uml line,-,postaction={decorate},
+  decoration={markings,mark=at position .5 with {\fill[black] (1.6mm,0) -- (-1.2mm,1.3mm) -- (-1.2mm,-1.3mm) -- cycle;}}}}
+\NewDocumentCommand\SysItemFlow{O{} m m m}{\modeltexLink[style={sys itemflow},#1]{#2}{#3}{#4}}
+\NewDocumentCommand\SysBinding{O{} m m}{\modeltexLink[style={uml line,-},#1]{#2}{#3}{}}
+\def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}\def\sys@rkind{}\def\sys@rw{5.4cm}
+\pgfqkeys{/sysml/req}{id/.store in=\sys@rid,text/.store in=\sys@rtext,risk/.store in=\sys@rrisk,
+  verify/.store in=\sys@rver,source/.store in=\sys@rsrc,kind/.store in=\sys@rkind,
+  text width/.store in=\sys@rw,.unknown/.code={\sys@unknown}}
+\long\def\sys@rline#1#2{\ifx#2\@empty\else\\#1 = ``#2''\fi}
+\NewDocumentCommand\SysRequirement{O{} m m}{%
+  \begingroup
+  \def\sys@rest{}\def\sys@rid{}\def\sys@rtext{}\def\sys@rrisk{}\def\sys@rver{}\def\sys@rsrc{}
+  \def\sys@rkind{}\def\sys@rw{5.4cm}\def\sys@cl{}%
+  \pgfqkeys{/sysml/req}{#1}%
+  \ifx\sys@rkind\@empty\def\sys@stk{requirement}\else\edef\sys@stk{\sys@rkind Requirement}\fi
+  \ifx\sys@rtext\@empty\else
+    \g@addto@macro\sys@cl{\sys@Cn{\parbox[t]{\sys@rw}{\raggedright text = ``\sys@rtext''%
+    \ifx\sys@rid\@empty\else\\id = ``\sys@rid''\fi\sys@rline{risk}\sys@rrisk
+    \sys@rline{verifyMethod}\sys@rver\sys@rline{source}\sys@rsrc}}}%
+  \fi
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-interface,name={#2},inner ysep=3pt,
+    minimum width=\sys@rw\unexpanded\expandafter{\sys@rest}]{\noexpand\sys@table{\unexpanded{#3}}};}%
+  \sys@do
+  \endgroup}
+\NewDocumentCommand\SysSatisfy{O{} m m}{\umldep[#1]{#2}{#3}{satisfy}}
+\NewDocumentCommand\SysVerify{O{} m m}{\umldep[#1]{#2}{#3}{verify}}
+\NewDocumentCommand\SysRefine{O{} m m}{\umldep[#1]{#2}{#3}{refine}}
+\NewDocumentCommand\SysDeriveReqt{O{} m m}{\umldep[#1]{#2}{#3}{deriveReqt}}
+\NewDocumentCommand\SysTrace{O{} m m}{\umldep[#1]{#2}{#3}{trace}}
+\NewDocumentCommand\SysCopy{O{} m m}{\umldep[#1]{#2}{#3}{copy}}
+\NewDocumentCommand\SysAllocate{O{} m m}{\umldep[#1]{#2}{#3}{allocate}}
+\NewDocumentCommand\SysContain{O{} m m}{%
+  \draw[uml line,#1] (#2) -- (#3);
+  \node[draw,circle,fill=white,inner sep=0pt,minimum size=3.4mm,line width=\modeltexuml@lw,
+    path picture={\draw[line width=.5pt]
+      (path picture bounding box.west) -- (path picture bounding box.east)
+      (path picture bounding box.south) -- (path picture bounding box.north);}]
+    at ($(#2)!3.4mm!(#3)$) {};}
+\NewDocumentCommand\SysConstraintProp{O{} m m m}{%
+  \begingroup\def\sys@rest{}\pgfqkeys{/sysml/part}{#1}%
+  \edef\sys@do{\noexpand\node[uml box,fill=umlfill-enumeration,rounded corners=5pt,minimum width=26mm,
+    align=center,name={#2},inner sep=4pt\unexpanded\expandafter{\sys@rest}]
+    {\unexpanded{#3}\noexpand\\[2pt]\noexpand\{\unexpanded{#4}\noexpand\}};}%
+  \sys@do
+  \endgroup}
+\NewDocumentCommand\SysValueProp{O{} m m}{\SysPart[#1]{#2}{#3}}
+\NewDocumentCommand\SysParam{O{} m m}{\SysPort[#1]{#2}{#3}}
+\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}
+\newif\ifsys@frame
+\pgfqkeys{/sysml/dia}{kind/.store in=\sys@dkind,element/.store in=\sys@delem,
+  name/.store in=\sys@dname,noframe/.code={\sys@framefalse},.unknown/.code={\sys@unknown}}
+\def\sys@el@bdd{package}\def\sys@el@req{package}\def\sys@el@uc{package}\def\sys@el@pkg{package}
+\def\sys@el@ibd{block}\def\sys@el@par{block}\def\sys@el@act{activity}
+\def\sys@el@stm{state machine}\def\sys@el@sd{interaction}
+\def\sys@drawframe{%
+  \ifsys@frame
+    \ifx\sys@delem\@empty
+      \@ifundefined{sys@el@\sys@dkind}{\def\sys@delem{package}}{\edef\sys@delem{\csname sys@el@\sys@dkind\endcsname}}%
+    \fi
+    \path let \p1=(current bounding box.south west),\p2=(current bounding box.north east) in
+      [draw=black,line width=\modeltexuml@lw]
+      ({\x1-5mm},{\y1-5mm}) rectangle ({\x2+5mm},{\y2+9mm})
+      coordinate (sys@nw) at ({\x1-5mm},{\y2+9mm});
+    \node[anchor=north west,inner sep=3pt,font=\sffamily\scriptsize,name=sys@h] at (sys@nw)
+      {\sys@dkind\ [\sys@delem]\ \sys@dname\strut};
+    \draw[line width=\modeltexuml@lw] (sys@h.north west) -- (sys@h.north east) --
+      ($(sys@h.south east)+(0,2mm)$) -- ($(sys@h.south east)+(-2mm,0)$) -- (sys@h.south west) -- cycle;
+  \fi}
+\newenvironment{sysmldiagram}[1][]
+  {\def\sys@dkind{bdd}\def\sys@delem{}\def\sys@dname{}\def\sys@rest{}\sys@frametrue
+   \pgfqkeys{/sysml/dia}{#1}%
+   \edef\sys@do{\noexpand\tikzpicture[uml diagram\unexpanded\expandafter{\sys@rest}]}\sys@do}
+  {\sys@drawframe\endtikzpicture}
+\endinput
+%%
+%% End of file `modeltex-sysml.sty'.
