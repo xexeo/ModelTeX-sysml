@@ -12,39 +12,25 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="nav-brand" href="./">
-        <img src="../favicon.svg" alt="Ícone do modeltex-sysml">
-        <span>ModelTeX<span class="suffix">-sysml</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#method">Método</a>
-        <a href="#examples">Exemplos</a>
-        <a href="#install">Instalação</a>
-        <a href="#modeltex-family-prefooter">Família</a>
-        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
-        <a href="https://github.com/xexeo/ModelTeX-sysml" rel="noopener" target="_blank">GitHub ↗</a>
-        <span class="lang-switch" aria-label="Idioma">
-          <a href="../"><span class="flag flag-us"></span>EN</a>
-          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
-        </span>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
       <div class="wrap">
+        <div class="hero-languages">
+          <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+        </div>
         <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.png" alt="modeltex-sysml logo"></div>
-        <div class="badges"><span class="badge stable">v0.3.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
         <h1>Diagramas SysML em LaTeX nativo</h1>
         <p class="lead">Os nove diagramas da SysML, com a moldura e o cabeçalho da norma: blocos, portas e interfaces, requisitos, paramétricos, pacotes e views, atividades, estados, sequências e casos de uso. Sobre o <code>modeltex-uml</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
-          <a class="btn btn-secondary" href="../modeltex-sysml.sty" download>Download .sty</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sysml" rel="noopener" target="_blank">GitHub ↗</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-sysml">GitHub</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
+        <div class="badges"><span class="badge stable">v0.3.0</span><span class="badge neutral">LaTeX / TikZ</span><span class="badge neutral">LPPL 1.3c</span></div>
       </div>
     </section>
 
@@ -716,6 +702,20 @@ lualatex modeltex-sysml.dtx</code></pre>
       </div>
     </section>
 
+    <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Referência rápida</h2>
+        <p>Carregue o pacote no preâmbulo. O exemplo abaixo demonstra <code>\SysBlock</code>, <code>\SysComposition</code>, <code>kind=bdd</code>, <code>collect</code>.</p>
+        <pre><code>\usepackage{modeltex-sysml}
+
+\begin{sysmldiagram}[kind=bdd,name=Water system,collect,monochrome]
+  \SysComposition{system.east}{pump.west}{delivery pump}{1}
+  \SysBlock[at={(0,0)},values={volume : Liters}]{system}{Water System}
+  \SysBlock[at={(5.6,0)}]{pump}{Pump}
+\end{sysmldiagram}</code></pre>
+        <p><a href="../manual.pdf">Lista completa de comandos no manual</a> · <a href="../modeltex-sysml.sty">Download .sty</a></p>
+      </div>
+    </section>
   </main>
 
   <script>
